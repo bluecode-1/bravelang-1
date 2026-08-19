@@ -37,6 +37,7 @@ feature:
 | `Copy`/`Alias` parameter modes (VB's `ByVal`/`ByRef`, renamed), `Optional` parameters with defaults, `ParamArray`, named arguments `name:=value` | Ch. 6 |
 | Operators `&` (concat), `\` (integer div), `Mod`, `^`, `<>`, `Like` | Ch. 4 |
 | `Select Case` with ranges and `Case Is`, `With` blocks, `For…Next`, `Do…Loop`, `Exit` | Ch. 5 |
+| Command-style calls: `PrintLine "hi"` — no parentheses in statement position | Ch. 5 |
 | `Property Get`/`Set` accessors | Ch. 8 |
 | `Event`, `RaiseEvent`, `WithEvents`, `object_Event` handler convention | Ch. 11 |
 | `Me`, `New`, `Nothing`, conversion functions (`CInt`, `CStr`, …) | Ch. 2, 8 |
@@ -99,7 +100,7 @@ feature:
 Program Hello
     Sub Greet
         Variable name = "world"                 -- inferred type: String
-        PrintLine("Hello, &(name)!")       -- string interpolation
+        PrintLine "Hello, &(name)!"       -- string interpolation
     End Sub
 End Program
 ```
@@ -150,7 +151,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 Private WithEvents okButton Type Button
 
 Private Sub okButton_Click(at Type Point)
-    PrintLine("Clicked at &(at.X), &(at.Y)")
+    PrintLine "Clicked at &(at.X), &(at.Y)"
 End Sub
 ```
 

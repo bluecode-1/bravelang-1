@@ -129,7 +129,7 @@ VB-style compile-time directives, evaluated against build configuration constant
 
 ```vb
 #If Debug Then
-    PrintLine("checking invariants aggressively")
+    PrintLine "checking invariants aggressively"
 #ElseIf Trace Then
     ...
 #End If

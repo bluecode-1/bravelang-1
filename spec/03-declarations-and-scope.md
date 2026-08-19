@@ -122,7 +122,7 @@ reverse declaration order.
 ```vb
 Sub Export(path Type String)
     Variable out <Close> = OpenWrite(path)
-    out.WriteLine("id,total")
+    out.WriteLine "id,total"
     ...
 End Sub                                  -- out.Close runs here, even on failure
 ```

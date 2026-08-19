@@ -70,7 +70,7 @@ Function FetchQuote(symbol Type String) Type Quote
     Rescue
         attempts += 1
         If attempts <= 3 Then
-            SleepFor(Milliseconds(100 * attempts))
+            SleepFor Milliseconds(100 * attempts)
             Retry                                 -- re-run the body from the top
         End If
         -- falling off the end re-raises the failure to the caller

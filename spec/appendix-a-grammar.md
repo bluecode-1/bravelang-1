@@ -123,7 +123,7 @@ Statement   ::= ( DeclStmt | AssignStmt | CallStmt | IfStmt | SelectStmt
 DeclStmt    ::= ["Late"] ("Variable" | "Let" | "Const") ( Declarators
                 | "(" Identifier {"," Identifier} ")" "=" Expr )
 AssignStmt  ::= Target ("=" | "+=" | "-=" | "*=" | "/=" | "&=") Expr
-CallStmt    ::= Target ["(" [Args] ")"]        -- bare Target calls a parameterless Sub
+CallStmt    ::= Target ["(" [Args] ")" | Args] -- command style: bare args, statement position only
 IfStmt      ::= "If" Expr "Then" ( Statement ["Else" Statement]
               | NL {Statement}
                 {"ElseIf" Expr "Then" NL {Statement}}
@@ -150,9 +150,9 @@ FailStmt    ::= "Fail" Expr
 ReturnStmt  ::= "Return" [Expr]
 ExitStmt    ::= "Exit" ("Sub"|"Function"|"For"|"Do"|"Select")
 ContinueStmt::= "Continue" ("For"|"Do")
-RaiseEventStmt ::= "RaiseEvent" Identifier ["(" [Args] ")"]
+RaiseEventStmt ::= "RaiseEvent" Identifier ["(" [Args] ")" | Args]
 AttachStmt  ::= ("Attach" | "Detach") Target "," Expr
-SendStmt    ::= "Send" Target "." Identifier ["(" [Args] ")"]
+SendStmt    ::= "Send" Target "." Identifier ["(" [Args] ")" | Args]
 RetryStmt   ::= "Retry"
 
 -- Expressions (precedence per §4.1) ----------------------------------

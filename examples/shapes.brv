@@ -46,9 +46,9 @@ Program ShapesDemo
 
         shapes
             |> Map(AddressOf Shapes.Describe)
-            |> ForEachDo(Sub(line) PrintLine(line))
+            |> ForEachDo(Sub(line) PrintLine line)
 
-        PrintLine("total area: &(totalArea:F2)")
+        PrintLine "total area: &(totalArea:F2)"
     End Sub
 End Program
 

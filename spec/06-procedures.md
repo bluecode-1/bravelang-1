@@ -59,7 +59,7 @@ lineage) instead of a block:
 
 ```vb
 Function Twice(x Type Integer) Type Integer => x * 2
-Sub Log(msg Type String) => PrintLine("[app] " & msg)
+Sub Log(msg Type String) => PrintLine "[app] " & msg
 ```
 
 For a function, the expression is `Result`; for a sub, it must be a single
@@ -130,7 +130,7 @@ A `Sub` may declare `Static` locals that persist across calls (VB heritage):
 Sub Tick
     Static calls Type Integer
     calls += 1
-    If calls Mod 100 = 0 Then PrintLine("&(calls) ticks")
+    If calls Mod 100 = 0 Then PrintLine "&(calls) ticks"
 End Sub
 ```
 

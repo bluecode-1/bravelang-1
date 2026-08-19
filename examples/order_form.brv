@@ -13,7 +13,7 @@ Class OrderForm
         Title = "Order"
         quantityBox = New TextBox(Placeholder:="Quantity")
         orderButton = New Button(Caption:="Order now")
-        Layout(quantityBox, orderButton)
+        Layout quantityBox, orderButton
     End Sub
 
     -- Uniform access: clients read Total like an attribute today,
@@ -32,7 +32,7 @@ Class OrderForm
         Require Sane: Quantity > 0
         Do
             With NewReceipt
-                .Lines.Add("&(Quantity) × &(pricePerItem:F2)")
+                .Lines.Add "&(Quantity) × &(pricePerItem:F2)"
                 .Total = Total
                 .Show
             End With

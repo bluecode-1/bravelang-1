@@ -28,7 +28,7 @@ Only the declaring class may raise its events, with `RaiseEvent`:
 
 ```vb
 Private Sub OnPress(at Type Point)
-    RaiseEvent Click(at)
+    RaiseEvent Click at
 End Sub
 ```
 

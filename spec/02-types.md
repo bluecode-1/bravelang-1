@@ -52,7 +52,7 @@ the whole language, with the surface syntax of modern optionals:
 ```vb
 Function FindUser(id Type Integer) Type User?
 Variable u = FindUser(7)
-PrintLine(u?.Name ?? "<unknown>")
+PrintLine u?.Name ?? "<unknown>"
 If u IsNot Nothing Then
     u.Promote          -- u : User here, no unwrap needed
 End If
@@ -70,7 +70,7 @@ Tuples are anonymous structural types with optional element names:
 ```vb
 Variable pair Type (Integer, String) = (42, "answer")
 Variable pt = (X:=3.0, Y:=4.0)          -- type (X Type Double, Y Type Double)
-PrintLine(pt.X)
+PrintLine pt.X
 Variable (a, b) = pair                   -- destructuring declaration
 ```
 

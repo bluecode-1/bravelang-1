@@ -28,7 +28,7 @@ Actor TicketCounter
         Do
             If count <= remaining_ Then
                 remaining_ -= count
-                RaiseEvent Reserved(count)
+                RaiseEvent Reserved count
             End If
         End Sub
 
@@ -55,7 +55,7 @@ End Actor
 ```vb
 Variable counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
 
-Send counter.Reserve(4)                        -- cast: returns immediately
+Send counter.Reserve 4                         -- cast: returns immediately
 
 Variable left = Await counter.Remaining           -- call: suspends this task
 Variable leftTask = counter.Remaining             -- leftTask : Task(Of Integer)

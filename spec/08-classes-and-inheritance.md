@@ -42,7 +42,7 @@ Class Account
     Public Sub MakeWithBalance(owner Type String, opening Type Currency)
         Require NonNegative: opening >= 0@
         Do
-            Make(owner)
+            Make owner
             balance_ = opening
         End Sub
 End Class
@@ -180,7 +180,7 @@ Toolbox StringShouting Extends String
     End Function
 End Toolbox
 
-PrintLine("brave".Shouted)    -- BRAVE!
+PrintLine "brave".Shouted    -- BRAVE!
 ```
 
 Extensions are resolved statically, only when the defining toolbox is imported;

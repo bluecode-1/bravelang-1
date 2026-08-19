@@ -64,7 +64,7 @@ Lambda expressions use VB.NET-flavored syntax:
 
 ```vb
 Variable double_ = Function(x Type Integer) x * 2          -- expression lambda
-Variable log = Sub(msg Type String) PrintLine("[log] " & msg)
+Variable log = Sub(msg Type String) PrintLine "[log] " & msg
 
 Variable clamp = Function(x Type Double) Type Double          -- block lambda
                 If x < 0 Then Return 0
@@ -97,8 +97,8 @@ is written `&&(`, and braces are ordinary characters everywhere. Raw strings
 verbatim text.
 
 ```vb
-PrintLine("Fish & chips: &(price:F2)")     -- lone & is just text
-PrintLine("tuple syntax is &&(a, b)")      -- prints: tuple syntax is &(a, b)
+PrintLine "Fish & chips: &(price:F2)"     -- lone & is just text
+PrintLine "tuple syntax is &&(a, b)")      -- prints: tuple syntax is &(a, b
 ```
 
 Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
@@ -106,7 +106,7 @@ Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
 format.
 
 ```vb
-PrintLine("&(customer.Name): &(balance:F2) as of &(Today:yyyy-MM-dd)")
+PrintLine "&(customer.Name): &(balance:F2) as of &(Today:yyyy-MM-dd)"
 ```
 
 ## 4.6 Safe navigation and coalescing
@@ -134,7 +134,7 @@ Arguments may be passed by name with `:=` (VB heritage); named arguments may
 follow positional ones and may appear in any order among themselves:
 
 ```vb
-Draw(shape, color:=Color.Red, thickness:=2)
+Draw shape, color:=Color.Red, thickness:=2
 ```
 
 `Optional` parameters (Chapter 6) may be omitted; there is no `IsMissing` — an

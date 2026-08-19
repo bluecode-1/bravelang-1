@@ -16,9 +16,9 @@ Toolbox Exporter
         Require SomewhereToWrite: path <> ""
         Do
             Variable out <Close> = Try OpenWrite(path)
-            out.WriteLine(Header)
+            out.WriteLine Header
             For Each line In orders
-                out.WriteLine("&(line.Id),&(line.Total:F2)")
+                out.WriteLine "&(line.Id),&(line.Total:F2)"
             Next
             Result = Ok(orders.Count)
         End Function

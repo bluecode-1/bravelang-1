@@ -5,11 +5,21 @@
 ```vb
 x = expr            -- assignment
 x += 1              -- compound assignment: += -= *= /= &=
-DoWork(a, b:=2)     -- Sub call; no `Call` keyword needed
-Refresh             -- parameterless call: bare name, no parentheses
+DoWork a, b:=2      -- command-style Sub call (idiomatic in statement position)
+DoWork(a, b:=2)     -- parenthesized form: the same call
+Refresh             -- parameterless call: bare name
 ```
 
-A bare name in statement position calls a parameterless `Sub` (VB 5/6 style).
+**Command style** (VB 5/6 heritage — `MsgBox "Hello", vbOKOnly`): in statement
+position, a `Sub` call takes its arguments without parentheses; a bare name
+calls a parameterless `Sub`. `RaiseEvent` and `Send` statements share the
+form. Command style exists only in statement position — a call whose value is
+used (function calls, pipeline stages, arguments inside another call) always
+parenthesizes. The parenthesized statement form remains legal and means
+exactly the same thing: unlike VB6, parentheses never change passing
+semantics, because `Copy` parameters are read-only either way. `brave fmt`
+prefers command style for statement calls.
+
 `Call` is accepted before a call statement for VB nostalgia and does nothing.
 
 ## 5.2 `If` statements
@@ -54,7 +64,7 @@ its semantics.
 
 ```vb
 For i = 1 To 10 Step 2
-    PrintLine(i)
+    PrintLine i
 Next
 ```
 
@@ -65,7 +75,7 @@ inside the body. `Step` may be negative; bounds are evaluated once.
 
 ```vb
 For Each order In orders
-    Process(order)
+    Process order
 Next
 ```
 
