@@ -28,8 +28,8 @@ compatible `Outcome`):
 
 ```vb
 Function LoadApp(dir As String) As Outcome(Of App, IoError)
-    Dim cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
-    Dim theme = Try ReadConfig(dir & "/theme.toml")
+    Dynamic cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
+    Dynamic theme = Try ReadConfig(dir & "/theme.toml")
     Result = Ok(App.Assemble(cfg, theme))
 End Function
 ```
@@ -62,7 +62,7 @@ ends), or repairs the situation and **retries the whole body**:
 
 ```vb
 Function FetchQuote(symbol As String) As Quote
-    Dim attempts As Integer = 0
+    Dynamic attempts As Integer = 0
     Do
         Result = marketFeed.Request(symbol)      -- may fail
     Ensure

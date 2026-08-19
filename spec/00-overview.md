@@ -33,7 +33,7 @@ feature:
 |---|---|
 | Keyword block syntax (`Sub … End Sub`, `If … End If`), case-insensitive identifiers | Ch. 1 |
 | `:` statement separator, `Rem`, `#…#` date literals | Ch. 1 |
-| `Dim x As T` declarations, `Const`, `Option`-style strictness (always on) | Ch. 3 |
+| `Dynamic x As T` declarations (VB's `Dim`, renamed), `Const`, `Option`-style strictness (always on) | Ch. 3 |
 | `Copy`/`Alias` parameter modes (VB's `ByVal`/`ByRef`, renamed), `Optional` parameters with defaults, `ParamArray`, named arguments `name:=value` | Ch. 6 |
 | Operators `&` (concat), `\` (integer div), `Mod`, `^`, `<>`, `Like` | Ch. 4 |
 | `Select Case` with ranges and `Case Is`, `With` blocks, `For…Next`, `Do…Loop`, `Exit` | Ch. 5 |
@@ -75,7 +75,7 @@ feature:
 | `Select Match` pattern matching: destructuring, guards, exhaustiveness | Rust, F#, Swift | Ch. 10 |
 | Pipeline operator `\|>` | F#, Elixir | Ch. 4 |
 | String interpolation `$"…{expr}…"` | C#, Kotlin, Swift | Ch. 1, 4 |
-| Local type inference (`Dim x = …`) | Kotlin, Swift, F# | Ch. 3 |
+| Local type inference (`Dynamic x = …`) | Kotlin, Swift, F# | Ch. 3 |
 | `--` line comments and `---` doc comments | Lua | Ch. 1 |
 | Implicit line continuation (no continuation character) | Swift, Kotlin, Go | Ch. 1 |
 | `=>` expression bodies for routines and getters | Dart | Ch. 6, 8 |
@@ -97,7 +97,7 @@ feature:
 -- hello.brv — the canonical first program
 Module Hello
     Public Sub Main()
-        Dim name = "world"                 -- inferred As String
+        Dynamic name = "world"                 -- inferred As String
         PrintLine($"Hello, {name}!")       -- string interpolation
     End Sub
 End Module
@@ -111,7 +111,7 @@ Function Sqrt(x As Double) As Double
     Require
         NonNegative: x >= 0
     Do
-        Dim guess = If(x > 1, x / 2, 1.0)
+        Dynamic guess = If(x > 1, x / 2, 1.0)
         Do Until Abs(guess * guess - x) < 0.000001
             Invariant guess > 0
             guess = (guess + x / guess) / 2
@@ -140,7 +140,7 @@ Function AreaOf(s As Shape) As Double
     End Select
 End Function
 
-Dim total = shapes |> Map(AddressOf AreaOf) |> Sum()
+Dynamic total = shapes |> Map(AddressOf AreaOf) |> Sum()
 ```
 
 Events, exactly the way a VB 5/6 programmer remembers them:
@@ -173,6 +173,9 @@ Brave is not backward compatible with either parent. The notable removals:
   after commas, operators, open brackets, `|>`, `:=`, and `=>`.
 - **`ByVal`/`ByRef` are renamed `Copy`/`Alias`.** `Copy` is the default and is
   normally omitted; `Alias` marks the caller-visible exception.
+- **`Dim` is renamed `Dynamic`.** The name says the *value* may change
+  (contrast `Let`) — it never means dynamically typed; Brave has no `Variant`.
+  `ReDim` keeps its historical name.
 - **`Integer` is 64-bit** (VB6's was 16-bit). Fixed-width types exist in the
   library for interop.
 - **Nulls are opt-in.** `Nothing` inhabits only optional types (`T?`).

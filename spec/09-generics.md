@@ -24,7 +24,7 @@ End Class
 Function FirstOf(Of T)(xs As Iterable(Of T)) As T?
 ```
 
-Instantiation: `Dim s As New Stack(Of Integer)`. Routine type arguments are
+Instantiation: `Dynamic s As New Stack(Of Integer)`. Routine type arguments are
 inferred from the arguments where possible; explicit form is
 `FirstOf(Of String)(names)`.
 

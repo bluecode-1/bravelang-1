@@ -48,7 +48,7 @@ CreatesClause  ::= "Creates" Identifier {"," Identifier} NL
 Member      ::= AttributeDecl | RoutineDecl | PropertyDecl | EventDecl
               | ChoiceDecl | EnumDecl | StructureDecl
 AttributeDecl ::= Visibility ["Late"] ["WithEvents"]
-                  ("Dim" | "Let" | "Const" | "Shared" "Dim")
+                  ("Dynamic" | "Let" | "Const" | "Shared" "Dynamic")
                   Declarators NL
 Declarators ::= Declarator {"," Declarator} ["As" Type] ["=" Expr]
 Declarator  ::= Identifier ["<" "Close" ">"]
@@ -118,7 +118,7 @@ Statement   ::= ( DeclStmt | AssignStmt | CallStmt | IfStmt | SelectStmt
                 | ForStmt | ForEachStmt | DoStmt | WithStmt | CheckStmt
                 | FailStmt | ReturnStmt | ExitStmt | ContinueStmt
                 | RaiseEventStmt | AttachStmt | SendStmt | RetryStmt ) NL
-DeclStmt    ::= ["Late"] ("Dim" | "Let" | "Const") ( Declarators
+DeclStmt    ::= ["Late"] ("Dynamic" | "Let" | "Const") ( Declarators
                 | "(" Identifier {"," Identifier} ")" "=" Expr )
 AssignStmt  ::= Target ("=" | "+=" | "-=" | "*=" | "/=" | "&=") Expr
 IfStmt      ::= "If" Expr "Then" ( Statement ["Else" Statement]

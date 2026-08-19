@@ -47,7 +47,7 @@ The language specification lives in [`spec/`](spec/):
 | [00 – Overview](spec/00-overview.md) | Design goals, influences, guided tour, departures |
 | [01 – Lexical Structure](spec/01-lexical-structure.md) | Tokens, literals, comments, case rules |
 | [02 – Types](spec/02-types.md) | Scalars, strings, optionals, tuples, structures, units of measure |
-| [03 – Declarations & Scope](spec/03-declarations-and-scope.md) | `Dim`, `Let`, `Const`, inference, scoping |
+| [03 – Declarations & Scope](spec/03-declarations-and-scope.md) | `Dynamic`, `Let`, `Const`, inference, scoping |
 | [04 – Expressions & Operators](spec/04-expressions-and-operators.md) | Operators, precedence, pipeline, lambdas, interpolation |
 | [05 – Statements & Control Flow](spec/05-statements-and-control-flow.md) | `If`, `Select`, loops with invariants, `With` |
 | [06 – Procedures](spec/06-procedures.md) | `Sub`/`Function`, parameters, `Result`, CQS, `Once`, `Static` |

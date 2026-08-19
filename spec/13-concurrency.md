@@ -53,13 +53,13 @@ End Actor
 ## 13.2 Spawning, sending, awaiting
 
 ```vb
-Dim counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
+Dynamic counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
 
 Send counter.Reserve(4)                        -- cast: returns immediately
 
-Dim left = Await counter.Remaining()           -- call: suspends this task
-Dim leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
-Dim n = Await leftTask                          -- await later / combine
+Dynamic left = Await counter.Remaining()           -- call: suspends this task
+Dynamic leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
+Dynamic n = Await leftTask                          -- await later / combine
 ```
 
 - `Spawn` creates the actor, runs its creation procedure inside the actor's own

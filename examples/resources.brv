@@ -15,7 +15,7 @@ Module Exporter
                            path As String) As Outcome(Of Integer, IoError)
         Require SomewhereToWrite: path <> ""
         Do
-            Dim out <Close> = Try OpenWrite(path)
+            Dynamic out <Close> = Try OpenWrite(path)
             out.WriteLine(Header())
             For Each line In orders
                 out.WriteLine($"{line.Id},{line.Total:F2}")

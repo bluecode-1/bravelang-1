@@ -50,7 +50,7 @@ the whole language, with the surface syntax of modern optionals:
 
 ```vb
 Function FindUser(id As Integer) As User?
-Dim u = FindUser(7)
+Dynamic u = FindUser(7)
 PrintLine(u?.Name ?? "<unknown>")
 If u IsNot Nothing Then
     u.Promote()          -- u : User here, no unwrap needed
@@ -67,10 +67,10 @@ enforced by a runtime first-read check instead of the static rule.
 Tuples are anonymous structural types with optional element names:
 
 ```vb
-Dim pair As (Integer, String) = (42, "answer")
-Dim pt = (X:=3.0, Y:=4.0)          -- type (X As Double, Y As Double)
+Dynamic pair As (Integer, String) = (42, "answer")
+Dynamic pt = (X:=3.0, Y:=4.0)          -- type (X As Double, Y As Double)
 PrintLine(pt.X)
-Dim (a, b) = pair                   -- destructuring declaration
+Dynamic (a, b) = pair                   -- destructuring declaration
 ```
 
 Tuples are expanded (value) types, compared element-wise by `=`.
@@ -97,7 +97,7 @@ End Structure
 Structures may declare routines, properties, contracts, and invariants; they may
 implement deferred classes (interfaces) but may not inherit classes and are
 implicitly `Frozen`. Structures are immutable unless a field is declared
-`Public Dim`; the convention is immutability.
+`Public Dynamic`; the convention is immutability.
 
 ## 2.6 Classes and reference semantics
 
@@ -132,11 +132,11 @@ Unit Second Symbol "s"
 Unit Kilogram Symbol "kg"
 Unit Newton = Kilogram * Meter / Second ^ 2
 
-Dim distance As Double(Of Meter) = 100.0(Of Meter)
-Dim elapsed As Double(Of Second) = 9.58(Of Second)
-Dim speed = distance / elapsed          -- Double(Of Meter/Second)
+Dynamic distance As Double(Of Meter) = 100.0(Of Meter)
+Dynamic elapsed As Double(Of Second) = 9.58(Of Second)
+Dynamic speed = distance / elapsed          -- Double(Of Meter/Second)
 
-Dim wrong = distance + elapsed          -- compile-time error: unit mismatch
+Dynamic wrong = distance + elapsed          -- compile-time error: unit mismatch
 ```
 
 Rules:

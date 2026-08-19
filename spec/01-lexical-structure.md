@@ -24,7 +24,7 @@ case are a compile-time error.
   the construct is grammatically complete:
 
   ```vb
-  Dim total = orders
+  Dynamic total = orders
       |> Filter(Function(o) o.Paid)
       |> Map(Function(o) o.Amount)
       |> Sum()
@@ -73,8 +73,8 @@ The reserved words of Brave 0.1:
 ```
 Actor      AddressOf  Alias      And        AndAlso    As         Attach
 Await      Case       Check      Child      Choice     Class      Const
-Copy       Creates    Currency   Decreases  Deferred   Detach     Dim
-Do         Each       Else       ElseIf     End        Ensure     Enum
+Copy       Creates    Currency   Decreases  Deferred   Detach     Do
+Dynamic    Each       Else       ElseIf     End        Ensure     Enum
 Event      Exit       Extends    Fail       False      For        Friend
 Frozen     Function   Get        Handles    If         Implies    Imports
 Impure     In         Inherits   Into       Invariant  Is         IsNot

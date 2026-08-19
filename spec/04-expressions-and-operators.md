@@ -47,7 +47,7 @@ is evaluated. Both branches must unify to one type.
 to `F(x)`.
 
 ```vb
-Dim report = LoadOrders("2026-08")
+Dynamic report = LoadOrders("2026-08")
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
     |> Map(Function(o) $"{o.Id}: {o.Total}")
@@ -63,17 +63,17 @@ equivalent to naming the routine directly.
 Lambda expressions use VB.NET-flavored syntax:
 
 ```vb
-Dim double_ = Function(x As Integer) x * 2          -- expression lambda
-Dim log = Sub(msg As String) PrintLine("[log] " & msg)
+Dynamic double_ = Function(x As Integer) x * 2          -- expression lambda
+Dynamic log = Sub(msg As String) PrintLine("[log] " & msg)
 
-Dim clamp = Function(x As Double) As Double          -- block lambda
+Dynamic clamp = Function(x As Double) As Double          -- block lambda
                 If x < 0 Then Return 0
                 Result = Min(x, 1.0)
             End Function
 ```
 
 Parameter types may be omitted when the target type determines them. Lambdas
-close over variables by reference; capturing a `Dim` loop variable captures the
+close over variables by reference; capturing a `Dynamic` loop variable captures the
 per-iteration instance.
 
 `AddressOf RoutineName` yields a routine value (VB heritage); its type is a
@@ -110,9 +110,9 @@ PrintLine($"{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
 `New` invokes a creation procedure (Chapter 8):
 
 ```vb
-Dim a = New Account.MakeWithBalance(100@)   -- named creator
-Dim b = New Account(100@)                   -- sugar: creator named Make
-Dim p = New Point With {.X = 1.0, .Y = 2.0} -- member-init on structures
+Dynamic a = New Account.MakeWithBalance(100@)   -- named creator
+Dynamic b = New Account(100@)                   -- sugar: creator named Make
+Dynamic p = New Point With {.X = 1.0, .Y = 2.0} -- member-init on structures
 ```
 
 ## 4.8 Named and omitted arguments
@@ -134,7 +134,7 @@ and `Case` patterns:
 
 ```vb
 For Each i In 1 To 10
-Dim head = items(0 To 4)
+Dynamic head = items(0 To 4)
 ```
 
 ## 4.10 Query nothing: expression-oriented notes

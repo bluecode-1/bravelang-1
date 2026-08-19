@@ -58,7 +58,7 @@ End Class
 
 Module Demo
     Public Sub Main()
-        Dim a = New Account.MakeWithBalance("Ada", 100@)
+        Dynamic a = New Account.MakeWithBalance("Ada", 100@)
         a.Deposit(50@)
         a.Withdraw(30@)
         PrintLine($"{a.Owner}: {a.Balance():F2}")

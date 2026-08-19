@@ -119,7 +119,7 @@ Let label = Select Match code
 Irrefutable patterns may be used directly in declarations:
 
 ```vb
-Dim (quotient, remainder) = DivMod(17, 5)
+Dynamic (quotient, remainder) = DivMod(17, 5)
 Let Rect(w, h) = boundingBox     -- compile-time error unless Rect is the only variant
 ```
 

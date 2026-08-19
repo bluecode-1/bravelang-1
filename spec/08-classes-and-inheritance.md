@@ -47,9 +47,9 @@ Class Account
         End Sub
 End Class
 
-Dim a = New Account.MakeWithBalance("Ada", 100@)
-Dim b = New Account("Grace")        -- sugar for New Account.Make("Grace")
-Dim c As New Account("Linus")       -- VB declare-and-create form
+Dynamic a = New Account.MakeWithBalance("Ada", 100@)
+Dynamic b = New Account("Grace")        -- sugar for New Account.Make("Grace")
+Dynamic c As New Account("Linus")       -- VB declare-and-create form
 ```
 
 - If a class has no `Creates` clause, it gets an implicit public `Make()` with

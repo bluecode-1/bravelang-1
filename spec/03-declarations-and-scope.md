@@ -3,15 +3,17 @@
 ## 3.1 Variable declarations
 
 ```vb
-Dim count As Integer            -- mutable, default-initialized (0)
-Dim total As Double = 0.0       -- mutable, initialized
-Dim name = "Ada"                -- mutable, type inferred: String
+Dynamic count As Integer            -- mutable, default-initialized (0)
+Dynamic total As Double = 0.0       -- mutable, initialized
+Dynamic name = "Ada"                -- mutable, type inferred: String
 Let limit = 100                 -- immutable binding, type inferred
 Let origin As Point = (X:=0.0, Y:=0.0)
 Const MaxRetries As Integer = 3 -- compile-time constant
 ```
 
-- **`Dim`** declares a mutable variable (VB heritage). If no initializer is
+- **`Dynamic`** declares a mutable variable (VB's `Dim`, renamed to say what
+  it means: the value may change over time, in contrast to `Let`). The word
+  never refers to typing — every `Dynamic` variable has one static type. If no initializer is
   given, the type annotation is required and the variable receives the type's
   default value (`0`, `False`, `""`, zeroed structure). Class-typed variables
   without initializer must be `T?` or `Late` (§3.7) — an attached class type
@@ -26,7 +28,7 @@ Multiple declarators are allowed, VB-style, and every declarator has its own
 type (Brave drops VB6's foot-gun where only the last name got the type):
 
 ```vb
-Dim i, j As Integer      -- BOTH are Integer
+Dynamic i, j As Integer      -- BOTH are Integer
 ```
 
 ## 3.2 Strictness
@@ -49,13 +51,13 @@ an `If` arm, loop, `Select` case, `With`, or lambda.
 
 ## 3.4 Module-level state
 
-`Module` declarations (Chapter 14) may contain `Dim`, `Let`, and `Const` at
-module level. Module-level `Dim` is process-global mutable state and requires
-the annotation `Shared Dim` to make the choice visible:
+`Module` declarations (Chapter 14) may contain `Dynamic`, `Let`, and `Const` at
+module level. Module-level `Dynamic` is process-global mutable state and requires
+the annotation `Shared Dynamic` to make the choice visible:
 
 ```vb
 Module Telemetry
-    Shared Dim eventsLogged As Integer   -- deliberate global
+    Shared Dynamic eventsLogged As Integer   -- deliberate global
     Const Version = "0.1"
 End Module
 ```
@@ -88,7 +90,7 @@ are immutable afterward.
 
 ## 3.7 `Late` — deferred initialization
 
-A `Dim` or attribute of attached type may be marked `Late` (Dart lineage) when
+A `Dynamic` or attribute of attached type may be marked `Late` (Dart lineage) when
 it must be initialized after its declaration — the two-phase-setup cases: forms
 wiring controls, actors wiring handles, cyclic object graphs.
 
@@ -120,7 +122,7 @@ reverse declaration order.
 
 ```vb
 Sub Export(path As String)
-    Dim out <Close> = OpenWrite(path)
+    Dynamic out <Close> = OpenWrite(path)
     out.WriteLine("id,total")
     ...
 End Sub                                  -- out.Close() runs here, even on failure
@@ -135,5 +137,5 @@ End Sub                                  -- out.Close() runs here, even on failu
   the body with the resource released.
 - A failure raised by `Close()` during unwind is recorded on the failure chain
   rather than replacing the original failure.
-- `<Close>` is valid on locals (`Dim`/`Let`); attributes tie cleanup to object
+- `<Close>` is valid on locals (`Dynamic`/`Let`); attributes tie cleanup to object
   lifetime instead and are out of scope for this draft.

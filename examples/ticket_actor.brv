@@ -40,11 +40,11 @@ End Supervisor
 
 Module App
     Public Sub Main()
-        Dim office = Spawn BoxOffice()
-        Dim counter = office.counter
+        Dynamic office = Spawn BoxOffice()
+        Dynamic counter = office.counter
 
         -- Fire off ten concurrent group reservations.
-        Dim tasks = (1 To 10)
+        Dynamic tasks = (1 To 10)
             |> Map(Function(i) counter.Reserve(i * 3))
 
         For Each t In tasks

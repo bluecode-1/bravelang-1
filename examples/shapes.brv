@@ -37,7 +37,7 @@ Module Shapes
     Public Sub Main()
         Let shapes = FrozenList(Circle(2), Rect(3, 4), Rect(5, 5), Shape.Point)
 
-        Dim totalArea = shapes
+        Dynamic totalArea = shapes
             |> Map(AddressOf AreaOf)
             |> Sum()
 
