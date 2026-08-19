@@ -1,0 +1,52 @@
+' shapes.brv — Choice types, pattern matching, pipelines (Chapters 4, 10)
+Namespace Examples.Geometry
+
+Choice Shape
+    Circle(radius As Double)
+    Rect(width As Double, height As Double)
+    Point
+End Choice
+
+Module Shapes
+    Const Pi As Double = 3.141592653589793
+
+    Public Function AreaOf(ByVal s As Shape) As Double
+        Example Unit: AreaOf(Rect(1, 1)) = 1
+        Select Match s
+            Case Circle(r)
+                Result = Pi * r ^ 2
+            Case Rect(w, h)
+                Result = w * h
+            Case Point
+                Result = 0
+        End Select
+    Ensure
+        NonNegative: Result >= 0
+    End Function
+
+    Public Function Describe(ByVal s As Shape) As String
+        Result = Select Match s
+                     Case Circle(r) When r > 100 : "a huge circle"
+                     Case Circle(r) : $"circle r={r}"
+                     Case Rect(w, h) When w = h : $"square {w}×{w}"
+                     Case Rect(w, h) : $"rect {w}×{h}"
+                     Case Point : "point"
+                 End Select
+    End Function
+
+    Public Sub Main()
+        Let shapes = FrozenList(Circle(2), Rect(3, 4), Rect(5, 5), Shape.Point)
+
+        Dim totalArea = shapes
+            |> Map(AddressOf AreaOf)
+            |> Sum()
+
+        shapes
+            |> Map(AddressOf Describe)
+            |> ForEachDo(Sub(line) PrintLine(line))
+
+        PrintLine($"total area: {totalArea:F2}")
+    End Sub
+End Module
+
+End Namespace

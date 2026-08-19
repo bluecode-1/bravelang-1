@@ -1,0 +1,63 @@
+' ticket_actor.brv — actors, supervision, Outcome/Try (Chapters 12, 13)
+Namespace Examples.Tickets
+
+Actor TicketCounter
+    Creates Make
+
+    Private remaining_ As Integer
+
+    Public Sub Make(ByVal capacity As Integer)
+        Require Positive: capacity > 0
+        Do
+            remaining_ = capacity
+        End Sub
+
+    Receive Function Reserve(ByVal count As Integer) As Outcome(Of Integer, String)
+        Require Positive: count > 0
+        Do
+            If count <= remaining_ Then
+                remaining_ -= count
+                Result = Ok(remaining_)
+            Else
+                Result = Err($"only {remaining_} left")
+            End If
+        End Function
+
+    Receive Function Remaining() As Integer
+        Result = remaining_
+    End Function
+
+    Invariant
+        NeverNegative: remaining_ >= 0
+End Actor
+
+Supervisor BoxOffice
+    Strategy RestartOne
+    MaxRestarts 3 Per Seconds(10)
+
+    Child counter As New TicketCounter.Make(500)
+End Supervisor
+
+Module App
+    Public Sub Main()
+        Dim office = Spawn BoxOffice()
+        Dim counter = office.counter
+
+        ' Fire off ten concurrent group reservations.
+        Dim tasks = (1 To 10)
+            |> Map(Function(i) counter.Reserve(i * 3))
+
+        For Each t In tasks
+            Select Match Await t
+                Case Ok(left)
+                    PrintLine($"reserved — {left} remaining")
+                Case Err(reason)
+                    PrintLine($"declined: {reason}")
+            End Select
+        Next
+
+        PrintLine($"final count: {Await counter.Remaining()}")
+    End Sub
+End Module
+
+End Namespace

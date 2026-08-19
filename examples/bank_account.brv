@@ -1,0 +1,69 @@
+' bank_account.brv — Design by Contract in the VB idiom (Chapters 7, 8, 12)
+Namespace Examples.Banking
+
+Class Account
+    Creates Make, MakeWithBalance
+
+    Private balance_ As Currency
+    Private Let owner_ As String
+
+    Public Sub Make(ByVal owner As String)
+        Require Named: owner <> ""
+        Do
+            owner_ = owner
+            balance_ = 0@
+        End Sub
+
+    Public Sub MakeWithBalance(ByVal owner As String, ByVal opening As Currency)
+        Require
+            Named: owner <> ""
+            NonNegative: opening >= 0@
+        Do
+            Make(owner)
+            balance_ = opening
+        End Sub
+
+    Public Sub Deposit(ByVal amount As Currency)
+        Require Positive: amount > 0@
+        Do
+            balance_ += amount
+        Ensure
+            Credited: balance_ = Old balance_ + amount
+        End Sub
+
+    Public Sub Withdraw(ByVal amount As Currency)
+        Require
+            Positive: amount > 0@
+            Sufficient: amount <= balance_
+        Do
+            balance_ -= amount
+        Ensure
+            Debited: balance_ = Old balance_ - amount
+        End Sub
+
+    Public Function Balance() As Currency
+        Result = balance_
+    End Function
+
+    Public ReadOnly Property Owner As String
+        Get
+            Result = owner_
+        End Get
+    End Property
+
+    Invariant
+        NeverOverdrawn: balance_ >= 0@
+        OwnerNamed: owner_ <> ""
+End Class
+
+Module Demo
+    Public Sub Main()
+        Dim a = New Account.MakeWithBalance("Ada", 100@)
+        a.Deposit(50@)
+        a.Withdraw(30@)
+        PrintLine($"{a.Owner}: {a.Balance():F2}")
+        ' a.Withdraw(1000@)   ' would fail: PreconditionViolation (Sufficient)
+    End Sub
+End Module
+
+End Namespace

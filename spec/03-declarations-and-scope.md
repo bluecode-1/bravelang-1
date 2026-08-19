@@ -1,0 +1,86 @@
+# Chapter 3 — Declarations and Scope
+
+## 3.1 Variable declarations
+
+```vb
+Dim count As Integer            ' mutable, default-initialized (0)
+Dim total As Double = 0.0       ' mutable, initialized
+Dim name = "Ada"                ' mutable, type inferred: String
+Let limit = 100                 ' immutable binding, type inferred
+Let origin As Point = (X:=0.0, Y:=0.0)
+Const MaxRetries As Integer = 3 ' compile-time constant
+```
+
+- **`Dim`** declares a mutable variable (VB heritage). If no initializer is
+  given, the type annotation is required and the variable receives the type's
+  default value (`0`, `False`, `""`, zeroed structure). Class-typed and optional
+  variables without initializer must be `T?` — an attached class type cannot be
+  default-initialized (void safety).
+- **`Let`** declares an immutable binding (modern third). It must be
+  initialized. Re-assignment is a compile-time error. `Let` does not make the
+  referenced *object* immutable, only the binding.
+- **`Const`** declares a compile-time constant of scalar, `String`, or enum
+  type; the initializer must be a constant expression.
+
+Multiple declarators are allowed, VB-style, and every declarator has its own
+type (Brave drops VB6's foot-gun where only the last name got the type):
+
+```vb
+Dim i, j As Integer      ' BOTH are Integer
+```
+
+## 3.2 Strictness
+
+Brave behaves as if VB's `Option Explicit` and `Option Strict` are always on:
+every name must be declared, and no implicit narrowing occurs. There are no
+`Option` statements.
+
+## 3.3 Scope and shadowing
+
+Scopes nest: namespace → module/class → routine → block. A block is the body of
+an `If` arm, loop, `Select` case, `With`, or lambda.
+
+- A local is visible from its declaration to the end of its enclosing block.
+- Shadowing an outer *local* is a compile-time error.
+- Shadowing a class attribute by a local is legal but warned; use `Me.name` to
+  reach the attribute.
+- `For` loop variables may be declared in the header (`For Each item In xs`) and
+  scope to the loop body.
+
+## 3.4 Module-level state
+
+`Module` declarations (Chapter 14) may contain `Dim`, `Let`, and `Const` at
+module level. Module-level `Dim` is process-global mutable state and requires
+the annotation `Shared Dim` to make the choice visible:
+
+```vb
+Module Telemetry
+    Shared Dim eventsLogged As Integer   ' deliberate global
+    Const Version = "0.1"
+End Module
+```
+
+Prefer `Once` functions (Chapter 6) over shared state for lazily created
+singletons.
+
+## 3.5 Definite assignment
+
+A local declared without initializer must be definitely assigned on every path
+before first use; the compiler enforces this. `Result` in a function must be
+definitely assigned on every path that reaches the function's end (or the path
+must `Return` a value / fail).
+
+## 3.6 Attributes of objects
+
+Attribute (field) declarations appear inside classes and structures with a
+visibility modifier:
+
+```vb
+Class Account
+    Private balance_ As Currency
+    Private Let openedOn As Date = Today()
+End Class
+```
+
+`Let` attributes are assignable only inside creation procedures (Chapter 8) and
+are immutable afterward.
