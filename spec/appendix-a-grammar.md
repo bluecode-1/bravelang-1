@@ -15,13 +15,13 @@ TopDecl     ::= ClassDecl | ModuleDecl | StructureDecl | ChoiceDecl
               | EnumDecl | ActorDecl | SupervisorDecl | UnitDecl
 
 -- Types ---------------------------------------------------------------
-Type        ::= QualifiedName ["(" "Of" TypeArgs ")"] ["?"]
-              | TupleType | FunctionType | Type "(" "Of" UnitExpr ")"
+TypeExpr        ::= QualifiedName ["(" "Of" TypeArgs ")"] ["?"]
+              | TupleType | FunctionType | TypeExpr "(" "Of" UnitExpr ")"
 TupleType   ::= "(" TupleElem {"," TupleElem} ")"
-TupleElem   ::= [Identifier "As"] Type
-FunctionType::= "Function" "(" "Of" TypeArgs ")" "As" Type
+TupleElem   ::= [Identifier "Type"] TypeExpr
+FunctionType::= "Function" "(" "Of" TypeArgs ")" "Type" TypeExpr
               | "Sub" ["(" "Of" TypeArgs ")"]
-TypeArgs    ::= Type {"," Type}
+TypeArgs    ::= TypeExpr {"," TypeExpr}
 UnitExpr    ::= UnitFactor {("*" | "/") UnitFactor}
 UnitFactor  ::= Identifier ["^" IntLiteral]
 
@@ -36,11 +36,11 @@ ClassDecl   ::= [Visibility] ["Deferred" | "Frozen"] "Class" Identifier
                 [InvariantBlock]
                 "End" "Class" NL
 TypeParams  ::= "(" "Of" TypeParam {"," TypeParam} ")"
-TypeParam   ::= ["In" | "Out"] Identifier ["As" Constraint]
-Constraint  ::= Type | "{" (Type | "New") {"," (Type | "New")} "}"
+TypeParam   ::= ["In" | "Out"] Identifier ["Type" Constraint]
+Constraint  ::= TypeExpr | "{" (TypeExpr | "New") {"," (TypeExpr | "New")} "}"
 
-InheritsClause ::= "Inherits" Type NL
-                   {("Rename" Identifier "As" Identifier
+InheritsClause ::= "Inherits" TypeExpr NL
+                   {("Rename" Identifier "To" Identifier
                     | "Redefine" Identifier
                     | "Prefer" Identifier) NL}
 CreatesClause  ::= "Creates" Identifier {"," Identifier} NL
@@ -48,9 +48,9 @@ CreatesClause  ::= "Creates" Identifier {"," Identifier} NL
 Member      ::= AttributeDecl | RoutineDecl | PropertyDecl | EventDecl
               | ChoiceDecl | EnumDecl | StructureDecl
 AttributeDecl ::= Visibility ["Late"] ["WithEvents"]
-                  ("Dynamic" | "Let" | "Const" | "Shared" "Dynamic")
+                  ("Variable" | "Let" | "Const" | "Shared" "Variable")
                   Declarators NL
-Declarators ::= Declarator {"," Declarator} ["As" Type] ["=" Expr]
+Declarators ::= Declarator {"," Declarator} ["Type" TypeExpr] ["=" Expr]
 Declarator  ::= Identifier ["<" "Close" ">"]
 Visibility  ::= "Public" ["To" QualifiedName {"," QualifiedName}]
               | "Private" | "Friend"
@@ -59,7 +59,7 @@ InvariantBlock ::= "Invariant" NL {AssertionClause}
 
 -- Routines ------------------------------------------------------------
 RoutineDecl ::= [Visibility] {Modifier} ("Sub" | "Function") Identifier
-                [TypeParams] "(" [Params] ")" ["As" Type]
+                [TypeParams] "(" [Params] ")" ["Type" TypeExpr]
                 ( "=>" Expr NL
                 | NL RoutineInner "End" ("Sub" | "Function") NL )
 Modifier    ::= "Deferred" | "Frozen" | "Overrides" | "Impure" | "Receive"
@@ -78,10 +78,10 @@ ExampleClause   ::= "Example" [Identifier ":"] Expr NL
 
 Params      ::= Param {"," Param}
 Param       ::= ["Copy" | "Alias"] ["Optional"] ["ParamArray"]
-                Identifier "As" Type ["=" ConstExpr]
+                Identifier "Type" TypeExpr ["=" ConstExpr]
 
 PropertyDecl ::= [Visibility] ["ReadOnly"] "Property" Identifier
-                 ["(" Params ")"] "As" Type
+                 ["(" Params ")"] "Type" TypeExpr
                  ( ["=" Expr] NL                      -- auto-property
                  | "=>" Expr NL                       -- one-line ReadOnly getter
                  | NL [Getter] [Setter] "End" "Property" NL )
@@ -93,7 +93,7 @@ EventDecl   ::= [Visibility] "Event" Identifier "(" [Params] ")" NL
                 [RequireBlock]
 
 -- Other type declarations --------------------------------------------
-ModuleDecl  ::= [Visibility] "Module" Identifier ["Extends" Type] NL
+ModuleDecl  ::= [Visibility] "Module" Identifier ["Extends" TypeExpr] NL
                 {Member} "End" "Module" NL
 StructureDecl ::= [Visibility] "Structure" Identifier [TypeParams] NL
                 {Member} [InvariantBlock] "End" "Structure" NL
@@ -110,7 +110,7 @@ ActorDecl   ::= [Visibility] "Actor" Identifier NL
 SupervisorDecl ::= [Visibility] "Supervisor" Identifier NL
                 "Strategy" ("RestartOne"|"RestartAll"|"Escalate") NL
                 ["MaxRestarts" IntLiteral "Per" Expr NL]
-                {"Child" [Identifier "As"] "New" CreationCall NL}
+                {"Child" [Identifier "Type"] "New" CreationCall NL}
                 "End" "Supervisor" NL
 
 -- Statements ----------------------------------------------------------
@@ -118,7 +118,7 @@ Statement   ::= ( DeclStmt | AssignStmt | CallStmt | IfStmt | SelectStmt
                 | ForStmt | ForEachStmt | DoStmt | WithStmt | CheckStmt
                 | FailStmt | ReturnStmt | ExitStmt | ContinueStmt
                 | RaiseEventStmt | AttachStmt | SendStmt | RetryStmt ) NL
-DeclStmt    ::= ["Late"] ("Dynamic" | "Let" | "Const") ( Declarators
+DeclStmt    ::= ["Late"] ("Variable" | "Let" | "Const") ( Declarators
                 | "(" Identifier {"," Identifier} ")" "=" Expr )
 AssignStmt  ::= Target ("=" | "+=" | "-=" | "*=" | "/=" | "&=") Expr
 IfStmt      ::= "If" Expr "Then" ( Statement ["Else" Statement]
@@ -132,7 +132,7 @@ CaseArm     ::= "Case" ( "Else" | Pattern {"," Pattern} ["When" Expr] ) NL
 Pattern     ::= Literal | "Nothing" | Expr "To" Expr | "Is" CompareOp Expr
               | Identifier ["(" PatternArgs ")"]      -- variant / binding
               | "(" Pattern {"," Pattern} ")"          -- tuple
-              | Identifier "As" Type                   -- type test
+              | Identifier "Type" TypeExpr                   -- type test
 PatternArgs ::= [Identifier ":="] Pattern {"," [Identifier ":="] Pattern}
 ForStmt     ::= "For" Identifier "=" Expr "To" Expr ["Step" Expr] NL
                 LoopBody "Next"
@@ -160,6 +160,6 @@ Expr        ::= see chapter 4; notable prefix forms:
               | "Old" Expr                      -- Ensure clauses only
               | "If" "(" Expr "," Expr "," Expr ")"
               | "Select" "Match" Expr NL {ExprCaseArm} "End" "Select"
-CreationCall::= Type ["." Identifier] "(" [Args] ")"
+CreationCall::= TypeExpr ["." Identifier] "(" [Args] ")"
 Args        ::= [Identifier ":="] Expr {"," [Identifier ":="] Expr}
 ```

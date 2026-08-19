@@ -13,17 +13,17 @@ A taste:
 
 ```vb
 Class Account
-    Private balance_ As Currency
+    Private balance_ Type Currency
 
     Creates Make
 
-    Public Sub Make(opening As Currency)
+    Public Sub Make(opening Type Currency)
         Require NonNegative: opening >= 0@
         Do
             balance_ = opening
         End Sub
 
-    Public Sub Deposit(amount As Currency)
+    Public Sub Deposit(amount Type Currency)
         Require Positive: amount > 0@
         Do
             balance_ = balance_ + amount
@@ -31,7 +31,7 @@ Class Account
             Grew: balance_ = Old balance_ + amount
         End Sub
 
-    Public Function Balance() As Currency => balance_
+    Public Function Balance() Type Currency => balance_
 
     Invariant
         NeverOverdrawn: balance_ >= 0@
@@ -47,7 +47,7 @@ The language specification lives in [`spec/`](spec/):
 | [00 – Overview](spec/00-overview.md) | Design goals, influences, guided tour, departures |
 | [01 – Lexical Structure](spec/01-lexical-structure.md) | Tokens, literals, comments, case rules |
 | [02 – Types](spec/02-types.md) | Scalars, strings, optionals, tuples, structures, units of measure |
-| [03 – Declarations & Scope](spec/03-declarations-and-scope.md) | `Dynamic`, `Let`, `Const`, inference, scoping |
+| [03 – Declarations & Scope](spec/03-declarations-and-scope.md) | `Variable`, `Let`, `Const`, inference, scoping |
 | [04 – Expressions & Operators](spec/04-expressions-and-operators.md) | Operators, precedence, pipeline, lambdas, interpolation |
 | [05 – Statements & Control Flow](spec/05-statements-and-control-flow.md) | `If`, `Select`, loops with invariants, `With` |
 | [06 – Procedures](spec/06-procedures.md) | `Sub`/`Function`, parameters, `Result`, CQS, `Once`, `Static` |

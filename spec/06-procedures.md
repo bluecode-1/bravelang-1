@@ -17,7 +17,7 @@ Brave has two kinds of routines, and the distinction carries meaning
     [Rescue ...]
 End Sub
 
-[visibility] [modifiers] Function Name([parameters]) As ReturnType
+[visibility] [modifiers] Function Name([parameters]) Type ReturnType
     ...same clause order...
 End Function
 ```
@@ -36,8 +36,8 @@ A routine whose body is a single expression may use the `=>` form (Dart
 lineage) instead of a block:
 
 ```vb
-Function Twice(x As Integer) As Integer => x * 2
-Sub Log(msg As String) => PrintLine("[app] " & msg)
+Function Twice(x Type Integer) Type Integer => x * 2
+Sub Log(msg Type String) => PrintLine("[app] " & msg)
 ```
 
 For a function, the expression is `Result`; for a sub, it must be a single
@@ -48,10 +48,10 @@ matching short form (§8.5).
 ## 6.2 Parameters
 
 ```vb
-Sub Draw(shape As Shape,
-         Alias surface As Canvas,
-         Optional thickness As Integer = 1,
-         ParamArray layers As Array(Of Layer))
+Sub Draw(shape Type Shape,
+         Alias surface Type Canvas,
+         Optional thickness Type Integer = 1,
+         ParamArray layers Type Array(Of Layer))
 ```
 
 - **`Copy`** (the default — VB's `ByVal`, renamed) passes a copy of the
@@ -76,7 +76,7 @@ starts definitely-unassigned, and holds the value returned when control reaches
 assign-to-function-name form is **not** supported.
 
 ```vb
-Function Max3(a As Integer, b As Integer, c As Integer) As Integer
+Function Max3(a Type Integer, b Type Integer, c Type Integer) Type Integer
     Result = a
     If b > Result Then Result = b
     If c > Result Then Result = c
@@ -90,7 +90,7 @@ calls return the recorded `Result` (functions) or do nothing (subs). This is
 Eiffel's initialization idiom, replacing most global state:
 
 ```vb
-Once Function AppConfig() As Configuration
+Once Function AppConfig() Type Configuration
     Result = Configuration.LoadFrom("app.toml")
 End Function
 ```
@@ -106,7 +106,7 @@ A `Sub` may declare `Static` locals that persist across calls (VB heritage):
 
 ```vb
 Sub Tick()
-    Static calls As Integer
+    Static calls Type Integer
     calls += 1
     If calls Mod 100 = 0 Then PrintLine($"{calls} ticks")
 End Sub
@@ -148,7 +148,7 @@ Any routine may carry a one-line machine-readable summary that tooling surfaces
 in completion lists and that `brave prove` prints in reports:
 
 ```vb
-Function Median(xs As List(Of Double)) As Double
+Function Median(xs Type List(Of Double)) Type Double
     Purpose "The middle value of a sorted copy of xs."
     Require NotEmpty: xs.Count > 0
     Do

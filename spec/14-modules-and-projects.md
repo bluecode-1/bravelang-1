@@ -8,9 +8,9 @@ formalized:
 
 ```vb
 Module Geometry
-    Const Pi As Double = 3.141592653589793
+    Const Pi Type Double = 3.141592653589793
 
-    Public Function AreaOfCircle(r As Double) As Double
+    Public Function AreaOfCircle(r Type Double) Type Double
         Require NonNegative: r >= 0
         Do
             Result = Pi * r ^ 2
@@ -83,7 +83,7 @@ constants = { Debug = false }
 ```
 
 - `startup` names the **Startup Object**: a module with
-  `Public Sub Main()` or `Public Sub Main(args As Array(Of String))`.
+  `Public Sub Main()` or `Public Sub Main(args Type Array(Of String))`.
 - Assertion monitoring (§7.6) and `#If` constants (§1.9) are per-configuration
   here — never in source.
 - Dependencies are fetched from the package registry or a path; each dependency

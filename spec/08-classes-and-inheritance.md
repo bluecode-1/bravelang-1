@@ -29,17 +29,17 @@ ordinary `Sub`s listed in the `Creates` clause:
 Class Account
     Creates Make, MakeWithBalance
 
-    Private balance_ As Currency
-    Private Let owner_ As String
+    Private balance_ Type Currency
+    Private Let owner_ Type String
 
-    Public Sub Make(owner As String)
+    Public Sub Make(owner Type String)
         Require Named: owner <> ""
         Do
             owner_ = owner
             balance_ = 0@
         End Sub
 
-    Public Sub MakeWithBalance(owner As String, opening As Currency)
+    Public Sub MakeWithBalance(owner Type String, opening Type Currency)
         Require NonNegative: opening >= 0@
         Do
             Make(owner)
@@ -47,9 +47,9 @@ Class Account
         End Sub
 End Class
 
-Dynamic a = New Account.MakeWithBalance("Ada", 100@)
-Dynamic b = New Account("Grace")        -- sugar for New Account.Make("Grace")
-Dynamic c As New Account("Linus")       -- VB declare-and-create form
+Variable a = New Account.MakeWithBalance("Ada", 100@)
+Variable b = New Account("Grace")        -- sugar for New Account.Make("Grace")
+Variable c Type New Account("Linus")       -- VB declare-and-create form
 ```
 
 - If a class has no `Creates` clause, it gets an implicit public `Make()` with
@@ -67,20 +67,20 @@ A class may inherit from **several** classes (Eiffel). Each parent gets its own
 ```vb
 Class Amphibian
     Inherits Car
-        Rename Drive As DriveOnLand
+        Rename Drive To DriveOnLand
         Redefine Describe
     Inherits Boat
-        Rename Drive As DriveOnWater
+        Rename Drive To DriveOnWater
         Prefer Hull                       -- resolve repeated-inheritance clash
     Creates Make
 
-    Overrides Function Describe() As String
+    Overrides Function Describe() Type String
         Result = Precursor(Car) & " / " & Precursor(Boat)
     End Function
 End Class
 ```
 
-- **`Rename Old As New`** gives an inherited feature a new name in this class,
+- **`Rename Old To New`** gives an inherited feature a new name in this class,
   eliminating a clash or improving vocabulary. Clients of the parent type still
   call the parent name; dynamic binding maps it to the renamed feature.
 - **`Redefine Name`** declares intent to override; the class must then provide
@@ -120,19 +120,19 @@ is an attribute or a computed property, and a library may change one into the
 other without breaking source compatibility (**uniform access principle**).
 
 ```vb
-Public Property Radius As Double
+Public Property Radius Type Double
     Get
         Result = radius_
     End Get
-    Set(value As Double)
+    Set(value Type Double)
         Require Positive: value > 0
         Do
             radius_ = value
         End Set
 End Property
 
-Public Property Name As String = "unnamed"    -- auto-property with default
-Public ReadOnly Property Area As Double
+Public Property Name Type String = "unnamed"    -- auto-property with default
+Public ReadOnly Property Area Type Double
     Get => 3.141592653589793 * radius_ ^ 2       -- expression-bodied getter
 End Property
 ```
@@ -140,14 +140,14 @@ End Property
 A `ReadOnly` computed property may collapse further to one line:
 
 ```vb
-Public ReadOnly Property Area As Double => 3.141592653589793 * radius_ ^ 2
+Public ReadOnly Property Area Type Double => 3.141592653589793 * radius_ ^ 2
 ```
 
 - `Get` bodies are queries (CQS applies); `Set` bodies are commands and may
   carry `Require`/`Ensure`.
 - Auto-properties generate a hidden backing attribute; `ReadOnly`
   auto-properties are settable only in creation procedures.
-- Indexed properties are allowed: `Property Item(i As Integer) As T` with
+- Indexed properties are allowed: `Property Item(i Type Integer) Type T` with
   use-site `xs(i)`; a class may mark one indexed property `Default`ing is not
   supported (Chapter 0, §0.4) — indexing always goes through `Item`.
 
@@ -161,7 +161,7 @@ Public ReadOnly Property Area As Double => 3.141592653589793 * radius_ ^ 2
 | `Public To A, B` | exactly the listed classes (and their descendants) — Eiffel selective export |
 
 ```vb
-Public To AuditLog, Regulator Function LedgerLines() As List(Of LedgerLine)
+Public To AuditLog, Regulator Function LedgerLines() Type List(Of LedgerLine)
 ```
 
 Selective export declares *architecture* in the code: the compiler enforces who
@@ -175,7 +175,7 @@ may access only the public interface of `T`:
 
 ```vb
 Module StringShouting Extends String
-    Public Function Shouted() As String
+    Public Function Shouted() Type String
         Result = Me.ToUpper() & "!"
     End Function
 End Module
@@ -189,6 +189,6 @@ they never override real members.
 ## 8.8 Equality
 
 `=` / `<>` on class types defaults to identity, but a class may redefine
-`Equals(other As Same) As Boolean` (with `Same` denoting the current class —
+`Equals(other Type Same) Type Boolean` (with `Same` denoting the current class —
 Eiffel's anchored typing in miniature); redefining `Equals` obliges redefining
 `HashCode`. `Is` / `IsNot` remain identity always.

@@ -15,11 +15,11 @@ Routines whose job can foreseeably not succeed return an `Outcome`:
 
 ```vb
 Choice Outcome(Of T, E)
-    Ok(value As T)
-    Err(reason As E)
+    Ok(value Type T)
+    Err(reason Type E)
 End Choice
 
-Function ReadConfig(path As String) As Outcome(Of Config, IoError)
+Function ReadConfig(path Type String) Type Outcome(Of Config, IoError)
 ```
 
 Consumption is by pattern matching, or by the **`Try` operator**, which
@@ -27,9 +27,9 @@ unwraps `Ok` and propagates `Err` to the caller (whose return type must be a
 compatible `Outcome`):
 
 ```vb
-Function LoadApp(dir As String) As Outcome(Of App, IoError)
-    Dynamic cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
-    Dynamic theme = Try ReadConfig(dir & "/theme.toml")
+Function LoadApp(dir Type String) Type Outcome(Of App, IoError)
+    Variable cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
+    Variable theme = Try ReadConfig(dir & "/theme.toml")
     Result = Ok(App.Assemble(cfg, theme))
 End Function
 ```
@@ -61,8 +61,8 @@ either restores a stable state and **fails onward** (the default when the clause
 ends), or repairs the situation and **retries the whole body**:
 
 ```vb
-Function FetchQuote(symbol As String) As Quote
-    Dynamic attempts As Integer = 0
+Function FetchQuote(symbol Type String) Type Quote
+    Variable attempts Type Integer = 0
     Do
         Result = marketFeed.Request(symbol)      -- may fail
     Ensure
@@ -80,7 +80,7 @@ Function FetchQuote(symbol As String) As Quote
 Rules:
 
 - `Rescue` runs with the failure bound to the implicit read-only variable
-  `Reason As Failure` (its class, message, and origin are inspectable).
+  `Reason Type Failure` (its class, message, and origin are inspectable).
 - **`Retry`** restarts the body; locals keep their values (that is how
   `attempts` counts). Without `Retry`, the routine fails and the same `Rescue`
   discipline applies to its caller.

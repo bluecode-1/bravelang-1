@@ -95,7 +95,7 @@ Do Until lo > hi
     Invariant Bounded: lo >= 0 AndAlso hi < items.Count
     Invariant Ordered: target >= items(lo) Implies found = False
     Decreases hi - lo
-    Dynamic mid = (lo + hi) \ 2
+    Variable mid = (lo + hi) \ 2
     ...
 Loop
 ```

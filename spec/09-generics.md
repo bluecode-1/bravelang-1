@@ -7,41 +7,41 @@ the VB `Of` syntax:
 
 ```vb
 Class Stack(Of T)
-    Private items_ As List(Of T)
+    Private items_ Type List(Of T)
 
-    Public Sub Push(item As T)
+    Public Sub Push(item Type T)
         Ensure Grew: Count = Old Count + 1
         ...
     End Sub
 
-    Public Function Peek() As T
+    Public Function Peek() Type T
         Require NotEmpty: Count > 0
         Do
             Result = items_(Count - 1)
         End Function
 End Class
 
-Function FirstOf(Of T)(xs As Iterable(Of T)) As T?
+Function FirstOf(Of T)(xs Type Iterable(Of T)) Type T?
 ```
 
-Instantiation: `Dynamic s As New Stack(Of Integer)`. Routine type arguments are
+Instantiation: `Variable s Type New Stack(Of Integer)`. Routine type arguments are
 inferred from the arguments where possible; explicit form is
 `FirstOf(Of String)(names)`.
 
 ## 9.2 Constrained genericity
 
-Constraints follow Eiffel's constrained genericity, written with `As`:
+Constraints follow Eiffel's constrained genericity, written with `Type`:
 
 ```vb
-Class SortedList(Of T As Comparable(Of T))
-Class Cache(Of K As {Hashable, Equatable(Of K)}, V)
-Function Sum(Of T As Numeric)(xs As Iterable(Of T)) As T
+Class SortedList(Of T Type Comparable(Of T))
+Class Cache(Of K Type {Hashable, Equatable(Of K)}, V)
+Function Sum(Of T Type Numeric)(xs Type Iterable(Of T)) Type T
 ```
 
 A constraint is a class (usually deferred); the parameter may be used at that
 type inside the body — including calling its contracted features, whose
 contracts are monitored as usual. Multiple constraints are braced. A `New`
-constraint (`T As {Shape, New}`) permits `New T.Make()`.
+constraint (`T Type {Shape, New}`) permits `New T.Make()`.
 
 Unconstrained parameters conform only to `Any` (the root class) and support
 `=` (identity/value per kind), `CStr`, and `HashCode`.
@@ -53,11 +53,11 @@ types:
 
 ```vb
 Deferred Class Source(Of Out T)      -- covariant: Source(Of Circle) → Source(Of Shape)
-    Deferred Function Next() As T?
+    Deferred Function Next() Type T?
 End Class
 
 Deferred Class Sink(Of In T)         -- contravariant: Sink(Of Shape) → Sink(Of Circle)
-    Deferred Sub Put(item As T)
+    Deferred Sub Put(item Type T)
 End Class
 ```
 
@@ -68,12 +68,12 @@ classes are invariant in their parameters.
 ## 9.4 Generics and contracts
 
 Contracts in generic code are checked at the *instantiated* types, so a
-`SortedList(Of T As Comparable(Of T))` inherits meaningful ordering guarantees
+`SortedList(Of T Type Comparable(Of T))` inherits meaningful ordering guarantees
 from `Comparable`'s own contract:
 
 ```vb
 Deferred Class Comparable(Of T)
-    Deferred Function CompareTo(other As T) As Integer
+    Deferred Function CompareTo(other Type T) Type Integer
         Ensure
             Reflexive: (Me Is other) Implies Result = 0
         End Function

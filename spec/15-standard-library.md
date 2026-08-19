@@ -6,12 +6,12 @@ library is the showcase of Chapter 7.
 
 ## 15.1 `Brave.Core` (implicit prelude)
 
-- **Console & basics**: `PrintLine`, `Print`, `ReadLine() As String?`,
+- **Console & basics**: `PrintLine`, `Print`, `ReadLine() Type String?`,
   `Format`, conversion functions (`CInt`, `CStr`, …).
 - **`Maybe(Of T)`, `Outcome(Of T, E)`** and their combinators (`MapOk`,
   `OrDefault`, `OkOrFail`).
 - **Collections** — all generic, all contracted:
-  - `Array(Of T)` — fixed length; `Dynamic a(0 To 9) As Integer` sugar creates
+  - `Array(Of T)` — fixed length; `Variable a(0 To 9) Type Integer` sugar creates
     `Array(Of Integer)` with bounds 0–9 (VB heritage; arbitrary lower bounds
     allowed, default 0). `ReDim a(0 To 19)` reallocates, `ReDim Preserve`
     keeps contents.

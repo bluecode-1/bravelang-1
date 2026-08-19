@@ -24,7 +24,7 @@ case are a compile-time error.
   the construct is grammatically complete:
 
   ```vb
-  Dynamic total = orders
+  Variable total = orders
       |> Filter(Function(o) o.Paid)
       |> Map(Function(o) o.Amount)
       |> Sum()
@@ -44,7 +44,7 @@ case are a compile-time error.
 ```vb
 --- Withdraws `amount` from the account.
 --- Fails the `Sufficient` precondition when funds are lacking.
-Public Sub Withdraw(amount As Currency)
+Public Sub Withdraw(amount Type Currency)
 ```
 
 There are no block comments. Note one spacing rule: `a - -b` negates twice,
@@ -71,21 +71,21 @@ trailing underscore (`balance_`); contract tags in `PascalCase`.
 The reserved words of Brave 0.1:
 
 ```
-Actor      AddressOf  Alias      And        AndAlso    As         Attach
-Await      Case       Check      Child      Choice     Class      Const
-Copy       Creates    Currency   Decreases  Deferred   Detach     Do
-Dynamic    Each       Else       ElseIf     End        Ensure     Enum
-Event      Exit       Extends    Fail       False      For        Friend
-Frozen     Function   Get        Handles    If         Implies    Imports
-Impure     In         Inherits   Into       Invariant  Is         IsNot
-Late       Let        Like       Loop       Match      Me         Mod
-Module     Namespace  New        Next       Not        Nothing    Of
-Old        Once       Optional   Or         OrElse     Out        Overrides
-ParamArray Prefer     Precursor  Private    Property   Public     Purpose
-RaiseEvent ReadOnly   Receive    Redefine   Rem        Rename     Require
-Rescue     Result     Retry      Return     Select     Send       Set
-Shared     Spawn      Static     Step       Strategy   Structure  Sub
-Supervisor Then       To         True       Try        Unit       Until
+Actor      AddressOf  Alias      And        AndAlso    Attach     Await
+Case       Check      Child      Choice     Class      Const      Copy
+Creates    Currency   Decreases  Deferred   Detach     Do         Each
+Else       ElseIf     End        Ensure     Enum       Event      Exit
+Extends    Fail       False      For        Friend     Frozen     Function
+Get        Handles    If         Implies    Imports    Impure     In
+Inherits   Into       Invariant  Is         IsNot      Late       Let
+Like       Loop       Match      Me         Mod        Module     Namespace
+New        Next       Not        Nothing    Of         Old        Once
+Optional   Or         OrElse     Out        Overrides  ParamArray Precursor
+Prefer     Private    Property   Public     Purpose    RaiseEvent ReadOnly
+Receive    Redefine   Rem        Rename     Require    Rescue     Result
+Retry      Return     Select     Send       Set        Shared     Spawn
+Static     Step       Strategy   Structure  Sub        Supervisor Then
+To         True       Try        Type       Unit       Until      Variable
 When       While      With       WithEvents Xor
 ```
 

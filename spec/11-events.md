@@ -8,8 +8,8 @@ concurrent components, see actors, Chapter 13.)
 
 ```vb
 Class Button
-    Public Event Click(at As Point)
-    Public Event Resized(oldSize As Size, newSize As Size)
+    Public Event Click(at Type Point)
+    Public Event Resized(oldSize Type Size, newSize Type Size)
 End Class
 ```
 
@@ -18,7 +18,7 @@ values — events are commands broadcast to whoever listens). Events may carry
 `Require` contracts stating what the raiser guarantees to handlers:
 
 ```vb
-Public Event Progressed(fraction As Double)
+Public Event Progressed(fraction Type Double)
     Require InRange: fraction >= 0 AndAlso fraction <= 1
 ```
 
@@ -27,7 +27,7 @@ Public Event Progressed(fraction As Double)
 Only the declaring class may raise its events, with `RaiseEvent`:
 
 ```vb
-Private Sub OnPress(at As Point)
+Private Sub OnPress(at Type Point)
     RaiseEvent Click(at)
 End Sub
 ```
@@ -44,14 +44,14 @@ writing handlers named `variable_Event` — exactly the VB 5/6 convention:
 
 ```vb
 Class Dialog
-    Private WithEvents okButton As Button
-    Private WithEvents cancelButton As Button
+    Private WithEvents okButton Type Button
+    Private WithEvents cancelButton Type Button
 
-    Private Sub okButton_Click(at As Point)
+    Private Sub okButton_Click(at Type Point)
         Confirm()
     End Sub
 
-    Private Sub cancelButton_Click(at As Point)
+    Private Sub cancelButton_Click(at Type Point)
         Close()
     End Sub
 End Class
@@ -68,7 +68,7 @@ End Class
   several sources with one routine:
 
 ```vb
-Private Sub AnyButton_Click(at As Point) Handles okButton.Click, cancelButton.Click
+Private Sub AnyButton_Click(at Type Point) Handles okButton.Click, cancelButton.Click
 ```
 
 ## 11.4 Dynamic subscription

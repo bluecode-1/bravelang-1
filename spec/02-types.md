@@ -49,8 +49,8 @@ the whole language, with the surface syntax of modern optionals:
     is re-typed as `T` when `m` is a local or `Let` binding (flow typing).
 
 ```vb
-Function FindUser(id As Integer) As User?
-Dynamic u = FindUser(7)
+Function FindUser(id Type Integer) Type User?
+Variable u = FindUser(7)
 PrintLine(u?.Name ?? "<unknown>")
 If u IsNot Nothing Then
     u.Promote()          -- u : User here, no unwrap needed
@@ -67,10 +67,10 @@ enforced by a runtime first-read check instead of the static rule.
 Tuples are anonymous structural types with optional element names:
 
 ```vb
-Dynamic pair As (Integer, String) = (42, "answer")
-Dynamic pt = (X:=3.0, Y:=4.0)          -- type (X As Double, Y As Double)
+Variable pair Type (Integer, String) = (42, "answer")
+Variable pt = (X:=3.0, Y:=4.0)          -- type (X Type Double, Y Type Double)
 PrintLine(pt.X)
-Dynamic (a, b) = pair                   -- destructuring declaration
+Variable (a, b) = pair                   -- destructuring declaration
 ```
 
 Tuples are expanded (value) types, compared element-wise by `=`.
@@ -82,10 +82,10 @@ value itself, assignment copies, and identity comparison is not applicable.
 
 ```vb
 Structure Point
-    Public X As Double
-    Public Y As Double
+    Public X Type Double
+    Public Y Type Double
 
-    Public Function DistanceTo(other As Point) As Double
+    Public Function DistanceTo(other Type Point) Type Double
         Result = Sqrt((X - other.X) ^ 2 + (Y - other.Y) ^ 2)
     End Function
 
@@ -97,7 +97,7 @@ End Structure
 Structures may declare routines, properties, contracts, and invariants; they may
 implement deferred classes (interfaces) but may not inherit classes and are
 implicitly `Frozen`. Structures are immutable unless a field is declared
-`Public Dynamic`; the convention is immutability.
+`Public Variable`; the convention is immutability.
 
 ## 2.6 Classes and reference semantics
 
@@ -132,11 +132,11 @@ Unit Second Symbol "s"
 Unit Kilogram Symbol "kg"
 Unit Newton = Kilogram * Meter / Second ^ 2
 
-Dynamic distance As Double(Of Meter) = 100.0(Of Meter)
-Dynamic elapsed As Double(Of Second) = 9.58(Of Second)
-Dynamic speed = distance / elapsed          -- Double(Of Meter/Second)
+Variable distance Type Double(Of Meter) = 100.0(Of Meter)
+Variable elapsed Type Double(Of Second) = 9.58(Of Second)
+Variable speed = distance / elapsed          -- Double(Of Meter/Second)
 
-Dynamic wrong = distance + elapsed          -- compile-time error: unit mismatch
+Variable wrong = distance + elapsed          -- compile-time error: unit mismatch
 ```
 
 Rules:

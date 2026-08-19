@@ -47,7 +47,7 @@ is evaluated. Both branches must unify to one type.
 to `F(x)`.
 
 ```vb
-Dynamic report = LoadOrders("2026-08")
+Variable report = LoadOrders("2026-08")
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
     |> Map(Function(o) $"{o.Id}: {o.Total}")
@@ -63,27 +63,27 @@ equivalent to naming the routine directly.
 Lambda expressions use VB.NET-flavored syntax:
 
 ```vb
-Dynamic double_ = Function(x As Integer) x * 2          -- expression lambda
-Dynamic log = Sub(msg As String) PrintLine("[log] " & msg)
+Variable double_ = Function(x Type Integer) x * 2          -- expression lambda
+Variable log = Sub(msg Type String) PrintLine("[log] " & msg)
 
-Dynamic clamp = Function(x As Double) As Double          -- block lambda
+Variable clamp = Function(x Type Double) Type Double          -- block lambda
                 If x < 0 Then Return 0
                 Result = Min(x, 1.0)
             End Function
 ```
 
 Parameter types may be omitted when the target type determines them. Lambdas
-close over variables by reference; capturing a `Dynamic` loop variable captures the
+close over variables by reference; capturing a `Variable` loop variable captures the
 per-iteration instance.
 
 `AddressOf RoutineName` yields a routine value (VB heritage); its type is a
-`Function(…) As …` or `Sub(…)` signature type.
+`Function(…) Type …` or `Sub(…)` signature type.
 
 Note that `=>` is not a lambda arrow: it introduces expression bodies of
 *declared* routines and getters (§6.1, §8.5). Lambdas always use the
 `Function(…)` / `Sub(…)` forms above.
 
-Function types are written `Function(Of Integer, Integer) As Boolean` and
+Function types are written `Function(Of Integer, Integer) Type Boolean` and
 `Sub(Of String)` in type position.
 
 ## 4.5 String interpolation
@@ -110,9 +110,9 @@ PrintLine($"{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
 `New` invokes a creation procedure (Chapter 8):
 
 ```vb
-Dynamic a = New Account.MakeWithBalance(100@)   -- named creator
-Dynamic b = New Account(100@)                   -- sugar: creator named Make
-Dynamic p = New Point With {.X = 1.0, .Y = 2.0} -- member-init on structures
+Variable a = New Account.MakeWithBalance(100@)   -- named creator
+Variable b = New Account(100@)                   -- sugar: creator named Make
+Variable p = New Point With {.X = 1.0, .Y = 2.0} -- member-init on structures
 ```
 
 ## 4.8 Named and omitted arguments
@@ -134,7 +134,7 @@ and `Case` patterns:
 
 ```vb
 For Each i In 1 To 10
-Dynamic head = items(0 To 4)
+Variable head = items(0 To 4)
 ```
 
 ## 4.10 Query nothing: expression-oriented notes

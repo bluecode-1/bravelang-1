@@ -15,15 +15,15 @@ one at a time, so an actor's state needs no synchronization — and its
 Actor TicketCounter
     Creates Make
 
-    Private remaining_ As Integer
+    Private remaining_ Type Integer
 
-    Public Sub Make(capacity As Integer)
+    Public Sub Make(capacity Type Integer)
         Require Positive: capacity > 0
         Do
             remaining_ = capacity
         End Sub
 
-    Receive Sub Reserve(count As Integer)
+    Receive Sub Reserve(count Type Integer)
         Require Positive: count > 0
         Do
             If count <= remaining_ Then
@@ -32,11 +32,11 @@ Actor TicketCounter
             End If
         End Sub
 
-    Receive Function Remaining() As Integer
+    Receive Function Remaining() Type Integer
         Result = remaining_
     End Function
 
-    Public Event Reserved(count As Integer)
+    Public Event Reserved(count Type Integer)
 
     Invariant
         NeverNegative: remaining_ >= 0
@@ -53,13 +53,13 @@ End Actor
 ## 13.2 Spawning, sending, awaiting
 
 ```vb
-Dynamic counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
+Variable counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
 
 Send counter.Reserve(4)                        -- cast: returns immediately
 
-Dynamic left = Await counter.Remaining()           -- call: suspends this task
-Dynamic leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
-Dynamic n = Await leftTask                          -- await later / combine
+Variable left = Await counter.Remaining()           -- call: suspends this task
+Variable leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
+Variable n = Await leftTask                          -- await later / combine
 ```
 
 - `Spawn` creates the actor, runs its creation procedure inside the actor's own
@@ -88,8 +88,8 @@ Supervisor AppSupervisor
     Strategy RestartOne          -- RestartOne | RestartAll | Escalate
     MaxRestarts 5 Per Seconds(30)
 
-    Child feed As New MarketFeed.Make("nyse")
-    Child counter As New TicketCounter.Make(500)
+    Child feed Type New MarketFeed.Make("nyse")
+    Child counter Type New TicketCounter.Make(500)
 End Supervisor
 ```
 

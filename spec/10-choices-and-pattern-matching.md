@@ -7,18 +7,18 @@ set of named variants, each with an optional payload, wearing VB block syntax:
 
 ```vb
 Choice Shape
-    Circle(radius As Double)
-    Rect(width As Double, height As Double)
+    Circle(radius Type Double)
+    Rect(width Type Double, height Type Double)
     Point
 End Choice
 
 Choice Json
     JNull
-    JBool(value As Boolean)
-    JNumber(value As Double)
-    JString(value As String)
-    JArray(items As List(Of Json))
-    JObject(fields As Map(Of String, Json))
+    JBool(value Type Boolean)
+    JNumber(value Type Double)
+    JString(value Type String)
+    JArray(items Type List(Of Json))
+    JObject(fields Type Map(Of String, Json))
 End Choice
 ```
 
@@ -36,13 +36,13 @@ Two library choices are woven into the language:
 
 ```vb
 Choice Maybe(Of T)      -- the type behind T?
-    Some(value As T)
+    Some(value Type T)
     None                -- the value of the literal `Nothing`
 End Choice
 
 Choice Outcome(Of T, E) -- expected-failure results, Chapter 12
-    Ok(value As T)
-    Err(reason As E)
+    Ok(value Type T)
+    Err(reason Type E)
 End Choice
 ```
 
@@ -52,7 +52,7 @@ End Choice
 patterns:
 
 ```vb
-Function Describe(s As Shape) As String
+Function Describe(s Type Shape) Type String
     Select Match s
         Case Circle(r) When r > 100
             Result = "a huge circle"
@@ -91,7 +91,7 @@ match that must now decide, which is the point.
 | Named-field | `Case Rect(width:=w, height:=0)` | payload by name |
 | Nested | `Case JArray(List(JNumber(n)))` | patterns nest arbitrarily |
 | Tuple | `Case (0, y)` | tuple destructuring |
-| Type test | `Case c As Circle` | runtime type test, binds typed name (for class hierarchies) |
+| Type test | `Case c Type Circle` | runtime type test, binds typed name (for class hierarchies) |
 | Nothing | `Case Nothing` / `Case Some(v)` | optionals |
 | Guard | `… When cond` | additional boolean test over bound names |
 
@@ -119,7 +119,7 @@ Let label = Select Match code
 Irrefutable patterns may be used directly in declarations:
 
 ```vb
-Dynamic (quotient, remainder) = DivMod(17, 5)
+Variable (quotient, remainder) = DivMod(17, 5)
 Let Rect(w, h) = boundingBox     -- compile-time error unless Rect is the only variant
 ```
 

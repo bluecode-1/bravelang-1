@@ -3,19 +3,18 @@
 ## 3.1 Variable declarations
 
 ```vb
-Dynamic count As Integer            -- mutable, default-initialized (0)
-Dynamic total As Double = 0.0       -- mutable, initialized
-Dynamic name = "Ada"                -- mutable, type inferred: String
+Variable count Type Integer            -- mutable, default-initialized (0)
+Variable total Type Double = 0.0       -- mutable, initialized
+Variable name = "Ada"                -- mutable, type inferred: String
 Let limit = 100                 -- immutable binding, type inferred
-Let origin As Point = (X:=0.0, Y:=0.0)
-Const MaxRetries As Integer = 3 -- compile-time constant
+Let origin Type Point = (X:=0.0, Y:=0.0)
+Const MaxRetries Type Integer = 3 -- compile-time constant
 ```
 
-- **`Dynamic`** declares a mutable variable (VB's `Dim`, renamed to say what
-  it means: the value may change over time, in contrast to `Let`). The word
-  never refers to typing — every `Dynamic` variable has one static type. If no initializer is
-  given, the type annotation is required and the variable receives the type's
-  default value (`0`, `False`, `""`, zeroed structure). Class-typed variables
+- **`Variable`** declares a mutable variable (VB's `Dim`, renamed to say
+  plainly what it introduces; contrast `Let`). If no initializer is given, the
+  type annotation is required and the variable receives the type's default
+  value (`0`, `False`, `""`, zeroed structure). Class-typed variables
   without initializer must be `T?` or `Late` (§3.7) — an attached class type
   cannot be default-initialized (void safety).
 - **`Let`** declares an immutable binding (modern third). It must be
@@ -28,7 +27,7 @@ Multiple declarators are allowed, VB-style, and every declarator has its own
 type (Brave drops VB6's foot-gun where only the last name got the type):
 
 ```vb
-Dynamic i, j As Integer      -- BOTH are Integer
+Variable i, j Type Integer      -- BOTH are Integer
 ```
 
 ## 3.2 Strictness
@@ -51,13 +50,13 @@ an `If` arm, loop, `Select` case, `With`, or lambda.
 
 ## 3.4 Module-level state
 
-`Module` declarations (Chapter 14) may contain `Dynamic`, `Let`, and `Const` at
-module level. Module-level `Dynamic` is process-global mutable state and requires
-the annotation `Shared Dynamic` to make the choice visible:
+`Module` declarations (Chapter 14) may contain `Variable`, `Let`, and `Const` at
+module level. Module-level `Variable` is process-global mutable state and requires
+the annotation `Shared Variable` to make the choice visible:
 
 ```vb
 Module Telemetry
-    Shared Dynamic eventsLogged As Integer   -- deliberate global
+    Shared Variable eventsLogged Type Integer   -- deliberate global
     Const Version = "0.1"
 End Module
 ```
@@ -80,8 +79,8 @@ visibility modifier:
 
 ```vb
 Class Account
-    Private balance_ As Currency
-    Private Let openedOn As Date = Today()
+    Private balance_ Type Currency
+    Private Let openedOn Type Date = Today()
 End Class
 ```
 
@@ -90,13 +89,13 @@ are immutable afterward.
 
 ## 3.7 `Late` — deferred initialization
 
-A `Dynamic` or attribute of attached type may be marked `Late` (Dart lineage) when
+A `Variable` or attribute of attached type may be marked `Late` (Dart lineage) when
 it must be initialized after its declaration — the two-phase-setup cases: forms
 wiring controls, actors wiring handles, cyclic object graphs.
 
 ```vb
 Class OrderForm
-    Private Late WithEvents quantityBox As TextBox   -- wired in Make
+    Private Late WithEvents quantityBox Type TextBox   -- wired in Make
 
     Public Sub Make()
         quantityBox = New TextBox()
@@ -121,8 +120,8 @@ calls `Close()` on the bound object. Multiple `<Close>` bindings close in
 reverse declaration order.
 
 ```vb
-Sub Export(path As String)
-    Dynamic out <Close> = OpenWrite(path)
+Sub Export(path Type String)
+    Variable out <Close> = OpenWrite(path)
     out.WriteLine("id,total")
     ...
 End Sub                                  -- out.Close() runs here, even on failure
@@ -137,5 +136,5 @@ End Sub                                  -- out.Close() runs here, even on failu
   the body with the resource released.
 - A failure raised by `Close()` during unwind is recorded on the failure chain
   rather than replacing the original failure.
-- `<Close>` is valid on locals (`Dynamic`/`Let`); attributes tie cleanup to object
+- `<Close>` is valid on locals (`Variable`/`Let`); attributes tie cleanup to object
   lifetime instead and are out of scope for this draft.
