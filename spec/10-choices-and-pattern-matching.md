@@ -35,12 +35,12 @@ End Choice
 Two library choices are woven into the language:
 
 ```vb
-Choice Maybe(Of T)      ' the type behind T?
+Choice Maybe(Of T)      -- the type behind T?
     Some(value As T)
-    None                ' the value of the literal `Nothing`
+    None                -- the value of the literal `Nothing`
 End Choice
 
-Choice Outcome(Of T, E) ' expected-failure results, Chapter 12
+Choice Outcome(Of T, E) -- expected-failure results, Chapter 12
     Ok(value As T)
     Err(reason As E)
 End Choice
@@ -52,7 +52,7 @@ End Choice
 patterns:
 
 ```vb
-Function Describe(ByVal s As Shape) As String
+Function Describe(s As Shape) As String
     Select Match s
         Case Circle(r) When r > 100
             Result = "a huge circle"
@@ -120,7 +120,7 @@ Irrefutable patterns may be used directly in declarations:
 
 ```vb
 Dim (quotient, remainder) = DivMod(17, 5)
-Let Rect(w, h) = boundingBox     ' compile-time error unless Rect is the only variant
+Let Rect(w, h) = boundingBox     -- compile-time error unless Rect is the only variant
 ```
 
 Refutable destructuring must go through `Select Match` — Brave has no `if-let`;

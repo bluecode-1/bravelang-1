@@ -19,7 +19,7 @@ Choice Outcome(Of T, E)
     Err(reason As E)
 End Choice
 
-Function ReadConfig(ByVal path As String) As Outcome(Of Config, IoError)
+Function ReadConfig(path As String) As Outcome(Of Config, IoError)
 ```
 
 Consumption is by pattern matching, or by the **`Try` operator**, which
@@ -27,8 +27,8 @@ unwraps `Ok` and propagates `Err` to the caller (whose return type must be a
 compatible `Outcome`):
 
 ```vb
-Function LoadApp(ByVal dir As String) As Outcome(Of App, IoError)
-    Dim cfg = Try ReadConfig(dir & "/app.toml")   ' Err returns immediately
+Function LoadApp(dir As String) As Outcome(Of App, IoError)
+    Dim cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
     Dim theme = Try ReadConfig(dir & "/theme.toml")
     Result = Ok(App.Assemble(cfg, theme))
 End Function
@@ -61,19 +61,19 @@ either restores a stable state and **fails onward** (the default when the clause
 ends), or repairs the situation and **retries the whole body**:
 
 ```vb
-Function FetchQuote(ByVal symbol As String) As Quote
+Function FetchQuote(symbol As String) As Quote
     Dim attempts As Integer = 0
     Do
-        Result = marketFeed.Request(symbol)      ' may fail
+        Result = marketFeed.Request(symbol)      -- may fail
     Ensure
         Fresh: Result.Age < Seconds(5)
     Rescue
         attempts += 1
         If attempts <= 3 Then
             SleepFor(Milliseconds(100 * attempts))
-            Retry                                 ' re-run the body from the top
+            Retry                                 -- re-run the body from the top
         End If
-        ' falling off the end re-raises the failure to the caller
+        -- falling off the end re-raises the failure to the caller
     End Function
 ```
 

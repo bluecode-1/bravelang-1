@@ -17,13 +17,13 @@ Actor TicketCounter
 
     Private remaining_ As Integer
 
-    Public Sub Make(ByVal capacity As Integer)
+    Public Sub Make(capacity As Integer)
         Require Positive: capacity > 0
         Do
             remaining_ = capacity
         End Sub
 
-    Receive Sub Reserve(ByVal count As Integer)
+    Receive Sub Reserve(count As Integer)
         Require Positive: count > 0
         Do
             If count <= remaining_ Then
@@ -36,7 +36,7 @@ Actor TicketCounter
         Result = remaining_
     End Function
 
-    Public Event Reserved(ByVal count As Integer)
+    Public Event Reserved(count As Integer)
 
     Invariant
         NeverNegative: remaining_ >= 0
@@ -53,13 +53,13 @@ End Actor
 ## 13.2 Spawning, sending, awaiting
 
 ```vb
-Dim counter = Spawn TicketCounter.Make(500)   ' counter : Handle(Of TicketCounter)
+Dim counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of TicketCounter)
 
-Send counter.Reserve(4)                        ' cast: returns immediately
+Send counter.Reserve(4)                        -- cast: returns immediately
 
-Dim left = Await counter.Remaining()           ' call: suspends this task
-Dim leftTask = counter.Remaining()             ' leftTask : Task(Of Integer)
-Dim n = Await leftTask                          ' await later / combine
+Dim left = Await counter.Remaining()           -- call: suspends this task
+Dim leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
+Dim n = Await leftTask                          -- await later / combine
 ```
 
 - `Spawn` creates the actor, runs its creation procedure inside the actor's own
@@ -85,7 +85,7 @@ Actors fail; supervisors decide what that means (Erlang lineage). A
 
 ```vb
 Supervisor AppSupervisor
-    Strategy RestartOne          ' RestartOne | RestartAll | Escalate
+    Strategy RestartOne          -- RestartOne | RestartAll | Escalate
     MaxRestarts 5 Per Seconds(30)
 
     Child feed As New MarketFeed.Make("nyse")

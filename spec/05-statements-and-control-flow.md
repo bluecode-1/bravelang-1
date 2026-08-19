@@ -3,9 +3,9 @@
 ## 5.1 Assignment and calls
 
 ```vb
-x = expr            ' assignment
-x += 1              ' compound assignment: += -= *= /= &=
-DoWork(a, b:=2)     ' Sub call — parentheses required, no `Call` keyword needed
+x = expr            -- assignment
+x += 1              -- compound assignment: += -= *= /= &=
+DoWork(a, b:=2)     -- Sub call — parentheses required, no `Call` keyword needed
 ```
 
 `Call` is accepted before a call statement for VB nostalgia and does nothing.
@@ -21,8 +21,8 @@ Else
     grade = "C"
 End If
 
-If ready Then Start()                    ' single-line form
-If ready Then Start() Else Warn()        ' single-line with Else
+If ready Then Start()                    -- single-line form
+If ready Then Start() Else Warn()        -- single-line with Else
 ```
 
 ## 5.3 `Select Case`

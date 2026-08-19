@@ -17,16 +17,11 @@ case are a compile-time error.
 
 ## 1.3 Line joining and splitting
 
-- A physical line ending in whitespace followed by `_` continues onto the next
-  physical line (VB heritage):
-
-  ```vb
-  Dim message = "a rather long piece of text " & _
-                "continued on the next line"
-  ```
-
-- Continuation is also **implicit** after a comma, an opening bracket, a binary
-  operator, `|>`, or `:=` — no `_` needed there (modern amenity):
+- Continuation is **implicit** after a comma, an opening bracket, a binary
+  operator, `|>`, `:=`, or `=>`. There is no continuation character: VB6's
+  trailing `_` is retired (Chapter 0, §0.4), and `_` is simply an identifier
+  and digit-grouping character. A statement ends at the first line break where
+  the construct is grammatically complete:
 
   ```vb
   Dim total = orders
@@ -39,18 +34,22 @@ case are a compile-time error.
 
 ## 1.4 Comments
 
-- `'` begins a comment that runs to end of line. `Rem` is accepted as a synonym
-  at the start of a statement.
-- `'''` begins a **documentation comment** attached to the following declaration.
-  Doc comments use Markdown; the first paragraph is the summary.
+- `--` begins a comment that runs to end of line (Lua's marker, equally at home
+  in Ada and Haskell). `Rem` is accepted as a synonym at the start of a
+  statement (VB heritage).
+- `---` begins a **documentation comment** attached to the following
+  declaration (the LuaDoc convention). Doc comments use Markdown; the first
+  paragraph is the summary.
 
 ```vb
-''' Withdraws `amount` from the account.
-''' Fails the `Sufficient` precondition when funds are lacking.
-Public Sub Withdraw(ByVal amount As Currency)
+--- Withdraws `amount` from the account.
+--- Fails the `Sufficient` precondition when funds are lacking.
+Public Sub Withdraw(amount As Currency)
 ```
 
-There are no block comments.
+There are no block comments. Note one spacing rule: `a - -b` negates twice,
+while `a --b` starts a comment — the formatter keeps the space. (Brave has no
+`--` decrement operator, so no other ambiguity exists.)
 
 ## 1.5 Identifiers
 
@@ -72,25 +71,27 @@ trailing underscore (`balance_`); contract tags in `PascalCase`.
 The reserved words of Brave 0.1:
 
 ```
-Actor      AddressOf  And        AndAlso    As         Await      ByRef
-ByVal      Case       Check      Child      Choice     Class      Const
-Creates    Currency   Deferred   Decreases  Dim        Do         Each
-Else       ElseIf     End        Ensure     Enum       Event      Exit
-Extends    False      For        Friend     Frozen     Function   Get
-Handles    If         Implies    Imports    In         Inherits   Into
-Invariant  Is         IsNot      Let        Like       Loop       Match
-Me         Mod        Module     Namespace  New        Next       Not
-Nothing    Of         Old        Once       Optional   Or         OrElse
-Out        Overrides  ParamArray Prefer     Precursor  Private    Property
-Public     Purpose    RaiseEvent Receive    Redefine   Rename     Require
+Actor      AddressOf  Alias      And        AndAlso    As         Attach
+Await      Case       Check      Child      Choice     Class      Const
+Copy       Creates    Currency   Decreases  Deferred   Detach     Dim
+Do         Each       Else       ElseIf     End        Ensure     Enum
+Event      Exit       Extends    Fail       False      For        Friend
+Frozen     Function   Get        Handles    If         Implies    Imports
+Impure     In         Inherits   Into       Invariant  Is         IsNot
+Late       Let        Like       Loop       Match      Me         Mod
+Module     Namespace  New        Next       Not        Nothing    Of
+Old        Once       Optional   Or         OrElse     Out        Overrides
+ParamArray Prefer     Precursor  Private    Property   Public     Purpose
+RaiseEvent ReadOnly   Receive    Redefine   Rem        Rename     Require
 Rescue     Result     Retry      Return     Select     Send       Set
-Spawn      Static     Step       Strategy   Structure  Sub        Supervisor
-Then       To         True       Try        Unit       Until      When
-While      With       WithEvents Xor
+Shared     Spawn      Static     Step       Strategy   Structure  Sub
+Supervisor Then       To         True       Try        Unit       Until
+When       While      With       WithEvents Xor
 ```
 
 `Result`, `Me`, `Old`, and `Precursor` are context-sensitive: they are reserved
-only inside routine bodies and contract clauses.
+only inside routine bodies and contract clauses. `Close` is not a keyword at
+all — it is recognized only inside a `<…>` binding attribute (§3.8).
 
 ## 1.7 Literals
 
@@ -115,7 +116,7 @@ Numeric literals may carry a **unit annotation**: `9.81(Of Meter/Second^2)`
 ```
 +  -  *  /  \  Mod  ^  &  =  <>  <  <=  >  >=  Like
 And Or Not Xor AndAlso OrElse Implies Is IsNot
-|>  ?.  ??  ?  .  ,  :  :=  (  )  {  }  _
+|>  ?.  ??  ?  .  ,  :  :=  =>  (  )  {  }
 ```
 
 `=` is assignment in statement position and equality in expression position;

@@ -1,4 +1,4 @@
-' shapes.brv — Choice types, pattern matching, pipelines (Chapters 4, 10)
+-- shapes.brv — Choice types, pattern matching, pipelines, => bodies (Ch. 4, 6, 10)
 Namespace Examples.Geometry
 
 Choice Shape
@@ -10,7 +10,7 @@ End Choice
 Module Shapes
     Const Pi As Double = 3.141592653589793
 
-    Public Function AreaOf(ByVal s As Shape) As Double
+    Public Function AreaOf(s As Shape) As Double
         Example Unit: AreaOf(Rect(1, 1)) = 1
         Select Match s
             Case Circle(r)
@@ -24,7 +24,7 @@ Module Shapes
         NonNegative: Result >= 0
     End Function
 
-    Public Function Describe(ByVal s As Shape) As String
+    Public Function Describe(s As Shape) As String
         Result = Select Match s
                      Case Circle(r) When r > 100 : "a huge circle"
                      Case Circle(r) : $"circle r={r}"

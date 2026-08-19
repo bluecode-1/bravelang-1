@@ -30,25 +30,43 @@ own line (so the contract reads as a distinct block, Eiffel-style). Without
 Modifiers: `Deferred`, `Frozen`, `Overrides`, `Once`, `Impure` (§6.6),
 `Receive` (actors, Chapter 13).
 
+### Expression bodies
+
+A routine whose body is a single expression may use the `=>` form (Dart
+lineage) instead of a block:
+
+```vb
+Function Twice(x As Integer) As Integer => x * 2
+Sub Log(msg As String) => PrintLine("[app] " & msg)
+```
+
+For a function, the expression is `Result`; for a sub, it must be a single
+call. The `=>` form admits no `Require`/`Ensure`/`Rescue`/`Example` clauses —
+a routine that carries contracts uses the block form. Property getters have a
+matching short form (§8.5).
+
 ## 6.2 Parameters
 
 ```vb
-Sub Draw(ByVal shape As Shape,
-         ByRef surface As Canvas,
-         Optional ByVal thickness As Integer = 1,
+Sub Draw(shape As Shape,
+         Alias surface As Canvas,
+         Optional thickness As Integer = 1,
          ParamArray layers As Array(Of Layer))
 ```
 
-- **`ByVal`** (the default; writing it is conventional in signatures) passes a
-  copy of the reference or value. Parameters are **read-only** inside the body —
-  Brave drops VB6's mutable value parameters; declare a local to modify a copy.
-- **`ByRef`** passes an alias; assignment to the parameter is visible to the
-  caller. `ByRef` is disallowed on functions (a query must not mutate its
-  arguments) and disallowed for properties and event arguments.
+- **`Copy`** (the default — VB's `ByVal`, renamed) passes a copy of the
+  reference or value. Parameters are **read-only** inside the body — Brave
+  drops VB6's mutable value parameters; declare a local to modify a copy.
+  Since `Copy` is the default, it is normally omitted; write it only where the
+  contrast with a neighboring `Alias` aids readability.
+- **`Alias`** (VB's `ByRef`, renamed to say what it does) passes an alias;
+  assignment to the parameter is visible to the caller. `Alias` is disallowed
+  on functions (a query must not mutate its arguments) and disallowed for
+  properties and event arguments.
 - **`Optional`** parameters carry a compile-time-evaluable default and must
   trail required ones. There is no `IsMissing`.
 - **`ParamArray`** collects trailing arguments into an `Array(Of T)`; it must be
-  last and cannot be `ByRef` or `Optional`.
+  last and cannot be `Alias` or `Optional`.
 
 ## 6.3 `Result` and `Return`
 
@@ -58,7 +76,7 @@ starts definitely-unassigned, and holds the value returned when control reaches
 assign-to-function-name form is **not** supported.
 
 ```vb
-Function Max3(ByVal a As Integer, ByVal b As Integer, ByVal c As Integer) As Integer
+Function Max3(a As Integer, b As Integer, c As Integer) As Integer
     Result = a
     If b > Result Then Result = b
     If c > Result Then Result = c
@@ -101,8 +119,8 @@ End Sub
 
 The compiler enforces that a **function** produces no observable effect:
 
-- it may not assign to attributes of any object, module-level state, or `ByRef`
-  aliases (it has none);
+- it may not assign to attributes of any object, module-level state, or
+  `Alias` parameters (it has none);
 - it may call other functions freely, and `Sub`s only on objects it created
   itself during this call (local novelty rule — building a list with `.Add` is
   fine);
@@ -120,7 +138,7 @@ The payoff: any query can be called while debugging, in a contract, or in a
 ## 6.7 Overloading
 
 Routines may be overloaded on arity and parameter types within a scope.
-Overloads must not differ only in `ByVal`/`ByRef`, only in return type, or only
+Overloads must not differ only in `Copy`/`Alias`, only in return type, or only
 in optional-parameter defaults. Resolution prefers exact type matches, then
 widening; ambiguity is a compile-time error.
 
@@ -130,7 +148,7 @@ Any routine may carry a one-line machine-readable summary that tooling surfaces
 in completion lists and that `brave prove` prints in reports:
 
 ```vb
-Function Median(ByVal xs As List(Of Double)) As Double
+Function Median(xs As List(Of Double)) As Double
     Purpose "The middle value of a sorted copy of xs."
     Require NotEmpty: xs.Count > 0
     Do

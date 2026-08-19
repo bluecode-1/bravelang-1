@@ -8,17 +8,17 @@ concurrent components, see actors, Chapter 13.)
 
 ```vb
 Class Button
-    Public Event Click(ByVal at As Point)
-    Public Event Resized(ByVal oldSize As Size, ByVal newSize As Size)
+    Public Event Click(at As Point)
+    Public Event Resized(oldSize As Size, newSize As Size)
 End Class
 ```
 
-An `Event` declares a name and a parameter list (always `ByVal`; no return
+An `Event` declares a name and a parameter list (always `Copy`; no return
 values — events are commands broadcast to whoever listens). Events may carry
 `Require` contracts stating what the raiser guarantees to handlers:
 
 ```vb
-Public Event Progressed(ByVal fraction As Double)
+Public Event Progressed(fraction As Double)
     Require InRange: fraction >= 0 AndAlso fraction <= 1
 ```
 
@@ -27,7 +27,7 @@ Public Event Progressed(ByVal fraction As Double)
 Only the declaring class may raise its events, with `RaiseEvent`:
 
 ```vb
-Private Sub OnPress(ByVal at As Point)
+Private Sub OnPress(at As Point)
     RaiseEvent Click(at)
 End Sub
 ```
@@ -47,11 +47,11 @@ Class Dialog
     Private WithEvents okButton As Button
     Private WithEvents cancelButton As Button
 
-    Private Sub okButton_Click(ByVal at As Point)
+    Private Sub okButton_Click(at As Point)
         Confirm()
     End Sub
 
-    Private Sub cancelButton_Click(ByVal at As Point)
+    Private Sub cancelButton_Click(at As Point)
         Close()
     End Sub
 End Class
@@ -68,7 +68,7 @@ End Class
   several sources with one routine:
 
 ```vb
-Private Sub AnyButton_Click(ByVal at As Point) Handles okButton.Click, cancelButton.Click
+Private Sub AnyButton_Click(at As Point) Handles okButton.Click, cancelButton.Click
 ```
 
 ## 11.4 Dynamic subscription

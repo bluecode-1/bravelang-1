@@ -9,7 +9,7 @@ the VB `Of` syntax:
 Class Stack(Of T)
     Private items_ As List(Of T)
 
-    Public Sub Push(ByVal item As T)
+    Public Sub Push(item As T)
         Ensure Grew: Count = Old Count + 1
         ...
     End Sub
@@ -21,7 +21,7 @@ Class Stack(Of T)
         End Function
 End Class
 
-Function FirstOf(Of T)(ByVal xs As Iterable(Of T)) As T?
+Function FirstOf(Of T)(xs As Iterable(Of T)) As T?
 ```
 
 Instantiation: `Dim s As New Stack(Of Integer)`. Routine type arguments are
@@ -35,7 +35,7 @@ Constraints follow Eiffel's constrained genericity, written with `As`:
 ```vb
 Class SortedList(Of T As Comparable(Of T))
 Class Cache(Of K As {Hashable, Equatable(Of K)}, V)
-Function Sum(Of T As Numeric)(ByVal xs As Iterable(Of T)) As T
+Function Sum(Of T As Numeric)(xs As Iterable(Of T)) As T
 ```
 
 A constraint is a class (usually deferred); the parameter may be used at that
@@ -52,12 +52,12 @@ Declaration-site variance (Kotlin/C# lineage) on deferred classes and function
 types:
 
 ```vb
-Deferred Class Source(Of Out T)      ' covariant: Source(Of Circle) → Source(Of Shape)
+Deferred Class Source(Of Out T)      -- covariant: Source(Of Circle) → Source(Of Shape)
     Deferred Function Next() As T?
 End Class
 
-Deferred Class Sink(Of In T)         ' contravariant: Sink(Of Shape) → Sink(Of Circle)
-    Deferred Sub Put(ByVal item As T)
+Deferred Class Sink(Of In T)         -- contravariant: Sink(Of Shape) → Sink(Of Circle)
+    Deferred Sub Put(item As T)
 End Class
 ```
 
@@ -73,7 +73,7 @@ from `Comparable`'s own contract:
 
 ```vb
 Deferred Class Comparable(Of T)
-    Deferred Function CompareTo(ByVal other As T) As Integer
+    Deferred Function CompareTo(other As T) As Integer
         Ensure
             Reflexive: (Me Is other) Implies Result = 0
         End Function

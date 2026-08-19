@@ -32,14 +32,14 @@ Class Account
     Private balance_ As Currency
     Private Let owner_ As String
 
-    Public Sub Make(ByVal owner As String)
+    Public Sub Make(owner As String)
         Require Named: owner <> ""
         Do
             owner_ = owner
             balance_ = 0@
         End Sub
 
-    Public Sub MakeWithBalance(ByVal owner As String, ByVal opening As Currency)
+    Public Sub MakeWithBalance(owner As String, opening As Currency)
         Require NonNegative: opening >= 0@
         Do
             Make(owner)
@@ -48,8 +48,8 @@ Class Account
 End Class
 
 Dim a = New Account.MakeWithBalance("Ada", 100@)
-Dim b = New Account("Grace")        ' sugar for New Account.Make("Grace")
-Dim c As New Account("Linus")       ' VB declare-and-create form
+Dim b = New Account("Grace")        -- sugar for New Account.Make("Grace")
+Dim c As New Account("Linus")       -- VB declare-and-create form
 ```
 
 - If a class has no `Creates` clause, it gets an implicit public `Make()` with
@@ -71,7 +71,7 @@ Class Amphibian
         Redefine Describe
     Inherits Boat
         Rename Drive As DriveOnWater
-        Prefer Hull                       ' resolve repeated-inheritance clash
+        Prefer Hull                       -- resolve repeated-inheritance clash
     Creates Make
 
     Overrides Function Describe() As String
@@ -124,26 +124,30 @@ Public Property Radius As Double
     Get
         Result = radius_
     End Get
-    Set(ByVal value As Double)
+    Set(value As Double)
         Require Positive: value > 0
         Do
             radius_ = value
         End Set
 End Property
 
-Public Property Name As String = "unnamed"    ' auto-property with default
+Public Property Name As String = "unnamed"    -- auto-property with default
 Public ReadOnly Property Area As Double
-    Get
-        Result = 3.141592653589793 * radius_ ^ 2
-    End Get
+    Get => 3.141592653589793 * radius_ ^ 2       -- expression-bodied getter
 End Property
+```
+
+A `ReadOnly` computed property may collapse further to one line:
+
+```vb
+Public ReadOnly Property Area As Double => 3.141592653589793 * radius_ ^ 2
 ```
 
 - `Get` bodies are queries (CQS applies); `Set` bodies are commands and may
   carry `Require`/`Ensure`.
 - Auto-properties generate a hidden backing attribute; `ReadOnly`
   auto-properties are settable only in creation procedures.
-- Indexed properties are allowed: `Property Item(ByVal i As Integer) As T` with
+- Indexed properties are allowed: `Property Item(i As Integer) As T` with
   use-site `xs(i)`; a class may mark one indexed property `Default`ing is not
   supported (Chapter 0, §0.4) — indexing always goes through `Item`.
 
@@ -176,7 +180,7 @@ Module StringShouting Extends String
     End Function
 End Module
 
-PrintLine("brave".Shouted())    ' BRAVE!
+PrintLine("brave".Shouted())    -- BRAVE!
 ```
 
 Extensions are resolved statically, only when the defining module is imported;

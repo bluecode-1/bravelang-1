@@ -1,0 +1,27 @@
+-- resources.brv — <Close> scope-bound cleanup, Outcome/Try, => bodies (Ch. 3, 6, 12)
+Namespace Examples.Files
+
+Structure OrderLine
+    Public Id As Integer
+    Public Total As Currency
+End Structure
+
+Module Exporter
+    Function Header() As String => "id,total"
+
+    --- Writes orders as CSV. The output handle is closed on every exit
+    --- path — normal return, Err propagation via Try, or failure unwind.
+    Public Function Export(orders As List(Of OrderLine),
+                           path As String) As Outcome(Of Integer, IoError)
+        Require SomewhereToWrite: path <> ""
+        Do
+            Dim out <Close> = Try OpenWrite(path)
+            out.WriteLine(Header())
+            For Each line In orders
+                out.WriteLine($"{line.Id},{line.Total:F2}")
+            Next
+            Result = Ok(orders.Count)
+        End Function
+End Module
+
+End Namespace

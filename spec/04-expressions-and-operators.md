@@ -63,10 +63,10 @@ equivalent to naming the routine directly.
 Lambda expressions use VB.NET-flavored syntax:
 
 ```vb
-Dim double_ = Function(x As Integer) x * 2          ' expression lambda
+Dim double_ = Function(x As Integer) x * 2          -- expression lambda
 Dim log = Sub(msg As String) PrintLine("[log] " & msg)
 
-Dim clamp = Function(x As Double) As Double          ' block lambda
+Dim clamp = Function(x As Double) As Double          -- block lambda
                 If x < 0 Then Return 0
                 Result = Min(x, 1.0)
             End Function
@@ -78,6 +78,10 @@ per-iteration instance.
 
 `AddressOf RoutineName` yields a routine value (VB heritage); its type is a
 `Function(…) As …` or `Sub(…)` signature type.
+
+Note that `=>` is not a lambda arrow: it introduces expression bodies of
+*declared* routines and getters (§6.1, §8.5). Lambdas always use the
+`Function(…)` / `Sub(…)` forms above.
 
 Function types are written `Function(Of Integer, Integer) As Boolean` and
 `Sub(Of String)` in type position.
@@ -106,9 +110,9 @@ PrintLine($"{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
 `New` invokes a creation procedure (Chapter 8):
 
 ```vb
-Dim a = New Account.MakeWithBalance(100@)   ' named creator
-Dim b = New Account(100@)                   ' sugar: creator named Make
-Dim p = New Point With {.X = 1.0, .Y = 2.0} ' member-init on structures
+Dim a = New Account.MakeWithBalance(100@)   -- named creator
+Dim b = New Account(100@)                   -- sugar: creator named Make
+Dim p = New Point With {.X = 1.0, .Y = 2.0} -- member-init on structures
 ```
 
 ## 4.8 Named and omitted arguments

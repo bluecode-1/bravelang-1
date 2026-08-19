@@ -1,4 +1,4 @@
-' bank_account.brv — Design by Contract in the VB idiom (Chapters 7, 8, 12)
+-- bank_account.brv — Design by Contract in the VB idiom (Chapters 7, 8, 12)
 Namespace Examples.Banking
 
 Class Account
@@ -7,14 +7,14 @@ Class Account
     Private balance_ As Currency
     Private Let owner_ As String
 
-    Public Sub Make(ByVal owner As String)
+    Public Sub Make(owner As String)
         Require Named: owner <> ""
         Do
             owner_ = owner
             balance_ = 0@
         End Sub
 
-    Public Sub MakeWithBalance(ByVal owner As String, ByVal opening As Currency)
+    Public Sub MakeWithBalance(owner As String, opening As Currency)
         Require
             Named: owner <> ""
             NonNegative: opening >= 0@
@@ -23,7 +23,7 @@ Class Account
             balance_ = opening
         End Sub
 
-    Public Sub Deposit(ByVal amount As Currency)
+    Public Sub Deposit(amount As Currency)
         Require Positive: amount > 0@
         Do
             balance_ += amount
@@ -31,7 +31,7 @@ Class Account
             Credited: balance_ = Old balance_ + amount
         End Sub
 
-    Public Sub Withdraw(ByVal amount As Currency)
+    Public Sub Withdraw(amount As Currency)
         Require
             Positive: amount > 0@
             Sufficient: amount <= balance_
@@ -62,7 +62,7 @@ Module Demo
         a.Deposit(50@)
         a.Withdraw(30@)
         PrintLine($"{a.Owner}: {a.Balance():F2}")
-        ' a.Withdraw(1000@)   ' would fail: PreconditionViolation (Sufficient)
+        -- a.Withdraw(1000@)   -- would fail: PreconditionViolation (Sufficient)
     End Sub
 End Module
 

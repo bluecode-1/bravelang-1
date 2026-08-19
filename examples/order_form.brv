@@ -1,12 +1,12 @@
-' order_form.brv — events, WithEvents, uniform access, units (Chapters 2, 8, 11)
+-- order_form.brv — events, WithEvents, Late, => getters, units (Ch. 2, 3, 8, 11)
 Namespace Examples.Shop
 
 Class OrderForm
     Inherits Form
     Creates Make
 
-    Private WithEvents quantityBox As TextBox
-    Private WithEvents orderButton As Button
+    Private Late WithEvents quantityBox As TextBox   -- Late: wired in Make
+    Private Late WithEvents orderButton As Button
     Private Let pricePerItem As Currency = 19.99@
 
     Public Sub Make()
@@ -16,25 +16,19 @@ Class OrderForm
         Layout(quantityBox, orderButton)
     End Sub
 
-    ' Uniform access: clients read Total like an attribute today,
-    ' and this Get could become a stored field tomorrow — no caller changes.
-    Public ReadOnly Property Total As Currency
-        Get
-            Result = CCur(Quantity) * pricePerItem
-        End Get
-    End Property
+    -- Uniform access: clients read Total like an attribute today,
+    -- and this Get could become a stored field tomorrow — no caller changes.
+    Public ReadOnly Property Total As Currency => CCur(Quantity) * pricePerItem
 
     Private ReadOnly Property Quantity As Integer
-        Get
-            Result = ParseInt(quantityBox.Text) ?? 0
-        End Get
+        Get => ParseInt(quantityBox.Text) ?? 0
     End Property
 
-    Private Sub quantityBox_Changed(ByVal text As String)
+    Private Sub quantityBox_Changed(text As String)
         orderButton.Enabled = Quantity > 0
     End Sub
 
-    Private Sub orderButton_Click(ByVal at As Point)
+    Private Sub orderButton_Click(at As Point)
         Require Sane: Quantity > 0
         Do
             With NewReceipt()
@@ -45,19 +39,19 @@ Class OrderForm
         End Sub
 End Class
 
-' Units of measure keep shipping math honest (§2.8).
+-- Units of measure keep shipping math honest (§2.8).
 Unit Kilogram Symbol "kg"
 Unit Kilometre Symbol "km"
 
 Module Shipping
 
-    Public Function Cost(ByVal weight As Double(Of Kilogram),
-                         ByVal distance As Double(Of Kilometre)) As Currency
+    Public Function Cost(weight As Double(Of Kilogram),
+                         distance As Double(Of Kilometre)) As Currency
         Require
             SomeWeight: weight > 0.0(Of Kilogram)
             SomeDistance: distance > 0.0(Of Kilometre)
         Do
-            Let ratePerKgKm = 0.04   ' plain Double factor
+            Let ratePerKgKm = 0.04   -- plain Double factor
             Result = CCur(ratePerKgKm * CDbl(weight * distance))
         Ensure
             Charged: Result > 0@

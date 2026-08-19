@@ -5,9 +5,9 @@ Its design draws deliberately, in equal measure, from three sources:
 
 | Third | Source | What it contributes |
 |-------|--------|---------------------|
-| 1/3 | **Visual Basic 5/6** | The surface: readable keyword syntax, `Sub`/`Function`/`End` blocks, case-insensitivity, events (`Event`, `RaiseEvent`, `WithEvents`), properties, `Select Case`, `With`, named arguments, rapid-application-development spirit |
+| 1/3 | **Visual Basic 5/6** | The surface: readable keyword syntax, `Sub`/`Function`/`End` blocks, case-insensitivity, events (`Event`, `RaiseEvent`, `WithEvents`), properties, `Select Case`, `With`, named arguments, `Copy`/`Alias` parameter modes (`ByVal`/`ByRef` renamed), rapid-application-development spirit |
 | 1/3 | **Eiffel** | The backbone: Design by Contract (`Require`/`Ensure`/`Invariant`/`Check`/`Old`), Command–Query Separation, multiple inheritance with `Rename`/`Redefine`, `Deferred`/`Frozen` features, `Once` routines, `Rescue`/`Retry`, void safety, selective export |
-| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, string interpolation, type inference, contract-backed property testing |
+| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, string interpolation, type inference, contract-backed property testing, `--` comments (Lua), `=>` expression bodies and `Late` (Dart), `<Close>` scope-bound cleanup (Lua 5.4) |
 
 A taste:
 
@@ -17,13 +17,13 @@ Class Account
 
     Creates Make
 
-    Public Sub Make(ByVal opening As Currency)
+    Public Sub Make(opening As Currency)
         Require NonNegative: opening >= 0@
         Do
             balance_ = opening
         End Sub
 
-    Public Sub Deposit(ByVal amount As Currency)
+    Public Sub Deposit(amount As Currency)
         Require Positive: amount > 0@
         Do
             balance_ = balance_ + amount
@@ -31,9 +31,7 @@ Class Account
             Grew: balance_ = Old balance_ + amount
         End Sub
 
-    Public Function Balance() As Currency
-        Result = balance_
-    End Function
+    Public Function Balance() As Currency => balance_
 
     Invariant
         NeverOverdrawn: balance_ >= 0@

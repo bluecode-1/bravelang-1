@@ -10,7 +10,7 @@ formalized:
 Module Geometry
     Const Pi As Double = 3.141592653589793
 
-    Public Function AreaOfCircle(ByVal r As Double) As Double
+    Public Function AreaOfCircle(r As Double) As Double
         Require NonNegative: r >= 0
         Do
             Result = Pi * r ^ 2
@@ -28,7 +28,7 @@ Compilation units group into dotted namespaces. A file may open with a
 **file-scoped** namespace directive, or use block form:
 
 ```vb
-Namespace Acme.Billing          ' file-scoped: rest of file is inside
+Namespace Acme.Billing          -- file-scoped: rest of file is inside
 
 Class Invoice
     ...
@@ -43,8 +43,8 @@ convention is one public type per file, named after it.
 
 ```vb
 Imports Acme.Billing
-Imports Fmt = Brave.Text.Formatting     ' alias
-Imports Brave.Core.Pipeline             ' brings extension modules into scope
+Imports Fmt = Brave.Text.Formatting     -- alias
+Imports Brave.Core.Pipeline             -- brings extension modules into scope
 ```
 
 `Imports` makes names available unqualified and activates extension modules.
@@ -83,7 +83,7 @@ constants = { Debug = false }
 ```
 
 - `startup` names the **Startup Object**: a module with
-  `Public Sub Main()` or `Public Sub Main(ByVal args As Array(Of String))`.
+  `Public Sub Main()` or `Public Sub Main(args As Array(Of String))`.
 - Assertion monitoring (§7.6) and `#If` constants (§1.9) are per-configuration
   here — never in source.
 - Dependencies are fetched from the package registry or a path; each dependency
@@ -103,7 +103,7 @@ lineage):
 | `brave prove` | contract-driven property testing (§7.7) |
 | `brave repl` | interactive session with the project loaded |
 | `brave fmt` | canonical formatter (re-cases identifiers to declaration case) |
-| `brave doc` | render `'''` docs, contracts, and `Purpose` clauses to HTML |
+| `brave doc` | render `---` docs, contracts, and `Purpose` clauses to HTML |
 
 The REPL accepts full declarations and re-declares interactively; contracts are
 monitored at level `all` in the REPL regardless of configuration.

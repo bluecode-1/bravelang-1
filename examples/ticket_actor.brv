@@ -1,4 +1,4 @@
-' ticket_actor.brv — actors, supervision, Outcome/Try (Chapters 12, 13)
+-- ticket_actor.brv — actors, supervision, Outcome/Try (Chapters 12, 13)
 Namespace Examples.Tickets
 
 Actor TicketCounter
@@ -6,13 +6,13 @@ Actor TicketCounter
 
     Private remaining_ As Integer
 
-    Public Sub Make(ByVal capacity As Integer)
+    Public Sub Make(capacity As Integer)
         Require Positive: capacity > 0
         Do
             remaining_ = capacity
         End Sub
 
-    Receive Function Reserve(ByVal count As Integer) As Outcome(Of Integer, String)
+    Receive Function Reserve(count As Integer) As Outcome(Of Integer, String)
         Require Positive: count > 0
         Do
             If count <= remaining_ Then
@@ -43,7 +43,7 @@ Module App
         Dim office = Spawn BoxOffice()
         Dim counter = office.counter
 
-        ' Fire off ten concurrent group reservations.
+        -- Fire off ten concurrent group reservations.
         Dim tasks = (1 To 10)
             |> Map(Function(i) counter.Reserve(i * 3))
 

@@ -19,7 +19,9 @@ library is the showcase of Chapter 7.
     variants that are sendable across actors.
   - `Iterable(Of T)` / `Iterator(Of T)` — deferred classes behind `For Each`.
 - **`Range`** (`1 To 10`), **`Any`** (root class), **`Comparable`,
-  `Equatable`, `Hashable`, `Numeric`** constraint classes.
+  `Equatable`, `Hashable`, `Numeric`** constraint classes, and **`Closeable`**
+  (`Sub Close()`), the protocol behind `<Close>` bindings (§3.8).
+  `Brave.Io` handles are all `Closeable`.
 - **Pipeline vocabulary** (`Brave.Core.Pipeline`): `Map`, `Filter`, `Reduce`,
   `Sum`, `SortBy`, `First`, `JoinLines`, … — all taking the collection as first
   parameter, made for `|>`.

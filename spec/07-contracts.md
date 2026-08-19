@@ -31,7 +31,7 @@ change program behavior.
 the caller**; the runtime raises a `PreconditionViolation` naming the tag.
 
 ```vb
-Public Sub Withdraw(ByVal amount As Currency)
+Public Sub Withdraw(amount As Currency)
     Require
         Positive: amount > 0@
         Sufficient: amount <= balance_
@@ -84,12 +84,12 @@ postcondition** (behavioral subtyping). Brave uses Eiffel's mechanism with
 Brave spelling:
 
 ```vb
-Overrides Function Parse(ByVal s As String) As Ast
-    Require Else                      ' OR-ed with the inherited Require
+Overrides Function Parse(s As String) As Ast
+    Require Else                      -- OR-ed with the inherited Require
         AlsoAcceptsEmpty: s = ""
     Do
         ...
-    Ensure Then                       ' AND-ed with the inherited Ensure
+    Ensure Then                       -- AND-ed with the inherited Ensure
         Positioned: Result.Span.Start = 0
     End Function
 ```
@@ -129,7 +129,7 @@ Any routine may carry `Example` clauses between the contract and `Do` — concre
 named sample calls with expected results:
 
 ```vb
-Function Clamp(ByVal x As Double, ByVal lo As Double, ByVal hi As Double) As Double
+Function Clamp(x As Double, lo As Double, hi As Double) As Double
     Require Ordered: lo <= hi
     Example Inside: Clamp(5, 0, 10) = 5
     Example Below: Clamp(-1, 0, 10) = 0

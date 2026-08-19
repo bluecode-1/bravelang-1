@@ -49,16 +49,18 @@ the whole language, with the surface syntax of modern optionals:
     is re-typed as `T` when `m` is a local or `Let` binding (flow typing).
 
 ```vb
-Function FindUser(ByVal id As Integer) As User?
+Function FindUser(id As Integer) As User?
 Dim u = FindUser(7)
 PrintLine(u?.Name ?? "<unknown>")
 If u IsNot Nothing Then
-    u.Promote()          ' u : User here, no unwrap needed
+    u.Promote()          -- u : User here, no unwrap needed
 End If
 ```
 
 `Is Nothing` / `IsNot Nothing` are the only tests; there is no null-permissive
-mode.
+mode. When an attached variable genuinely cannot be initialized at its
+declaration (two-phase setup), mark it `Late` (§3.7): attachment is then
+enforced by a runtime first-read check instead of the static rule.
 
 ## 2.4 Tuples
 
@@ -66,9 +68,9 @@ Tuples are anonymous structural types with optional element names:
 
 ```vb
 Dim pair As (Integer, String) = (42, "answer")
-Dim pt = (X:=3.0, Y:=4.0)          ' type (X As Double, Y As Double)
+Dim pt = (X:=3.0, Y:=4.0)          -- type (X As Double, Y As Double)
 PrintLine(pt.X)
-Dim (a, b) = pair                   ' destructuring declaration
+Dim (a, b) = pair                   -- destructuring declaration
 ```
 
 Tuples are expanded (value) types, compared element-wise by `=`.
@@ -83,7 +85,7 @@ Structure Point
     Public X As Double
     Public Y As Double
 
-    Public Function DistanceTo(ByVal other As Point) As Double
+    Public Function DistanceTo(other As Point) As Double
         Result = Sqrt((X - other.X) ^ 2 + (Y - other.Y) ^ 2)
     End Function
 
@@ -132,9 +134,9 @@ Unit Newton = Kilogram * Meter / Second ^ 2
 
 Dim distance As Double(Of Meter) = 100.0(Of Meter)
 Dim elapsed As Double(Of Second) = 9.58(Of Second)
-Dim speed = distance / elapsed          ' Double(Of Meter/Second)
+Dim speed = distance / elapsed          -- Double(Of Meter/Second)
 
-Dim wrong = distance + elapsed          ' compile-time error: unit mismatch
+Dim wrong = distance + elapsed          -- compile-time error: unit mismatch
 ```
 
 Rules:

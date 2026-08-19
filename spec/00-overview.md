@@ -32,9 +32,9 @@ feature:
 | Feature | Spec |
 |---|---|
 | Keyword block syntax (`Sub … End Sub`, `If … End If`), case-insensitive identifiers | Ch. 1 |
-| `'` comments, `_` line continuation, `:` statement separator, `#…#` date literals | Ch. 1 |
+| `:` statement separator, `Rem`, `#…#` date literals | Ch. 1 |
 | `Dim x As T` declarations, `Const`, `Option`-style strictness (always on) | Ch. 3 |
-| `ByVal`/`ByRef`, `Optional` parameters with defaults, `ParamArray`, named arguments `name:=value` | Ch. 6 |
+| `Copy`/`Alias` parameter modes (VB's `ByVal`/`ByRef`, renamed), `Optional` parameters with defaults, `ParamArray`, named arguments `name:=value` | Ch. 6 |
 | Operators `&` (concat), `\` (integer div), `Mod`, `^`, `<>`, `Like` | Ch. 4 |
 | `Select Case` with ranges and `Case Is`, `With` blocks, `For…Next`, `Do…Loop`, `Exit` | Ch. 5 |
 | `Property Get`/`Set` accessors | Ch. 8 |
@@ -76,6 +76,11 @@ feature:
 | Pipeline operator `\|>` | F#, Elixir | Ch. 4 |
 | String interpolation `$"…{expr}…"` | C#, Kotlin, Swift | Ch. 1, 4 |
 | Local type inference (`Dim x = …`) | Kotlin, Swift, F# | Ch. 3 |
+| `--` line comments and `---` doc comments | Lua | Ch. 1 |
+| Implicit line continuation (no continuation character) | Swift, Kotlin, Go | Ch. 1 |
+| `=>` expression bodies for routines and getters | Dart | Ch. 6, 8 |
+| `Late` deferred initialization of attached variables | Dart | Ch. 3 |
+| `<Close>` scope-bound resource cleanup | Lua 5.4 | Ch. 3 |
 | `Let` immutable bindings | F#, Rust | Ch. 3 |
 | Lightweight actors, `Spawn`/`Send`/`Ask`/`Await`, supervision trees | Erlang, Elixir | Ch. 13 |
 | `Outcome(Of T, E)` and the `Try` propagation operator | Rust | Ch. 12 |
@@ -89,11 +94,11 @@ feature:
 ## 0.3 A guided tour
 
 ```vb
-' hello.brv — the canonical first program
+-- hello.brv — the canonical first program
 Module Hello
     Public Sub Main()
-        Dim name = "world"                 ' inferred As String
-        PrintLine($"Hello, {name}!")       ' string interpolation
+        Dim name = "world"                 -- inferred As String
+        PrintLine($"Hello, {name}!")       -- string interpolation
     End Sub
 End Module
 ```
@@ -102,7 +107,7 @@ A routine with a full contract, in the Brave house style — `Require` before th
 body, `Do` introducing it, `Ensure` after:
 
 ```vb
-Function Sqrt(ByVal x As Double) As Double
+Function Sqrt(x As Double) As Double
     Require
         NonNegative: x >= 0
     Do
@@ -126,7 +131,7 @@ Choice Shape
     Rect(width As Double, height As Double)
 End Choice
 
-Function AreaOf(ByVal s As Shape) As Double
+Function AreaOf(s As Shape) As Double
     Select Match s
         Case Circle(r)
             Result = 3.141592653589793 * r ^ 2
@@ -143,7 +148,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 ```vb
 Private WithEvents okButton As Button
 
-Private Sub okButton_Click(ByVal at As Point)
+Private Sub okButton_Click(at As Point)
     PrintLine($"Clicked at {at.X}, {at.Y}")
 End Sub
 ```
@@ -162,6 +167,12 @@ Brave is not backward compatible with either parent. The notable removals:
   VB6 `Set`/`Let` assignment keywords are gone, and `Set` is free to name
   property setters.
 - **`Wend` is retired**; all condition loops are `Do … Loop`.
+- **Comments are `--`, not `'`** (Lua's marker; `Rem` survives as a nod), and
+  doc comments are `---`.
+- **The `_` continuation character is retired.** Continuation is implicit
+  after commas, operators, open brackets, `|>`, `:=`, and `=>`.
+- **`ByVal`/`ByRef` are renamed `Copy`/`Alias`.** `Copy` is the default and is
+  normally omitted; `Alias` marks the caller-visible exception.
 - **`Integer` is 64-bit** (VB6's was 16-bit). Fixed-width types exist in the
   library for interop.
 - **Nulls are opt-in.** `Nothing` inhabits only optional types (`T?`).
