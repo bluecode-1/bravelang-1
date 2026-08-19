@@ -25,7 +25,7 @@ arithmetic is provided by library routines (`WrapAdd`, …).
 ## 2.2 Strings
 
 `String` is an immutable sequence of Unicode scalar values. Ordinary string
-literals interpolate `{…}` holes (§4.5); raw `"""…"""` literals do not.
+literals interpolate `&(…)` holes (§4.5); raw `"""…"""` literals do not.
 Concatenation uses `&`. Comparison with `=` / `<>` is ordinal; the `Like` operator performs VB-style
 wildcard matching (`*`, `?`, `#`, `[a-z]`, `[!a-z]`):
 

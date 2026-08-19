@@ -74,7 +74,7 @@ feature:
 | `Choice` algebraic data types with payloads | Rust, F#, Haskell, Swift | Ch. 10 |
 | `Select Match` pattern matching: destructuring, guards, exhaustiveness | Rust, F#, Swift | Ch. 10 |
 | Pipeline operator `\|>` | F#, Elixir | Ch. 4 |
-| Markerless string interpolation — every plain string embeds `{expr}` | Swift, Kotlin | Ch. 1, 4 |
+| Default-on interpolation: `&(expr)` holes in every plain string | Swift's `\(…)`, marker respelled with VB's `&` | Ch. 1, 4 |
 | Local type inference (`Variable x = …`) | Kotlin, Swift, F# | Ch. 3 |
 | `--` line comments and `---` doc comments | Lua | Ch. 1 |
 | Implicit line continuation (no continuation character) | Swift, Kotlin, Go | Ch. 1 |
@@ -99,7 +99,7 @@ feature:
 Program Hello
     Sub Greet
         Variable name = "world"                 -- inferred type: String
-        PrintLine("Hello, {name}!")       -- string interpolation
+        PrintLine("Hello, &(name)!")       -- string interpolation
     End Sub
 End Program
 ```
@@ -150,7 +150,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 Private WithEvents okButton Type Button
 
 Private Sub okButton_Click(at Type Point)
-    PrintLine("Clicked at {at.X}, {at.Y}")
+    PrintLine("Clicked at &(at.X), &(at.Y)")
 End Sub
 ```
 
@@ -182,8 +182,9 @@ Brave is not backward compatible with either parent. The notable removals:
   patterns. The one non-annotation use of `As` — the inheritance adaptation
   clause — becomes `Rename Old To New`.
 - **Interpolation is the default; there is no `$` prefix.** Every ordinary
-  string embeds `{…}` holes; a string that needs a literal brace doubles it
-  (`{{`) or uses a raw `"""…"""` string, which never interpolates.
+  string embeds `&(…)` holes — VB's `&` concat operator doing what it always
+  did, splicing strings. A literal `&(` is written `&&(`; braces are ordinary
+  characters; raw `"""…"""` strings never interpolate.
 - **No reserved `Main`, no empty parentheses.** The entry point is the sole
   qualifying `Sub` of the project's `Program` block — any name — or any public
   parameterless `Sub` (or a startup `Form`) designated in the project file.

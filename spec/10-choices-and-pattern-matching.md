@@ -57,11 +57,11 @@ Function Describe(s Type Shape) Type String
         Case Circle(r) When r > 100
             Result = "a huge circle"
         Case Circle(r)
-            Result = "a circle of radius {r}"
+            Result = "a circle of radius &(r)"
         Case Rect(w, h) When w = h
-            Result = "a {w}×{w} square"
+            Result = "a &(w)×&(w) square"
         Case Rect(w, h)
-            Result = "a {w}×{h} rectangle"
+            Result = "a &(w)×&(h) rectangle"
         Case Point
             Result = "a point"
     End Select

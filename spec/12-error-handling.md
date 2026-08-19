@@ -48,7 +48,7 @@ from:
   component itself cannot rescue them;
 - runtime faults: integer overflow, invalid `CType`, exhausted memory,
   `OkOrFail` on an `Err`;
-- the `Fail` statement: `Fail "unreachable state {s}"`.
+- the `Fail` statement: `Fail "unreachable state &(s)"`.
 
 Failures are values of class `Failure` (with subclasses `PreconditionViolation`,
 `ArithmeticFault`, …) but they are **not** part of routine signatures: Brave has

@@ -2,6 +2,6 @@
 Program Hello
     Sub Greet
         Variable name = "world"
-        PrintLine("Hello, {name}!")
+        PrintLine("Hello, &(name)!")
     End Sub
 End Program
