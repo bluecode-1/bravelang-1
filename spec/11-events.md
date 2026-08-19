@@ -48,11 +48,11 @@ Class Dialog
     Private WithEvents cancelButton Type Button
 
     Private Sub okButton_Click(at Type Point)
-        Confirm()
+        Confirm
     End Sub
 
     Private Sub cancelButton_Click(at Type Point)
-        Close()
+        Close
     End Sub
 End Class
 ```

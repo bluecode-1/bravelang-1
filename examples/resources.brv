@@ -7,7 +7,7 @@ Structure OrderLine
 End Structure
 
 Module Exporter
-    Function Header() Type String => "id,total"
+    Function Header Type String => "id,total"
 
     --- Writes orders as CSV. The output handle is closed on every exit
     --- path — normal return, Err propagation via Try, or failure unwind.
@@ -16,7 +16,7 @@ Module Exporter
         Require SomewhereToWrite: path <> ""
         Do
             Variable out <Close> = Try OpenWrite(path)
-            out.WriteLine(Header())
+            out.WriteLine(Header)
             For Each line In orders
                 out.WriteLine("{line.Id},{line.Total:F2}")
             Next

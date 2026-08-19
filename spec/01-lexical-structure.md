@@ -27,7 +27,7 @@ case are a compile-time error.
   Variable total = orders
       |> Filter(Function(o) o.Paid)
       |> Map(Function(o) o.Amount)
-      |> Sum()
+      |> Sum
   ```
 
 - The colon `:` separates multiple statements on one line: `count = 0 : done = False`.

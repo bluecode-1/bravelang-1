@@ -59,7 +59,7 @@ InvariantBlock ::= "Invariant" NL {AssertionClause}
 
 -- Routines ------------------------------------------------------------
 RoutineDecl ::= [Visibility] {Modifier} ("Sub" | "Function") Identifier
-                [TypeParams] "(" [Params] ")" ["Type" TypeExpr]
+                [TypeParams] ["(" [Params] ")"] ["Type" TypeExpr]
                 ( "=>" Expr NL
                 | NL RoutineInner "End" ("Sub" | "Function") NL )
 Modifier    ::= "Deferred" | "Frozen" | "Overrides" | "Impure" | "Receive"
@@ -89,7 +89,7 @@ Getter      ::= "Get" ( "=>" Expr NL
                       | NL RoutineInner "End" "Get" NL )
 Setter      ::= "Set" "(" Param ")" NL RoutineInner "End" "Set" NL
 
-EventDecl   ::= [Visibility] "Event" Identifier "(" [Params] ")" NL
+EventDecl   ::= [Visibility] "Event" Identifier ["(" [Params] ")"] NL
                 [RequireBlock]
 
 -- Other type declarations --------------------------------------------
@@ -121,6 +121,7 @@ Statement   ::= ( DeclStmt | AssignStmt | CallStmt | IfStmt | SelectStmt
 DeclStmt    ::= ["Late"] ("Variable" | "Let" | "Const") ( Declarators
                 | "(" Identifier {"," Identifier} ")" "=" Expr )
 AssignStmt  ::= Target ("=" | "+=" | "-=" | "*=" | "/=" | "&=") Expr
+CallStmt    ::= Target ["(" [Args] ")"]        -- bare Target calls a parameterless Sub
 IfStmt      ::= "If" Expr "Then" ( Statement ["Else" Statement]
               | NL {Statement}
                 {"ElseIf" Expr "Then" NL {Statement}}
@@ -147,9 +148,9 @@ FailStmt    ::= "Fail" Expr
 ReturnStmt  ::= "Return" [Expr]
 ExitStmt    ::= "Exit" ("Sub"|"Function"|"For"|"Do"|"Select")
 ContinueStmt::= "Continue" ("For"|"Do")
-RaiseEventStmt ::= "RaiseEvent" Identifier "(" [Args] ")"
+RaiseEventStmt ::= "RaiseEvent" Identifier ["(" [Args] ")"]
 AttachStmt  ::= ("Attach" | "Detach") Target "," Expr
-SendStmt    ::= "Send" Target "." Identifier "(" [Args] ")"
+SendStmt    ::= "Send" Target "." Identifier ["(" [Args] ")"]
 RetryStmt   ::= "Retry"
 
 -- Expressions (precedence per §4.1) ----------------------------------
@@ -160,6 +161,6 @@ Expr        ::= see chapter 4; notable prefix forms:
               | "Old" Expr                      -- Ensure clauses only
               | "If" "(" Expr "," Expr "," Expr ")"
               | "Select" "Match" Expr NL {ExprCaseArm} "End" "Select"
-CreationCall::= TypeExpr ["." Identifier] "(" [Args] ")"
+CreationCall::= TypeExpr ["." Identifier] ["(" [Args] ")"]
 Args        ::= [Identifier ":="] Expr {"," [Identifier ":="] Expr}
 ```

@@ -5,9 +5,11 @@
 ```vb
 x = expr            -- assignment
 x += 1              -- compound assignment: += -= *= /= &=
-DoWork(a, b:=2)     -- Sub call — parentheses required, no `Call` keyword needed
+DoWork(a, b:=2)     -- Sub call; no `Call` keyword needed
+Refresh             -- parameterless call: bare name, no parentheses
 ```
 
+A bare name in statement position calls a parameterless `Sub` (VB 5/6 style).
 `Call` is accepted before a call statement for VB nostalgia and does nothing.
 
 ## 5.2 `If` statements
@@ -21,8 +23,8 @@ Else
     grade = "C"
 End If
 
-If ready Then Start()                    -- single-line form
-If ready Then Start() Else Warn()        -- single-line with Else
+If ready Then Start                    -- single-line form
+If ready Then Start Else Warn        -- single-line with Else
 ```
 
 ## 5.3 `Select Case`
@@ -32,13 +34,13 @@ Classic VB dispatch on a value, with ranges and comparisons:
 ```vb
 Select Case httpStatus
     Case 200, 201, 204
-        Proceed()
+        Proceed
     Case 300 To 399
-        FollowRedirect()
+        FollowRedirect
     Case Is >= 500
-        RetryLater()
+        RetryLater
     Case Else
-        Fail()
+        Fail
 End Select
 ```
 
@@ -74,9 +76,9 @@ Iterates anything conforming to `Iterable(Of T)` (Chapter 15).
 All four VB forms are kept:
 
 ```vb
-Do While HasWork() : ... : Loop
+Do While HasWork : ... : Loop
 Do Until queue.IsEmpty : ... : Loop
-Do : ... : Loop While Retryable()
+Do : ... : Loop While Retryable
 Do : ... : Loop Until done
 ```
 
@@ -118,8 +120,8 @@ once:
 
 ```vb
 With invoice.Header
-    .Number = NextNumber()
-    .IssuedOn = Today()
+    .Number = NextNumber
+    .IssuedOn = Today
     .Currency = "EUR"
 End With
 ```

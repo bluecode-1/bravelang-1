@@ -80,7 +80,7 @@ visibility modifier:
 ```vb
 Class Account
     Private balance_ Type Currency
-    Private Let openedOn Type Date = Today()
+    Private Let openedOn Type Date = Today
 End Class
 ```
 
@@ -97,8 +97,8 @@ wiring controls, actors wiring handles, cyclic object graphs.
 Class OrderForm
     Private Late WithEvents quantityBox Type TextBox   -- wired in Make
 
-    Public Sub Make()
-        quantityBox = New TextBox()
+    Public Sub Make
+        quantityBox = New TextBox
     End Sub
 End Class
 ```
@@ -116,7 +116,7 @@ End Class
 
 A binding may carry the attribute `<Close>` after its name (Lua 5.4 lineage).
 When the binding's scope exits — normally or by failure unwind — the runtime
-calls `Close()` on the bound object. Multiple `<Close>` bindings close in
+calls `Close` on the bound object. Multiple `<Close>` bindings close in
 reverse declaration order.
 
 ```vb
@@ -124,17 +124,17 @@ Sub Export(path Type String)
     Variable out <Close> = OpenWrite(path)
     out.WriteLine("id,total")
     ...
-End Sub                                  -- out.Close() runs here, even on failure
+End Sub                                  -- out.Close runs here, even on failure
 ```
 
 - The object's type must conform to `Closeable` (a `Brave.Core` deferred class
-  declaring `Sub Close()`).
+  declaring `Sub Close`).
 - A `<Close>` binding is implicitly immutable (re-assignment is a compile-time
   error), so exactly the object it received is the object cleaned up.
 - During failure unwind, `<Close>` cleanups run as their scope exits — before
   the enclosing routine's `Rescue` clause (Chapter 12), so a `Retry` re-enters
   the body with the resource released.
-- A failure raised by `Close()` during unwind is recorded on the failure chain
+- A failure raised by `Close` during unwind is recorded on the failure chain
   rather than replacing the original failure.
 - `<Close>` is valid on locals (`Variable`/`Let`); attributes tie cleanup to object
   lifetime instead and are out of scope for this draft.

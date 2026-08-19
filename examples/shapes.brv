@@ -34,12 +34,12 @@ Module Shapes
                  End Select
     End Function
 
-    Public Sub Main()
+    Public Sub Run
         Let shapes = FrozenList(Circle(2), Rect(3, 4), Rect(5, 5), Shape.Point)
 
         Variable totalArea = shapes
             |> Map(AddressOf AreaOf)
-            |> Sum()
+            |> Sum
 
         shapes
             |> Map(AddressOf Describe)

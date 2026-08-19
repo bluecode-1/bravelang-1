@@ -14,7 +14,7 @@ Class Stack(Of T)
         ...
     End Sub
 
-    Public Function Peek() Type T
+    Public Function Peek Type T
         Require NotEmpty: Count > 0
         Do
             Result = items_(Count - 1)
@@ -41,7 +41,7 @@ Function Sum(Of T Type Numeric)(xs Type Iterable(Of T)) Type T
 A constraint is a class (usually deferred); the parameter may be used at that
 type inside the body — including calling its contracted features, whose
 contracts are monitored as usual. Multiple constraints are braced. A `New`
-constraint (`T Type {Shape, New}`) permits `New T.Make()`.
+constraint (`T Type {Shape, New}`) permits `New T.Make`.
 
 Unconstrained parameters conform only to `Any` (the root class) and support
 `=` (identity/value per kind), `CStr`, and `HashCode`.
@@ -53,7 +53,7 @@ types:
 
 ```vb
 Deferred Class Source(Of Out T)      -- covariant: Source(Of Circle) → Source(Of Shape)
-    Deferred Function Next() Type T?
+    Deferred Function Next Type T?
 End Class
 
 Deferred Class Sink(Of In T)         -- contravariant: Sink(Of Shape) → Sink(Of Circle)

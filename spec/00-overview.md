@@ -63,7 +63,7 @@ feature:
 | `Rescue` / `Retry` exception discipline | Ch. 12 |
 | Loop `Invariant` and `Decreases` (loop variant) clauses | Ch. 5 |
 | `Implies`, `AndAlso`/`OrElse` (Eiffel's `and then`/`or else`) | Ch. 4 |
-| Uniform access principle (attribute vs. property is invisible to clients) | Ch. 8 |
+| Uniform access principle — attribute, property, and parameterless function are indistinguishable at use sites | Ch. 6, 8 |
 | Constrained genericity | Ch. 9 |
 
 ### The modern third (sources noted; never Python, C, or Java)
@@ -96,7 +96,7 @@ feature:
 ```vb
 -- hello.brv — the canonical first program
 Module Hello
-    Public Sub Main()
+    Public Sub Greet
         Variable name = "world"                 -- inferred type: String
         PrintLine("Hello, {name}!")       -- string interpolation
     End Sub
@@ -140,7 +140,7 @@ Function AreaOf(s Type Shape) Type Double
     End Select
 End Function
 
-Variable total = shapes |> Map(AddressOf AreaOf) |> Sum()
+Variable total = shapes |> Map(AddressOf AreaOf) |> Sum
 ```
 
 Events, exactly the way a VB 5/6 programmer remembers them:
@@ -183,6 +183,10 @@ Brave is not backward compatible with either parent. The notable removals:
 - **Interpolation is the default; there is no `$` prefix.** Every ordinary
   string embeds `{…}` holes; a string that needs a literal brace doubles it
   (`{{`) or uses a raw `"""…"""` string, which never interpolates.
+- **No reserved `Main`, no empty parentheses.** The entry point is any public
+  parameterless `Sub` (or a startup `Form`) designated in the project file,
+  and parameterless routines are declared and called bare — parentheses are
+  written only when there are arguments.
 - **`Integer` is 64-bit** (VB6's was 16-bit). Fixed-width types exist in the
   library for interop.
 - **Nulls are opt-in.** `Nothing` inhabits only optional types (`T?`).

@@ -31,7 +31,7 @@ Class Account
             Grew: balance_ = Old balance_ + amount
         End Sub
 
-    Public Function Balance() Type Currency => balance_
+    Public Function Balance Type Currency => balance_
 
     Invariant
         NeverOverdrawn: balance_ >= 0@

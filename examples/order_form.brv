@@ -9,7 +9,7 @@ Class OrderForm
     Private Late WithEvents orderButton Type Button
     Private Let pricePerItem Type Currency = 19.99@
 
-    Public Sub Make()
+    Public Sub Make
         Title = "Order"
         quantityBox = New TextBox(Placeholder:="Quantity")
         orderButton = New Button(Caption:="Order now")
@@ -31,10 +31,10 @@ Class OrderForm
     Private Sub orderButton_Click(at Type Point)
         Require Sane: Quantity > 0
         Do
-            With NewReceipt()
+            With NewReceipt
                 .Lines.Add("{Quantity} × {pricePerItem:F2}")
                 .Total = Total
-                .Show()
+                .Show
             End With
         End Sub
 End Class

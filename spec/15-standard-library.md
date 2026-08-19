@@ -6,7 +6,7 @@ library is the showcase of Chapter 7.
 
 ## 15.1 `Brave.Core` (implicit prelude)
 
-- **Console & basics**: `PrintLine`, `Print`, `ReadLine() Type String?`,
+- **Console & basics**: `PrintLine`, `Print`, `ReadLine Type String?`,
   `Format`, conversion functions (`CInt`, `CStr`, …).
 - **`Maybe(Of T)`, `Outcome(Of T, E)`** and their combinators (`MapOk`,
   `OrDefault`, `OkOrFail`).
@@ -20,7 +20,7 @@ library is the showcase of Chapter 7.
   - `Iterable(Of T)` / `Iterator(Of T)` — deferred classes behind `For Each`.
 - **`Range`** (`1 To 10`), **`Any`** (root class), **`Comparable`,
   `Equatable`, `Hashable`, `Numeric`** constraint classes, and **`Closeable`**
-  (`Sub Close()`), the protocol behind `<Close>` bindings (§3.8).
+  (`Sub Close`), the protocol behind `<Close>` bindings (§3.8).
   `Brave.Io` handles are all `Closeable`.
 - **Pipeline vocabulary** (`Brave.Core.Pipeline`): `Map`, `Filter`, `Reduce`,
   `Sum`, `SortBy`, `First`, `JoinLines`, … — all taking the collection as first

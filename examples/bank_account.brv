@@ -41,7 +41,7 @@ Class Account
             Debited: balance_ = Old balance_ - amount
         End Sub
 
-    Public Function Balance() Type Currency
+    Public Function Balance Type Currency
         Result = balance_
     End Function
 
@@ -57,11 +57,11 @@ Class Account
 End Class
 
 Module Demo
-    Public Sub Main()
+    Public Sub Run
         Variable a = New Account.MakeWithBalance("Ada", 100@)
         a.Deposit(50@)
         a.Withdraw(30@)
-        PrintLine("{a.Owner}: {a.Balance():F2}")
+        PrintLine("{a.Owner}: {a.Balance:F2}")
         -- a.Withdraw(1000@)   -- would fail: PreconditionViolation (Sufficient)
     End Sub
 End Module

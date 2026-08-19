@@ -54,7 +54,7 @@ Function FindUser(id Type Integer) Type User?
 Variable u = FindUser(7)
 PrintLine(u?.Name ?? "<unknown>")
 If u IsNot Nothing Then
-    u.Promote()          -- u : User here, no unwrap needed
+    u.Promote          -- u : User here, no unwrap needed
 End If
 ```
 

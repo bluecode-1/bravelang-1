@@ -23,7 +23,7 @@ Actor TicketCounter
             End If
         End Function
 
-    Receive Function Remaining() Type Integer
+    Receive Function Remaining Type Integer
         Result = remaining_
     End Function
 
@@ -39,8 +39,8 @@ Supervisor BoxOffice
 End Supervisor
 
 Module App
-    Public Sub Main()
-        Variable office = Spawn BoxOffice()
+    Public Sub Start
+        Variable office = Spawn BoxOffice
         Variable counter = office.counter
 
         -- Fire off ten concurrent group reservations.
@@ -56,7 +56,7 @@ Module App
             End Select
         Next
 
-        PrintLine("final count: {Await counter.Remaining()}")
+        PrintLine("final count: {Await counter.Remaining}")
     End Sub
 End Module
 

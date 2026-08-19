@@ -64,7 +64,7 @@ VB6's `.vbp`, in TOML:
 name = "TicketOffice"
 version = "0.3.0"
 root-namespace = "Acme.Tickets"
-startup = "Acme.Tickets.App"        # module containing Sub Main — the Startup Object
+startup = "Acme.Tickets.App.Start"  # the startup routine — any name, no Main required
 
 [build]
 configurations = ["debug", "release"]
@@ -82,8 +82,11 @@ constants = { Debug = false }
 "Acme.MarketData" = { path = "../marketdata" }
 ```
 
-- `startup` names the **Startup Object**: a module with
-  `Public Sub Main()` or `Public Sub Main(args Type Array(Of String))`.
+- `startup` names the **startup routine**: any public `Sub` taking either no
+  parameters or a single `args Type Array(Of String)` parameter. There is no
+  reserved `Main` name — the C-family convention is gone. With `Brave.Forms`,
+  `startup` may instead name a `Form` class: the runtime creates and shows it,
+  which is VB 5/6's default startup style.
 - Assertion monitoring (§7.6) and `#If` constants (§1.9) are per-configuration
   here — never in source.
 - Dependencies are fetched from the package registry or a path; each dependency
@@ -110,7 +113,7 @@ monitored at level `all` in the REPL regardless of configuration.
 
 ## 14.6 Program start and end
 
-Execution begins in the Startup Object's `Main` inside the root task
+Execution begins in the startup routine (§14.4) inside the root task
 (Chapter 13). The program ends when `Main` returns **and** the root supervision
-tree (if any) has stopped. A failure escaping `Main` prints the failure chain —
+tree (if any) has stopped. A failure escaping the startup routine prints the failure chain —
 including contract tags and `Old` values — and exits nonzero.

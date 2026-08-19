@@ -32,7 +32,7 @@ Actor TicketCounter
             End If
         End Sub
 
-    Receive Function Remaining() Type Integer
+    Receive Function Remaining Type Integer
         Result = remaining_
     End Function
 
@@ -57,8 +57,8 @@ Variable counter = Spawn TicketCounter.Make(500)   -- counter : Handle(Of Ticket
 
 Send counter.Reserve(4)                        -- cast: returns immediately
 
-Variable left = Await counter.Remaining()           -- call: suspends this task
-Variable leftTask = counter.Remaining()             -- leftTask : Task(Of Integer)
+Variable left = Await counter.Remaining           -- call: suspends this task
+Variable leftTask = counter.Remaining             -- leftTask : Task(Of Integer)
 Variable n = Await leftTask                          -- await later / combine
 ```
 

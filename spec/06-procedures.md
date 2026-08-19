@@ -9,7 +9,7 @@ Brave has two kinds of routines, and the distinction carries meaning
 ## 6.1 Declaration shape
 
 ```vb
-[visibility] [modifiers] Sub Name([parameters])
+[visibility] [modifiers] Sub Name[(parameters)]
     [Require ...]
     [Do]
     body
@@ -17,7 +17,7 @@ Brave has two kinds of routines, and the distinction carries meaning
     [Rescue ...]
 End Sub
 
-[visibility] [modifiers] Function Name([parameters]) Type ReturnType
+[visibility] [modifiers] Function Name[(parameters)] Type ReturnType
     ...same clause order...
 End Function
 ```
@@ -29,6 +29,28 @@ own line (so the contract reads as a distinct block, Eiffel-style). Without
 
 Modifiers: `Deferred`, `Frozen`, `Overrides`, `Once`, `Impure` (§6.6),
 `Receive` (actors, Chapter 13).
+
+### Parameterless routines
+
+A routine with no parameters is declared **without parentheses** and called
+without them too:
+
+```vb
+Public Function Balance Type Currency => balance_
+Once Function AppConfig Type Configuration
+    Result = Configuration.LoadFrom("app.toml")
+End Function
+
+Variable b = account.Balance        -- call — indistinguishable from an attribute
+Refresh                             -- parameterless Sub call
+```
+
+Empty parentheses remain legal and mean the same thing; `brave fmt` removes
+them. For queries this completes Eiffel's uniform access principle (§8.5):
+attribute, property, and parameterless function cannot be told apart at use
+sites, so a library may move between them freely. A routine *value* (as
+opposed to a call) still requires `AddressOf` (§4.4), so bare names are never
+ambiguous.
 
 ### Expression bodies
 
@@ -90,7 +112,7 @@ calls return the recorded `Result` (functions) or do nothing (subs). This is
 Eiffel's initialization idiom, replacing most global state:
 
 ```vb
-Once Function AppConfig() Type Configuration
+Once Function AppConfig Type Configuration
     Result = Configuration.LoadFrom("app.toml")
 End Function
 ```
@@ -105,7 +127,7 @@ failure.
 A `Sub` may declare `Static` locals that persist across calls (VB heritage):
 
 ```vb
-Sub Tick()
+Sub Tick
     Static calls Type Integer
     calls += 1
     If calls Mod 100 = 0 Then PrintLine("{calls} ticks")

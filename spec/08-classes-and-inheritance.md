@@ -52,7 +52,7 @@ Variable b = New Account("Grace")        -- sugar for New Account.Make("Grace")
 Variable c Type New Account("Linus")       -- VB declare-and-create form
 ```
 
-- If a class has no `Creates` clause, it gets an implicit public `Make()` with
+- If a class has no `Creates` clause, it gets an implicit public `Make` with
   empty body, provided every attribute has a default or initializer.
 - The class invariant is checked at the end of every creation procedure.
 - A creation procedure must definitely assign every `Let` attribute.
@@ -74,7 +74,7 @@ Class Amphibian
         Prefer Hull                       -- resolve repeated-inheritance clash
     Creates Make
 
-    Overrides Function Describe() Type String
+    Overrides Function Describe Type String
         Result = Precursor(Car) & " / " & Precursor(Boat)
     End Function
 End Class
@@ -161,7 +161,7 @@ Public ReadOnly Property Area Type Double => 3.141592653589793 * radius_ ^ 2
 | `Public To A, B` | exactly the listed classes (and their descendants) — Eiffel selective export |
 
 ```vb
-Public To AuditLog, Regulator Function LedgerLines() Type List(Of LedgerLine)
+Public To AuditLog, Regulator Function LedgerLines Type List(Of LedgerLine)
 ```
 
 Selective export declares *architecture* in the code: the compiler enforces who
@@ -175,12 +175,12 @@ may access only the public interface of `T`:
 
 ```vb
 Module StringShouting Extends String
-    Public Function Shouted() Type String
-        Result = Me.ToUpper() & "!"
+    Public Function Shouted Type String
+        Result = Me.ToUpper & "!"
     End Function
 End Module
 
-PrintLine("brave".Shouted())    -- BRAVE!
+PrintLine("brave".Shouted)    -- BRAVE!
 ```
 
 Extensions are resolved statically, only when the defining module is imported;

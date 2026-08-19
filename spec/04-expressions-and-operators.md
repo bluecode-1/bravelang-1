@@ -51,7 +51,7 @@ Variable report = LoadOrders("2026-08")
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
     |> Map(Function(o) "{o.Id}: {o.Total}")
-    |> JoinLines()
+    |> JoinLines
 ```
 
 Pipelines read top-to-bottom and are the idiomatic alternative to nested calls.
@@ -99,7 +99,7 @@ Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
 format.
 
 ```vb
-PrintLine("{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
+PrintLine("{customer.Name}: {balance:F2} as of {Today:yyyy-MM-dd}")
 ```
 
 ## 4.6 Safe navigation and coalescing
