@@ -50,7 +50,7 @@ to `F(x)`.
 Variable report = LoadOrders("2026-08")
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
-    |> Map(Function(o) $"{o.Id}: {o.Total}")
+    |> Map(Function(o) "{o.Id}: {o.Total}")
     |> JoinLines()
 ```
 
@@ -88,12 +88,18 @@ Function types are written `Function(Of Integer, Integer) Type Boolean` and
 
 ## 4.5 String interpolation
 
-`$"…{expression[:format]}…"` embeds expressions. Formats follow the standard
-library's `Format` specifiers (`F2`, `N0`, `yyyy-MM-dd`, …). Interpolation calls
-`CStr` on the result of applying the format.
+Interpolation is the default: every ordinary string literal embeds expressions
+with `{expression[:format]}` holes (Swift/Kotlin lineage — no prefix marker).
+Literal braces are written `{{` and `}}`. Raw strings (`"""…"""`) do **not**
+interpolate — braces are literal there — which makes them the natural home for
+JSON, templates, and other brace-heavy text.
+
+Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
+`yyyy-MM-dd`, …). Interpolation calls `CStr` on the result of applying the
+format.
 
 ```vb
-PrintLine($"{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
+PrintLine("{customer.Name}: {balance:F2} as of {Today():yyyy-MM-dd}")
 ```
 
 ## 4.6 Safe navigation and coalescing

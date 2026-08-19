@@ -74,7 +74,7 @@ feature:
 | `Choice` algebraic data types with payloads | Rust, F#, Haskell, Swift | Ch. 10 |
 | `Select Match` pattern matching: destructuring, guards, exhaustiveness | Rust, F#, Swift | Ch. 10 |
 | Pipeline operator `\|>` | F#, Elixir | Ch. 4 |
-| String interpolation `$"…{expr}…"` | C#, Kotlin, Swift | Ch. 1, 4 |
+| Markerless string interpolation — every plain string embeds `{expr}` | Swift, Kotlin | Ch. 1, 4 |
 | Local type inference (`Variable x = …`) | Kotlin, Swift, F# | Ch. 3 |
 | `--` line comments and `---` doc comments | Lua | Ch. 1 |
 | Implicit line continuation (no continuation character) | Swift, Kotlin, Go | Ch. 1 |
@@ -98,7 +98,7 @@ feature:
 Module Hello
     Public Sub Main()
         Variable name = "world"                 -- inferred type: String
-        PrintLine($"Hello, {name}!")       -- string interpolation
+        PrintLine("Hello, {name}!")       -- string interpolation
     End Sub
 End Module
 ```
@@ -149,7 +149,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 Private WithEvents okButton Type Button
 
 Private Sub okButton_Click(at Type Point)
-    PrintLine($"Clicked at {at.X}, {at.Y}")
+    PrintLine("Clicked at {at.X}, {at.Y}")
 End Sub
 ```
 
@@ -180,6 +180,9 @@ Brave is not backward compatible with either parent. The notable removals:
   parameters, return types, generic constraints, tuple elements, and type-test
   patterns. The one non-annotation use of `As` — the inheritance adaptation
   clause — becomes `Rename Old To New`.
+- **Interpolation is the default; there is no `$` prefix.** Every ordinary
+  string embeds `{…}` holes; a string that needs a literal brace doubles it
+  (`{{`) or uses a raw `"""…"""` string, which never interpolates.
 - **`Integer` is 64-bit** (VB6's was 16-bit). Fixed-width types exist in the
   library for interop.
 - **Nulls are opt-in.** `Nothing` inhabits only optional types (`T?`).

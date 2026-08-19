@@ -2,6 +2,6 @@
 Module Hello
     Public Sub Main()
         Variable name = "world"
-        PrintLine($"Hello, {name}!")
+        PrintLine("Hello, {name}!")
     End Sub
 End Module

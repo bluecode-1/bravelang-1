@@ -61,7 +61,7 @@ Module Demo
         Variable a = New Account.MakeWithBalance("Ada", 100@)
         a.Deposit(50@)
         a.Withdraw(30@)
-        PrintLine($"{a.Owner}: {a.Balance():F2}")
+        PrintLine("{a.Owner}: {a.Balance():F2}")
         -- a.Withdraw(1000@)   -- would fail: PreconditionViolation (Sufficient)
     End Sub
 End Module

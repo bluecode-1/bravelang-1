@@ -102,9 +102,8 @@ all — it is recognized only inside a `<…>` binding attribute (§3.8).
 | Currency | `19.99@`, `0@` | `@` suffix (VB6's currency sigil, kept as a literal suffix) |
 | Boolean | `True`, `False` | |
 | Char | `"A"c` | `c` suffix on a one-character string |
-| String | `"say ""hi"""` | doubled `""` escapes a quote; no backslash escapes |
-| Interpolated string | `$"total: {n * price:F2}"` | `{expr[:format]}`; `{{`/`}}` for literal braces |
-| Raw string | `"""multi-line, no escaping"""` | triple-quoted, may span lines |
+| String | `"total: {n * price:F2}"` | **interpolating**: `{expr[:format]}` holes, `{{`/`}}` for literal braces; doubled `""` escapes a quote; no backslash escapes |
+| Raw string | `"""{"id": 1, "n": 2}"""` | triple-quoted, may span lines; **not** interpolating — braces are literal |
 | Date | `#2026-08-19#`, `#2026-08-19 14:30:00#` | VB `#…#` brackets with ISO 8601 content |
 | Nothing | `Nothing` | typed only as `T?` (Chapter 2) |
 

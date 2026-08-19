@@ -32,7 +32,7 @@ Class OrderForm
         Require Sane: Quantity > 0
         Do
             With NewReceipt()
-                .Lines.Add($"{Quantity} × {pricePerItem:F2}")
+                .Lines.Add("{Quantity} × {pricePerItem:F2}")
                 .Total = Total
                 .Show()
             End With
