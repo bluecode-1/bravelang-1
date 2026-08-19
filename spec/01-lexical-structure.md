@@ -101,9 +101,9 @@ all — it is recognized only inside a `<…>` binding attribute (§3.8).
 | Floating | `3.14`, `6.02E23`, `1.5F` | `F` suffix for `Single`, default `Double` |
 | Currency | `19.99@`, `0@` | `@` suffix (VB6's currency sigil, kept as a literal suffix) |
 | Boolean | `True`, `False` | |
-| Char | `"A"c` | `c` suffix on a one-character string |
-| String | `"total: &(n * price:F2)"` | **interpolating**: `&(expr[:format])` holes; `&&(` for a literal `&(`; doubled `""` escapes a quote; no backslash escapes |
-| Raw string | `"""multi-line, verbatim"""` | triple-quoted, may span lines; **not** interpolating — `&(` stays literal |
+| Char | `'A'c` | `c` suffix on a one-character string |
+| String | `'total: &(n * price:F2)'` | **interpolating**: `&(expr[:format])` holes; `&&(` for a literal `&(`; doubled `''` escapes an apostrophe (`'it''s'`); no backslash escapes |
+| Raw string | `'''multi-line, verbatim'''` | triple-quoted, may span lines; **not** interpolating — `&(` stays literal |
 | Date | `#2026-08-19#`, `#2026-08-19 14:30:00#` | VB `#…#` brackets with ISO 8601 content |
 | Nothing | `Nothing` | typed only as `T?` (Chapter 2) |
 
@@ -129,7 +129,7 @@ VB-style compile-time directives, evaluated against build configuration constant
 
 ```vb
 #If Debug Then
-    PrintLine "checking invariants aggressively"
+    PrintLine 'checking invariants aggressively'
 #ElseIf Trace Then
     ...
 #End If

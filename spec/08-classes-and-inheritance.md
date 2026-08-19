@@ -33,7 +33,7 @@ Class Account
     Private Let owner_ Type String
 
     Public Sub Make(owner Type String)
-        Require Named: owner <> ""
+        Require Named: owner <> ''
         Do
             owner_ = owner
             balance_ = 0@
@@ -47,9 +47,9 @@ Class Account
         End Sub
 End Class
 
-Variable a = New Account.MakeWithBalance("Ada", 100@)
-Variable b = New Account("Grace")        -- sugar for New Account.Make("Grace")
-Variable c Type New Account("Linus")       -- VB declare-and-create form
+Variable a = New Account.MakeWithBalance('Ada', 100@)
+Variable b = New Account('Grace')        -- sugar for New Account.Make('Grace')
+Variable c Type New Account('Linus')       -- VB declare-and-create form
 ```
 
 - If a class has no `Creates` clause, it gets an implicit public `Make` with
@@ -75,7 +75,7 @@ Class Amphibian
     Creates Make
 
     Overrides Function Describe Type String
-        Result = Precursor(Car) & " / " & Precursor(Boat)
+        Result = Precursor(Car) & ' / ' & Precursor(Boat)
     End Function
 End Class
 ```
@@ -131,7 +131,7 @@ Public Property Radius Type Double
         End Set
 End Property
 
-Public Property Name Type String = "unnamed"    -- auto-property with default
+Public Property Name Type String = 'unnamed'    -- auto-property with default
 Public ReadOnly Property Area Type Double
     Get => 3.141592653589793 * radius_ ^ 2       -- expression-bodied getter
 End Property
@@ -176,11 +176,11 @@ may access only the public interface of `T`:
 ```vb
 Toolbox StringShouting Extends String
     Public Function Shouted Type String
-        Result = Me.ToUpper & "!"
+        Result = Me.ToUpper & '!'
     End Function
 End Toolbox
 
-PrintLine "brave".Shouted    -- BRAVE!
+PrintLine 'brave'.Shouted    -- BRAVE!
 ```
 
 Extensions are resolved statically, only when the defining toolbox is imported;

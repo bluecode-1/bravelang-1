@@ -26,11 +26,11 @@ prefers command style for statement calls.
 
 ```vb
 If score >= 90 Then
-    grade = "A"
+    grade = 'A'
 ElseIf score >= 80 Then
-    grade = "B"
+    grade = 'B'
 Else
-    grade = "C"
+    grade = 'C'
 End If
 
 If ready Then Start                    -- single-line form
@@ -132,7 +132,7 @@ once:
 With invoice.Header
     .Number = NextNumber
     .IssuedOn = Today
-    .Currency = "EUR"
+    .Currency = 'EUR'
 End With
 ```
 

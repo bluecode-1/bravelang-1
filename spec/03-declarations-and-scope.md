@@ -5,7 +5,7 @@
 ```vb
 Variable count Type Integer            -- mutable, default-initialized (0)
 Variable total Type Double = 0.0       -- mutable, initialized
-Variable name = "Ada"                -- mutable, type inferred: String
+Variable name = 'Ada'                -- mutable, type inferred: String
 Let limit = 100                 -- immutable binding, type inferred
 Let origin Type Point = (X:=0.0, Y:=0.0)
 Const MaxRetries Type Integer = 3 -- compile-time constant
@@ -14,7 +14,7 @@ Const MaxRetries Type Integer = 3 -- compile-time constant
 - **`Variable`** declares a mutable variable (VB's `Dim`, renamed to say
   plainly what it introduces; contrast `Let`). If no initializer is given, the
   type annotation is required and the variable receives the type's default
-  value (`0`, `False`, `""`, zeroed structure). Class-typed variables
+  value (`0`, `False`, `''`, zeroed structure). Class-typed variables
   without initializer must be `T?` or `Late` (§3.7) — an attached class type
   cannot be default-initialized (void safety).
 - **`Let`** declares an immutable binding (modern third). It must be
@@ -57,7 +57,7 @@ the annotation `Shared Variable` to make the choice visible:
 ```vb
 Toolbox Telemetry
     Shared Variable eventsLogged Type Integer   -- deliberate global
-    Const Version = "0.1"
+    Const Version = '0.1'
 End Toolbox
 ```
 
@@ -122,7 +122,7 @@ reverse declaration order.
 ```vb
 Sub Export(path Type String)
     Variable out <Close> = OpenWrite(path)
-    out.WriteLine "id,total"
+    out.WriteLine 'id,total'
     ...
 End Sub                                  -- out.Close runs here, even on failure
 ```

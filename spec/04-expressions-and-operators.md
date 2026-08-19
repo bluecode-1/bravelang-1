@@ -47,10 +47,10 @@ is evaluated. Both branches must unify to one type.
 to `F(x)`.
 
 ```vb
-Variable report = LoadOrders("2026-08")
+Variable report = LoadOrders('2026-08')
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
-    |> Map(Function(o) "&(o.Id): &(o.Total)")
+    |> Map(Function(o) '&(o.Id): &(o.Total)')
     |> JoinLines
 ```
 
@@ -64,7 +64,7 @@ Lambda expressions use VB.NET-flavored syntax:
 
 ```vb
 Variable double_ = Function(x Type Integer) x * 2          -- expression lambda
-Variable log = Sub(msg Type String) PrintLine "[log] " & msg
+Variable log = Sub(msg Type String) PrintLine '[log] ' & msg
 
 Variable clamp = Function(x Type Double) Type Double          -- block lambda
                 If x < 0 Then Return 0
@@ -93,12 +93,12 @@ with `&(expression[:format])` holes — the shape of Swift's `\(…)`, respelled
 with VB's own string-glue operator `&` as the marker. A hole opens only at the
 exact two-character sequence `&(`: a lone `&` is ordinary text, a literal `&(`
 is written `&&(`, and braces are ordinary characters everywhere. Raw strings
-(`"""…"""`) do **not** interpolate, which makes them the natural home for
+(`'''…'''`) do **not** interpolate, which makes them the natural home for
 verbatim text.
 
 ```vb
-PrintLine "Fish & chips: &(price:F2)"     -- lone & is just text
-PrintLine "tuple syntax is &&(a, b)")      -- prints: tuple syntax is &(a, b
+PrintLine 'Fish & chips: &(price:F2)'     -- lone & is just text
+PrintLine 'tuple syntax is &&(a, b)')      -- prints: tuple syntax is &(a, b
 ```
 
 Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
@@ -106,7 +106,7 @@ Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
 format.
 
 ```vb
-PrintLine "&(customer.Name): &(balance:F2) as of &(Today:yyyy-MM-dd)"
+PrintLine '&(customer.Name): &(balance:F2) as of &(Today:yyyy-MM-dd)'
 ```
 
 ## 4.6 Safe navigation and coalescing

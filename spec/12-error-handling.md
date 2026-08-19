@@ -28,8 +28,8 @@ compatible `Outcome`):
 
 ```vb
 Function LoadApp(dir Type String) Type Outcome(Of App, IoError)
-    Variable cfg = Try ReadConfig(dir & "/app.toml")   -- Err returns immediately
-    Variable theme = Try ReadConfig(dir & "/theme.toml")
+    Variable cfg = Try ReadConfig(dir & '/app.toml')   -- Err returns immediately
+    Variable theme = Try ReadConfig(dir & '/theme.toml')
     Result = Ok(App.Assemble(cfg, theme))
 End Function
 ```
@@ -48,7 +48,7 @@ from:
   component itself cannot rescue them;
 - runtime faults: integer overflow, invalid `CType`, exhausted memory,
   `OkOrFail` on an `Err`;
-- the `Fail` statement: `Fail "unreachable state &(s)"`.
+- the `Fail` statement: `Fail 'unreachable state &(s)'`.
 
 Failures are values of class `Failure` (with subclasses `PreconditionViolation`,
 `ArithmeticFault`, …) but they are **not** part of routine signatures: Brave has
@@ -97,7 +97,7 @@ Guidance (normative for the standard library):
 - If a caller could reasonably branch on it, return an `Outcome` (or `T?`).
 - If it means the program is wrong or the world is broken, fail; let a
   supervisor (Chapter 13) or an outer `Rescue` decide policy.
-- Never encode failures as magic values (`-1`, `""`); void safety and
+- Never encode failures as magic values (`-1`, `''`); void safety and
   `Outcome` exist so that absence and failure are typed.
 
 ## 12.5 Failures crossing actors

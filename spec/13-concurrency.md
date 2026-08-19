@@ -88,7 +88,7 @@ Supervisor AppSupervisor
     Strategy RestartOne          -- RestartOne | RestartAll | Escalate
     MaxRestarts 5 Per Seconds(30)
 
-    Child feed Type New MarketFeed.Make("nyse")
+    Child feed Type New MarketFeed.Make('nyse')
     Child counter Type New TicketCounter.Make(500)
 End Supervisor
 ```

@@ -38,7 +38,7 @@ without them too:
 ```vb
 Public Function Balance Type Currency => balance_
 Once Function AppConfig Type Configuration
-    Result = Configuration.LoadFrom("app.toml")
+    Result = Configuration.LoadFrom('app.toml')
 End Function
 
 Variable b = account.Balance        -- call — indistinguishable from an attribute
@@ -59,7 +59,7 @@ lineage) instead of a block:
 
 ```vb
 Function Twice(x Type Integer) Type Integer => x * 2
-Sub Log(msg Type String) => PrintLine "[app] " & msg
+Sub Log(msg Type String) => PrintLine '[app] ' & msg
 ```
 
 For a function, the expression is `Result`; for a sub, it must be a single
@@ -113,7 +113,7 @@ Eiffel's initialization idiom, replacing most global state:
 
 ```vb
 Once Function AppConfig Type Configuration
-    Result = Configuration.LoadFrom("app.toml")
+    Result = Configuration.LoadFrom('app.toml')
 End Function
 ```
 
@@ -130,7 +130,7 @@ A `Sub` may declare `Static` locals that persist across calls (VB heritage):
 Sub Tick
     Static calls Type Integer
     calls += 1
-    If calls Mod 100 = 0 Then PrintLine "&(calls) ticks"
+    If calls Mod 100 = 0 Then PrintLine '&(calls) ticks'
 End Sub
 ```
 
@@ -171,7 +171,7 @@ in completion lists and that `brave prove` prints in reports:
 
 ```vb
 Function Median(xs Type List(Of Double)) Type Double
-    Purpose "The middle value of a sorted copy of xs."
+    Purpose 'The middle value of a sorted copy of xs.'
     Require NotEmpty: xs.Count > 0
     Do
         ...

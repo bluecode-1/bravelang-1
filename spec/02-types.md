@@ -13,7 +13,7 @@ compile time. There is no `Variant` and no implicit narrowing conversion.
 | `Single` | IEEE 754 binary32 | `1.5F` |
 | `Double` | IEEE 754 binary64 | `3.14`, `6.02E23` |
 | `Currency` | 128-bit decimal fixed point, 4 fractional digits, exact arithmetic (VB6 heritage, widened) | `19.99@` |
-| `Char` | one Unicode scalar value | `"A"c` |
+| `Char` | one Unicode scalar value | `'A'c` |
 | `Date` | calendar date-time with time zone offset | `#2026-08-19#` |
 
 Fixed-width interop types (`Int16`, `Int32`, `UInt64`, …) live in the standard
@@ -25,12 +25,12 @@ arithmetic is provided by library routines (`WrapAdd`, …).
 ## 2.2 Strings
 
 `String` is an immutable sequence of Unicode scalar values. Ordinary string
-literals interpolate `&(…)` holes (§4.5); raw `"""…"""` literals do not.
+literals interpolate `&(…)` holes (§4.5); raw `'''…'''` literals do not.
 Concatenation uses `&`. Comparison with `=` / `<>` is ordinal; the `Like` operator performs VB-style
 wildcard matching (`*`, `?`, `#`, `[a-z]`, `[!a-z]`):
 
 ```vb
-If fileName Like "report_####.pdf" Then ...
+If fileName Like 'report_####.pdf' Then ...
 ```
 
 ## 2.3 Void safety and optional types
@@ -52,7 +52,7 @@ the whole language, with the surface syntax of modern optionals:
 ```vb
 Function FindUser(id Type Integer) Type User?
 Variable u = FindUser(7)
-PrintLine u?.Name ?? "<unknown>"
+PrintLine u?.Name ?? '<unknown>'
 If u IsNot Nothing Then
     u.Promote          -- u : User here, no unwrap needed
 End If
@@ -68,7 +68,7 @@ enforced by a runtime first-read check instead of the static rule.
 Tuples are anonymous structural types with optional element names:
 
 ```vb
-Variable pair Type (Integer, String) = (42, "answer")
+Variable pair Type (Integer, String) = (42, 'answer')
 Variable pt = (X:=3.0, Y:=4.0)          -- type (X Type Double, Y Type Double)
 PrintLine pt.X
 Variable (a, b) = pair                   -- destructuring declaration
@@ -128,9 +128,9 @@ Numeric types may be annotated with **units of measure** (F#/Ada lineage).
 Units are erased at runtime; the checking is entirely static.
 
 ```vb
-Unit Meter Symbol "m"
-Unit Second Symbol "s"
-Unit Kilogram Symbol "kg"
+Unit Meter Symbol 'm'
+Unit Second Symbol 's'
+Unit Kilogram Symbol 'kg'
 Unit Newton = Kilogram * Meter / Second ^ 2
 
 Variable distance Type Double(Of Meter) = 100.0(Of Meter)

@@ -19,7 +19,7 @@ Require
 
 Multiple clauses are conjoined; they are evaluated in order, and evaluation
 stops at the first false clause (so later clauses may rely on earlier ones:
-`Attached: item IsNot Nothing` then `Named: item.Name <> ""`).
+`Attached: item IsNot Nothing` then `Named: item.Name <> ''`).
 
 Contract expressions must be **pure**: they may call only non-`Impure`
 functions (§6.6). This guarantees that enabling or disabling monitoring cannot
@@ -70,7 +70,7 @@ Class Account
     ...
     Invariant
         NeverOverdrawn: balance_ >= 0@
-        OwnerNamed: owner_ <> ""
+        OwnerNamed: owner_ <> ''
 End Class
 ```
 
@@ -86,7 +86,7 @@ Brave spelling:
 ```vb
 Overrides Function Parse(s Type String) Type Ast
     Require Else                      -- OR-ed with the inherited Require
-        AlsoAcceptsEmpty: s = ""
+        AlsoAcceptsEmpty: s = ''
     Do
         ...
     Ensure Then                       -- AND-ed with the inherited Ensure

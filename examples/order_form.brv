@@ -10,9 +10,9 @@ Class OrderForm
     Private Let pricePerItem Type Currency = 19.99@
 
     Public Sub Make
-        Title = "Order"
-        quantityBox = New TextBox(Placeholder:="Quantity")
-        orderButton = New Button(Caption:="Order now")
+        Title = 'Order'
+        quantityBox = New TextBox(Placeholder:='Quantity')
+        orderButton = New Button(Caption:='Order now')
         Layout quantityBox, orderButton
     End Sub
 
@@ -32,7 +32,7 @@ Class OrderForm
         Require Sane: Quantity > 0
         Do
             With NewReceipt
-                .Lines.Add "&(Quantity) × &(pricePerItem:F2)"
+                .Lines.Add '&(Quantity) × &(pricePerItem:F2)'
                 .Total = Total
                 .Show
             End With
@@ -40,8 +40,8 @@ Class OrderForm
 End Class
 
 -- Units of measure keep shipping math honest (§2.8).
-Unit Kilogram Symbol "kg"
-Unit Kilometre Symbol "km"
+Unit Kilogram Symbol 'kg'
+Unit Kilometre Symbol 'km'
 
 Toolbox Shipping
 

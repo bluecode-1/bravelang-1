@@ -30,7 +30,7 @@ heading): the one place a project starts.
 ```vb
 Program TicketOffice
     Sub Start
-        PrintLine "open for business"
+        PrintLine 'open for business'
     End Sub
 End Program
 ```

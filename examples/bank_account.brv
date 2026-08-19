@@ -8,7 +8,7 @@ Class Account
     Private Let owner_ Type String
 
     Public Sub Make(owner Type String)
-        Require Named: owner <> ""
+        Require Named: owner <> ''
         Do
             owner_ = owner
             balance_ = 0@
@@ -16,7 +16,7 @@ Class Account
 
     Public Sub MakeWithBalance(owner Type String, opening Type Currency)
         Require
-            Named: owner <> ""
+            Named: owner <> ''
             NonNegative: opening >= 0@
         Do
             Make owner
@@ -53,15 +53,15 @@ Class Account
 
     Invariant
         NeverOverdrawn: balance_ >= 0@
-        OwnerNamed: owner_ <> ""
+        OwnerNamed: owner_ <> ''
 End Class
 
 Program Demo
     Sub Run
-        Variable a = New Account.MakeWithBalance("Ada", 100@)
+        Variable a = New Account.MakeWithBalance('Ada', 100@)
         a.Deposit 50@
         a.Withdraw 30@
-        PrintLine "&(a.Owner): &(a.Balance:F2)"
+        PrintLine '&(a.Owner): &(a.Balance:F2)'
         -- a.Withdraw 1000@   -- would fail: PreconditionViolation (Sufficient)
     End Sub
 End Program

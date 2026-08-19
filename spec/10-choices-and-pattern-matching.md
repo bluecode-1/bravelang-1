@@ -55,15 +55,15 @@ patterns:
 Function Describe(s Type Shape) Type String
     Select Match s
         Case Circle(r) When r > 100
-            Result = "a huge circle"
+            Result = 'a huge circle'
         Case Circle(r)
-            Result = "a circle of radius &(r)"
+            Result = 'a circle of radius &(r)'
         Case Rect(w, h) When w = h
-            Result = "a &(w)×&(w) square"
+            Result = 'a &(w)×&(w) square'
         Case Rect(w, h)
-            Result = "a &(w)×&(h) rectangle"
+            Result = 'a &(w)×&(h) rectangle'
         Case Point
-            Result = "a point"
+            Result = 'a point'
     End Select
 End Function
 ```
@@ -82,7 +82,7 @@ match that must now decide, which is the point.
 
 | Pattern | Example | Matches |
 |---|---|---|
-| Literal | `Case 0`, `Case "yes"`, `Case True` | equal values |
+| Literal | `Case 0`, `Case 'yes'`, `Case True` | equal values |
 | Several | `Case 1, 2, 3` | any listed pattern |
 | Range | `Case 1 To 9` | inclusive range (VB) |
 | Comparison | `Case Is >= 10` | relational test (VB) |
@@ -107,10 +107,10 @@ unify:
 
 ```vb
 Let label = Select Match code
-                Case 200 : "ok"
-                Case 404 : "missing"
-                Case Is >= 500 : "server error"
-                Case Else : "other"
+                Case 200 : 'ok'
+                Case 404 : 'missing'
+                Case Is >= 500 : 'server error'
+                Case Else : 'other'
             End Select
 ```
 

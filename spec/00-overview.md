@@ -37,7 +37,7 @@ feature:
 | `Copy`/`Alias` parameter modes (VB's `ByVal`/`ByRef`, renamed), `Optional` parameters with defaults, `ParamArray`, named arguments `name:=value` | Ch. 6 |
 | Operators `&` (concat), `\` (integer div), `Mod`, `^`, `<>`, `Like` | Ch. 4 |
 | `Select Case` with ranges and `Case Is`, `With` blocks, `For…Next`, `Do…Loop`, `Exit` | Ch. 5 |
-| Command-style calls: `PrintLine "hi"` — no parentheses in statement position | Ch. 5 |
+| Command-style calls: `PrintLine 'hi'` — no parentheses in statement position | Ch. 5 |
 | `Property Get`/`Set` accessors | Ch. 8 |
 | `Event`, `RaiseEvent`, `WithEvents`, `object_Event` handler convention | Ch. 11 |
 | `Me`, `New`, `Nothing`, conversion functions (`CInt`, `CStr`, …) | Ch. 2, 8 |
@@ -99,8 +99,8 @@ feature:
 -- hello.brv — the canonical first program
 Program Hello
     Sub Greet
-        Variable name = "world"                 -- inferred type: String
-        PrintLine "Hello, &(name)!"       -- string interpolation
+        Variable name = 'world'                 -- inferred type: String
+        PrintLine 'Hello, &(name)!'       -- string interpolation
     End Sub
 End Program
 ```
@@ -151,7 +151,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 Private WithEvents okButton Type Button
 
 Private Sub okButton_Click(at Type Point)
-    PrintLine "Clicked at &(at.X), &(at.Y)"
+    PrintLine 'Clicked at &(at.X), &(at.Y)'
 End Sub
 ```
 
@@ -185,7 +185,11 @@ Brave is not backward compatible with either parent. The notable removals:
 - **Interpolation is the default; there is no `$` prefix.** Every ordinary
   string embeds `&(…)` holes — VB's `&` concat operator doing what it always
   did, splicing strings. A literal `&(` is written `&&(`; braces are ordinary
-  characters; raw `"""…"""` strings never interpolate.
+  characters; raw `'''…'''` strings never interpolate.
+- **Strings are single-quoted.** Moving comments to `--` freed the apostrophe,
+  and `'…'` is now the string delimiter: `'Hello, &(name)!'`, with `''`
+  doubling for a literal apostrophe (`'it''s here'`) and `'''…'''` for raw
+  strings. The double quote `"` is unused and reserved.
 - **No reserved `Main`, no empty parentheses.** The entry point is the sole
   qualifying `Sub` of the project's `Program` block — any name — or any public
   parameterless `Sub` (or a startup `Form`) designated in the project file.
