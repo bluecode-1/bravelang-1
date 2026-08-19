@@ -39,7 +39,7 @@ on the current thread. A failure in a handler propagates to the raiser
 
 ## 11.3 Receiving events — `WithEvents` and the name convention
 
-A class or module subscribes by declaring a source variable `WithEvents` and
+A class or toolbox subscribes by declaring a source variable `WithEvents` and
 writing handlers named `variable_Event` — exactly the VB 5/6 convention:
 
 ```vb

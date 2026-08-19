@@ -38,8 +38,8 @@ Supervisor BoxOffice
     Child counter Type New TicketCounter.Make(500)
 End Supervisor
 
-Module App
-    Public Sub Start
+Program App
+    Sub Start
         Variable office = Spawn BoxOffice
         Variable counter = office.counter
 
@@ -58,6 +58,6 @@ Module App
 
         PrintLine("final count: {Await counter.Remaining}")
     End Sub
-End Module
+End Program
 
 End Namespace

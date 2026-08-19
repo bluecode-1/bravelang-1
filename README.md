@@ -58,7 +58,7 @@ The language specification lives in [`spec/`](spec/):
 | [11 – Events](spec/11-events.md) | `Event`, `RaiseEvent`, `WithEvents`, handler binding |
 | [12 – Error Handling](spec/12-error-handling.md) | `Outcome`, `Try`, `Rescue`/`Retry` |
 | [13 – Concurrency](spec/13-concurrency.md) | Actors, `Spawn`/`Send`/`Await`, supervision |
-| [14 – Modules & Projects](spec/14-modules-and-projects.md) | Namespaces, imports, project files, tooling |
+| [14 – Toolboxes, Programs & Projects](spec/14-toolboxes-and-projects.md) | Toolboxes, `Program` entry blocks, namespaces, imports, project files, tooling |
 | [15 – Standard Library](spec/15-standard-library.md) | Core namespaces overview |
 | [Appendix A – Grammar](spec/appendix-a-grammar.md) | EBNF core grammar (informative) |
 

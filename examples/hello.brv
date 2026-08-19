@@ -1,7 +1,7 @@
 -- hello.brv — the canonical first Brave program
-Module Hello
-    Public Sub Greet
+Program Hello
+    Sub Greet
         Variable name = "world"
         PrintLine("Hello, {name}!")
     End Sub
-End Module
+End Program

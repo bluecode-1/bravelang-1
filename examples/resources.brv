@@ -6,7 +6,7 @@ Structure OrderLine
     Public Total Type Currency
 End Structure
 
-Module Exporter
+Toolbox Exporter
     Function Header Type String => "id,total"
 
     --- Writes orders as CSV. The output handle is closed on every exit
@@ -22,6 +22,6 @@ Module Exporter
             Next
             Result = Ok(orders.Count)
         End Function
-End Module
+End Toolbox
 
 End Namespace

@@ -11,8 +11,8 @@ NamespaceDirective ::= "Namespace" QualifiedName NL
 ImportsStmt     ::= "Imports" [Identifier "="] QualifiedName NL
 QualifiedName   ::= Identifier {"." Identifier}
 
-TopDecl     ::= ClassDecl | ModuleDecl | StructureDecl | ChoiceDecl
-              | EnumDecl | ActorDecl | SupervisorDecl | UnitDecl
+TopDecl     ::= ClassDecl | ToolboxDecl | ProgramDecl | StructureDecl
+              | ChoiceDecl | EnumDecl | ActorDecl | SupervisorDecl | UnitDecl
 
 -- Types ---------------------------------------------------------------
 TypeExpr        ::= QualifiedName ["(" "Of" TypeArgs ")"] ["?"]
@@ -93,8 +93,10 @@ EventDecl   ::= [Visibility] "Event" Identifier ["(" [Params] ")"] NL
                 [RequireBlock]
 
 -- Other type declarations --------------------------------------------
-ModuleDecl  ::= [Visibility] "Module" Identifier ["Extends" TypeExpr] NL
-                {Member} "End" "Module" NL
+ToolboxDecl ::= [Visibility] "Toolbox" Identifier ["Extends" TypeExpr] NL
+                {Member} "End" "Toolbox" NL
+ProgramDecl ::= "Program" Identifier NL
+                {Member} "End" "Program" NL
 StructureDecl ::= [Visibility] "Structure" Identifier [TypeParams] NL
                 {Member} [InvariantBlock] "End" "Structure" NL
 ChoiceDecl  ::= [Visibility] "Choice" Identifier [TypeParams] NL

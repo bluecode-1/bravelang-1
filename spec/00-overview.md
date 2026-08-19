@@ -41,7 +41,7 @@ feature:
 | `Event`, `RaiseEvent`, `WithEvents`, `object_Event` handler convention | Ch. 11 |
 | `Me`, `New`, `Nothing`, conversion functions (`CInt`, `CStr`, …) | Ch. 2, 8 |
 | `Currency` and `Date` as built-in types | Ch. 2 |
-| `Static` locals, `Friend` visibility, code `Module`s | Ch. 6, 8, 14 |
+| `Static` locals, `Friend` visibility, code containers (`Toolbox` — VB's `Module`, renamed) | Ch. 6, 8, 14 |
 | Project file with a designated Startup Object; conditional compilation `#If` | Ch. 14 |
 
 ### From Eiffel
@@ -81,12 +81,13 @@ feature:
 | `=>` expression bodies for routines and getters | Dart | Ch. 6, 8 |
 | `Late` deferred initialization of attached variables | Dart | Ch. 3 |
 | `<Close>` scope-bound resource cleanup | Lua 5.4 | Ch. 3 |
+| `Program` entry block | Pascal | Ch. 14 |
 | `Let` immutable bindings | F#, Rust | Ch. 3 |
 | Lightweight actors, `Spawn`/`Send`/`Ask`/`Await`, supervision trees | Erlang, Elixir | Ch. 13 |
 | `Outcome(Of T, E)` and the `Try` propagation operator | Rust | Ch. 12 |
 | Units of measure on numeric types | F#, Ada | Ch. 2 |
 | Tuples with optional element names | C#, F#, Swift | Ch. 2 |
-| Extension modules (`Module … Extends T`) | Kotlin, C# | Ch. 8 |
+| Extension toolboxes (`Toolbox … Extends T`) | Kotlin, C# | Ch. 8 |
 | Declaration-site generic variance (`In`/`Out`) | Kotlin, C# | Ch. 9 |
 | Contract-backed property testing (`Example`, `brave prove`) | Haskell QuickCheck × Eiffel AutoTest (novel synthesis) | Ch. 7 |
 | First-class REPL and `brave` toolchain | F#, Elixir | Ch. 14 |
@@ -95,12 +96,12 @@ feature:
 
 ```vb
 -- hello.brv — the canonical first program
-Module Hello
-    Public Sub Greet
+Program Hello
+    Sub Greet
         Variable name = "world"                 -- inferred type: String
         PrintLine("Hello, {name}!")       -- string interpolation
     End Sub
-End Module
+End Program
 ```
 
 A routine with a full contract, in the Brave house style — `Require` before the
@@ -183,10 +184,14 @@ Brave is not backward compatible with either parent. The notable removals:
 - **Interpolation is the default; there is no `$` prefix.** Every ordinary
   string embeds `{…}` holes; a string that needs a literal brace doubles it
   (`{{`) or uses a raw `"""…"""` string, which never interpolates.
-- **No reserved `Main`, no empty parentheses.** The entry point is any public
-  parameterless `Sub` (or a startup `Form`) designated in the project file,
-  and parameterless routines are declared and called bare — parentheses are
-  written only when there are arguments.
+- **No reserved `Main`, no empty parentheses.** The entry point is the sole
+  qualifying `Sub` of the project's `Program` block — any name — or any public
+  parameterless `Sub` (or a startup `Form`) designated in the project file.
+  Parameterless routines are declared and called bare; parentheses are written
+  only when there are arguments.
+- **`Module` is renamed `Toolbox`**, and the executable entry point lives in a
+  `Program` block (Pascal's `program` heading). A project has many toolboxes
+  and at most one `Program`.
 - **`Integer` is 64-bit** (VB6's was 16-bit). Fixed-width types exist in the
   library for interop.
 - **Nulls are opt-in.** `Nothing` inhabits only optional types (`T?`).

@@ -43,7 +43,7 @@ End Class
 Unit Kilogram Symbol "kg"
 Unit Kilometre Symbol "km"
 
-Module Shipping
+Toolbox Shipping
 
     Public Function Cost(weight Type Double(Of Kilogram),
                          distance Type Double(Of Kilometre)) Type Currency
@@ -56,6 +56,6 @@ Module Shipping
         Ensure
             Charged: Result > 0@
         End Function
-End Module
+End Toolbox
 
 End Namespace

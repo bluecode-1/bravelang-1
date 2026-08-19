@@ -78,15 +78,15 @@ Else       ElseIf     End        Ensure     Enum       Event      Exit
 Extends    Fail       False      For        Friend     Frozen     Function
 Get        Handles    If         Implies    Imports    Impure     In
 Inherits   Into       Invariant  Is         IsNot      Late       Let
-Like       Loop       Match      Me         Mod        Module     Namespace
-New        Next       Not        Nothing    Of         Old        Once
-Optional   Or         OrElse     Out        Overrides  ParamArray Precursor
-Prefer     Private    Property   Public     Purpose    RaiseEvent ReadOnly
+Like       Loop       Match      Me         Mod        Namespace  New
+Next       Not        Nothing    Of         Old        Once       Optional
+Or         OrElse     Out        Overrides  ParamArray Precursor  Prefer
+Private    Program    Property   Public     Purpose    RaiseEvent ReadOnly
 Receive    Redefine   Rem        Rename     Require    Rescue     Result
 Retry      Return     Select     Send       Set        Shared     Spawn
 Static     Step       Strategy   Structure  Sub        Supervisor Then
-To         True       Try        Type       Unit       Until      Variable
-When       While      With       WithEvents Xor
+To         Toolbox    True       Try        Type       Unit       Until
+Variable   When       While      With       WithEvents Xor
 ```
 
 `Result`, `Me`, `Old`, and `Precursor` are context-sensitive: they are reserved

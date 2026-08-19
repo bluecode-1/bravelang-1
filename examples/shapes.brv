@@ -1,4 +1,4 @@
--- shapes.brv — Choice types, pattern matching, pipelines, => bodies (Ch. 4, 6, 10)
+-- shapes.brv — Choice types, pattern matching, pipelines, Toolbox + Program (Ch. 4, 10, 14)
 Namespace Examples.Geometry
 
 Choice Shape
@@ -7,7 +7,7 @@ Choice Shape
     Point
 End Choice
 
-Module Shapes
+Toolbox Shapes
     Const Pi Type Double = 3.141592653589793
 
     Public Function AreaOf(s Type Shape) Type Double
@@ -34,19 +34,22 @@ Module Shapes
                  End Select
     End Function
 
-    Public Sub Run
+End Toolbox
+
+Program ShapesDemo
+    Sub Run
         Let shapes = FrozenList(Circle(2), Rect(3, 4), Rect(5, 5), Shape.Point)
 
         Variable totalArea = shapes
-            |> Map(AddressOf AreaOf)
+            |> Map(AddressOf Shapes.AreaOf)
             |> Sum
 
         shapes
-            |> Map(AddressOf Describe)
+            |> Map(AddressOf Shapes.Describe)
             |> ForEachDo(Sub(line) PrintLine(line))
 
         PrintLine("total area: {totalArea:F2}")
     End Sub
-End Module
+End Program
 
 End Namespace

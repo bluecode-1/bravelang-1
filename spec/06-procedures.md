@@ -141,7 +141,7 @@ End Sub
 
 The compiler enforces that a **function** produces no observable effect:
 
-- it may not assign to attributes of any object, module-level state, or
+- it may not assign to attributes of any object, toolbox-level state, or
   `Alias` parameters (it has none);
 - it may call other functions freely, and `Sub`s only on objects it created
   itself during this call (local novelty rule — building a list with `.Add` is

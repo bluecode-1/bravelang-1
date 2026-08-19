@@ -167,23 +167,23 @@ Public To AuditLog, Regulator Function LedgerLines Type List(Of LedgerLine)
 Selective export declares *architecture* in the code: the compiler enforces who
 may couple to whom.
 
-## 8.7 Extension modules
+## 8.7 Extension toolboxes
 
-A `Module … Extends T` adds callable features to an existing type without
+A `Toolbox … Extends T` adds callable features to an existing type without
 modifying it (Kotlin/C# lineage). Inside, `Me` denotes the receiver; extensions
 may access only the public interface of `T`:
 
 ```vb
-Module StringShouting Extends String
+Toolbox StringShouting Extends String
     Public Function Shouted Type String
         Result = Me.ToUpper & "!"
     End Function
-End Module
+End Toolbox
 
 PrintLine("brave".Shouted)    -- BRAVE!
 ```
 
-Extensions are resolved statically, only when the defining module is imported;
+Extensions are resolved statically, only when the defining toolbox is imported;
 they never override real members.
 
 ## 8.8 Equality

@@ -71,6 +71,6 @@ conditions (§12.4).
 
 ## 15.8 `Brave.Test`
 
-`TestModule` conventions for `brave test`, assertion helpers (`ExpectEqual`,
+`TestToolbox` conventions for `brave test`, assertion helpers (`ExpectEqual`,
 `ExpectFails(Of PreconditionViolation)`), generators and shrinker hooks for
 `brave prove`, `VirtualClock`/`VirtualScheduler` re-exports.

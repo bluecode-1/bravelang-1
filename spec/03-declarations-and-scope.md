@@ -38,7 +38,7 @@ every name must be declared, and no implicit narrowing occurs. There are no
 
 ## 3.3 Scope and shadowing
 
-Scopes nest: namespace → module/class → routine → block. A block is the body of
+Scopes nest: namespace → toolbox/class → routine → block. A block is the body of
 an `If` arm, loop, `Select` case, `With`, or lambda.
 
 - A local is visible from its declaration to the end of its enclosing block.
@@ -48,17 +48,17 @@ an `If` arm, loop, `Select` case, `With`, or lambda.
 - `For` loop variables may be declared in the header (`For Each item In xs`) and
   scope to the loop body.
 
-## 3.4 Module-level state
+## 3.4 Toolbox-level state
 
-`Module` declarations (Chapter 14) may contain `Variable`, `Let`, and `Const` at
-module level. Module-level `Variable` is process-global mutable state and requires
+`Toolbox` declarations (Chapter 14) may contain `Variable`, `Let`, and `Const` at
+toolbox level. Toolbox-level `Variable` is process-global mutable state and requires
 the annotation `Shared Variable` to make the choice visible:
 
 ```vb
-Module Telemetry
+Toolbox Telemetry
     Shared Variable eventsLogged Type Integer   -- deliberate global
     Const Version = "0.1"
-End Module
+End Toolbox
 ```
 
 Prefer `Once` functions (Chapter 6) over shared state for lazily created
