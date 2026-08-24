@@ -6,8 +6,8 @@ library is the showcase of Chapter 7.
 
 ## 15.1 `Brave.Core` (implicit prelude)
 
-- **Console & basics**: `PrintLine`, `Print`, `ReadLine Type String?`,
-  `Format`, conversion functions (`CInt`, `CStr`, …).
+- **Console & basics**: `PrintLine` and `Print` (variadic comma lists, §4.5),
+  `ReadLine Type String?`, `Format`, conversion functions (`CInt`, `CStr`, …).
 - **`Maybe(Of T)`, `Outcome(Of T, E)`** and their combinators (`MapOk`,
   `OrDefault`, `OkOrFail`).
 - **Collections** — all generic, all contracted:
@@ -30,7 +30,7 @@ library is the showcase of Chapter 7.
 
 `StringBuilder`, `Like` helpers, regular expressions (`Regex.Match` returns
 `Match?`), Unicode segmentation, `Formatting` (format specifiers used by
-interpolation).
+`Format` and the `Print` family).
 
 ## 15.3 `Brave.Time`
 

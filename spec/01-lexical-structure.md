@@ -102,8 +102,8 @@ all — it is recognized only inside a `<…>` binding attribute (§3.8).
 | Currency | `19.99@`, `0@` | `@` suffix (VB6's currency sigil, kept as a literal suffix) |
 | Boolean | `True`, `False` | |
 | Char | `'A'c` | `c` suffix on a one-character string |
-| String | `'total: &(n * price:F2)'` | **interpolating**: `&(expr[:format])` holes; `&&(` for a literal `&(`; doubled `''` escapes an apostrophe (`'it''s'`); no backslash escapes |
-| Raw string | `'''multi-line, verbatim'''` | triple-quoted, may span lines; **not** interpolating — `&(` stays literal |
+| String | `'it''s here'` | literal text — no interpolation; doubled `''` escapes an apostrophe; no backslash escapes |
+| Raw string | `'''multi-line, verbatim'''` | triple-quoted, may span lines, fully verbatim — not even `''` doubling |
 | Date | `#2026-08-19#`, `#2026-08-19 14:30:00#` | VB `#…#` brackets with ISO 8601 content |
 | Nothing | `Nothing` | typed only as `T?` (Chapter 2) |
 

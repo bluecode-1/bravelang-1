@@ -7,7 +7,7 @@ Its design draws deliberately, in equal measure, from three sources:
 |-------|--------|---------------------|
 | 1/3 | **Visual Basic 5/6** | The surface: readable keyword syntax, `Sub`/`Function`/`End` blocks, case-insensitivity, events (`Event`, `RaiseEvent`, `WithEvents`), properties, `Select Case`, `With`, named arguments, `Copy`/`Alias` parameter modes (`ByVal`/`ByRef` renamed), rapid-application-development spirit |
 | 1/3 | **Eiffel** | The backbone: Design by Contract (`Require`/`Ensure`/`Invariant`/`Check`/`Old`), Command–Query Separation, multiple inheritance with `Rename`/`Redefine`, `Deferred`/`Frozen` features, `Once` routines, `Rescue`/`Retry`, void safety, selective export |
-| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, string interpolation, type inference, contract-backed property testing, `--` comments (Lua), `=>` expression bodies and `Late` (Dart), `<Close>` scope-bound cleanup (Lua 5.4) |
+| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, type inference, contract-backed property testing, `--` comments (Lua), `=>` expression bodies and `Late` (Dart), `<Close>` scope-bound cleanup (Lua 5.4) |
 
 A taste:
 
@@ -48,7 +48,7 @@ The language specification lives in [`spec/`](spec/):
 | [01 – Lexical Structure](spec/01-lexical-structure.md) | Tokens, literals, comments, case rules |
 | [02 – Types](spec/02-types.md) | Scalars, strings, optionals, tuples, structures, units of measure |
 | [03 – Declarations & Scope](spec/03-declarations-and-scope.md) | `Variable`, `Let`, `Const`, inference, scoping |
-| [04 – Expressions & Operators](spec/04-expressions-and-operators.md) | Operators, precedence, pipeline, lambdas, interpolation |
+| [04 – Expressions & Operators](spec/04-expressions-and-operators.md) | Operators, precedence, pipeline, lambdas, string building |
 | [05 – Statements & Control Flow](spec/05-statements-and-control-flow.md) | `If`, `Select`, loops with invariants, `With` |
 | [06 – Procedures](spec/06-procedures.md) | `Sub`/`Function`, parameters, `Result`, CQS, `Once`, `Static` |
 | [07 – Contracts](spec/07-contracts.md) | Design by Contract, monitoring, contract-backed testing |

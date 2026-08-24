@@ -19,7 +19,7 @@ Actor TicketCounter
                 remaining_ -= count
                 Result = Ok(remaining_)
             Else
-                Result = Err('only &(remaining_) left')
+                Result = Err('only ' & remaining_ & ' left')
             End If
         End Function
 
@@ -50,13 +50,13 @@ Program App
         For Each t In tasks
             Select Match Await t
                 Case Ok(left)
-                    PrintLine 'reserved — &(left) remaining'
+                    PrintLine 'reserved — ', left, ' remaining'
                 Case Err(reason)
-                    PrintLine 'declined: &(reason)'
+                    PrintLine 'declined: ', reason
             End Select
         Next
 
-        PrintLine 'final count: &(Await counter.Remaining)'
+        PrintLine 'final count: ', Await counter.Remaining
     End Sub
 End Program
 

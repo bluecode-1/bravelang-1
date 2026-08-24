@@ -24,9 +24,10 @@ arithmetic is provided by library routines (`WrapAdd`, …).
 
 ## 2.2 Strings
 
-`String` is an immutable sequence of Unicode scalar values. Ordinary string
-literals interpolate `&(…)` holes (§4.5); raw `'''…'''` literals do not.
-Concatenation uses `&`. Comparison with `=` / `<>` is ordinal; the `Like` operator performs VB-style
+`String` is an immutable sequence of Unicode scalar values. String literals
+are literal text — Brave has no interpolation (§4.5). Concatenation uses `&`,
+which converts non-`String` operands with `CStr`; the `Print` family accepts
+comma-separated parts (§4.5). Comparison with `=` / `<>` is ordinal; the `Like` operator performs VB-style
 wildcard matching (`*`, `?`, `#`, `[a-z]`, `[!a-z]`):
 
 ```vb

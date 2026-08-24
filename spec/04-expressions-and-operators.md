@@ -14,7 +14,7 @@ From highest to lowest precedence:
 | 6 | `\` | integer division (VB) |
 | 7 | `Mod` | remainder (VB) |
 | 8 | `+` `-` | |
-| 9 | `&` | string concatenation (VB) — never numeric |
+| 9 | `&` | string concatenation; converts non-`String` operands via `CStr` (VB6) — never numeric |
 | 10 | `|>` | pipeline, left-associative |
 | 11 | `To` | range construction (`1 To 10`) |
 | 12 | `=` `<>` `<` `<=` `>` `>=` `Like` `Is` `IsNot` | comparison; non-associative |
@@ -50,7 +50,7 @@ to `F(x)`.
 Variable report = LoadOrders('2026-08')
     |> Filter(Function(o) o.Total > 100@)
     |> SortBy(Function(o) o.Total)
-    |> Map(Function(o) '&(o.Id): &(o.Total)')
+    |> Map(Function(o) o.Id & ': ' & o.Total)
     |> JoinLines
 ```
 
@@ -86,27 +86,36 @@ Note that `=>` is not a lambda arrow: it introduces expression bodies of
 Function types are written `Function(Of Integer, Integer) Type Boolean` and
 `Sub(Of String)` in type position.
 
-## 4.5 String interpolation
+## 4.5 Building strings: the `Print` family, `&`, and `Format`
 
-Interpolation is the default: every ordinary string literal embeds expressions
-with `&(expression[:format])` holes — the shape of Swift's `\(…)`, respelled
-with VB's own string-glue operator `&` as the marker. A hole opens only at the
-exact two-character sequence `&(`: a lone `&` is ordinary text, a literal `&(`
-is written `&&(`, and braces are ordinary characters everywhere. Raw strings
-(`'''…'''`) do **not** interpolate, which makes them the natural home for
-verbatim text.
+Brave has **no string interpolation**. Strings are literal text; values meet
+text in two ways.
+
+**Comma lists.** The console family — `Print`, `PrintLine`, and `Fail` (plus
+`Write`/`WriteLine` in `Brave.Io`) — is variadic: each argument is converted
+with `CStr` and the pieces are joined with **no inserted separator** (a
+deliberate departure from classic BASIC's comma-means-print-zones):
 
 ```vb
-PrintLine 'Fish & chips: &(price:F2)'     -- lone & is just text
-PrintLine 'tuple syntax is &&(a, b)')      -- prints: tuple syntax is &(a, b
+PrintLine 'Total: ', Format(balance, 'F2'), ' as of ', Today
+Fail 'unreachable state ', s
 ```
 
-Formats follow the standard library's `Format` specifiers (`F2`, `N0`,
-`yyyy-MM-dd`, …). Interpolation calls `CStr` on the result of applying the
-format.
+**The coercing `&`.** For string *values*, the concatenation operator converts
+non-`String` operands with `CStr` — exactly VB6's `&`:
 
 ```vb
-PrintLine '&(customer.Name): &(balance:F2) as of &(Today:yyyy-MM-dd)'
+Variable msg = 'only ' & remaining_ & ' left'     -- & coerces, VB6-style
+```
+
+Because `&` never means numeric addition (that is `+`), the coercion is
+unambiguous.
+
+**Formatting** goes through the library: `Format(value, spec)` with the
+standard specifiers (`F2`, `N0`, `yyyy-MM-dd`, …):
+
+```vb
+Variable line = Format(Today, 'yyyy-MM-dd') & ': ' & Format(total, 'N0')
 ```
 
 ## 4.6 Safe navigation and coalescing

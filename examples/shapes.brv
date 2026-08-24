@@ -27,9 +27,9 @@ Toolbox Shapes
     Public Function Describe(s Type Shape) Type String
         Result = Select Match s
                      Case Circle(r) When r > 100 : 'a huge circle'
-                     Case Circle(r) : 'circle r=&(r)'
-                     Case Rect(w, h) When w = h : 'square &(w)×&(w)'
-                     Case Rect(w, h) : 'rect &(w)×&(h)'
+                     Case Circle(r) : 'circle r=' & r
+                     Case Rect(w, h) When w = h : 'square ' & w & '×' & w
+                     Case Rect(w, h) : 'rect ' & w & '×' & h
                      Case Point : 'point'
                  End Select
     End Function
@@ -48,7 +48,7 @@ Program ShapesDemo
             |> Map(AddressOf Shapes.Describe)
             |> ForEachDo(Sub(line) PrintLine line)
 
-        PrintLine 'total area: &(totalArea:F2)'
+        PrintLine 'total area: ', Format(totalArea, 'F2')
     End Sub
 End Program
 

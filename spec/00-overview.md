@@ -38,6 +38,7 @@ feature:
 | Operators `&` (concat), `\` (integer div), `Mod`, `^`, `<>`, `Like` | Ch. 4 |
 | `Select Case` with ranges and `Case Is`, `With` blocks, `For…Next`, `Do…Loop`, `Exit` | Ch. 5 |
 | Command-style calls: `PrintLine 'hi'` — no parentheses in statement position | Ch. 5 |
+| Variadic `Print`/`Fail` argument lists (BASIC's `PRINT` list) and the coercing `&` | Ch. 4, 5 |
 | `Property Get`/`Set` accessors | Ch. 8 |
 | `Event`, `RaiseEvent`, `WithEvents`, `object_Event` handler convention | Ch. 11 |
 | `Me`, `New`, `Nothing`, conversion functions (`CInt`, `CStr`, …) | Ch. 2, 8 |
@@ -75,7 +76,6 @@ feature:
 | `Choice` algebraic data types with payloads | Rust, F#, Haskell, Swift | Ch. 10 |
 | `Select Match` pattern matching: destructuring, guards, exhaustiveness | Rust, F#, Swift | Ch. 10 |
 | Pipeline operator `\|>` | F#, Elixir | Ch. 4 |
-| Default-on interpolation: `&(expr)` holes in every plain string | Swift's `\(…)`, marker respelled with VB's `&` | Ch. 1, 4 |
 | Local type inference (`Variable x = …`) | Kotlin, Swift, F# | Ch. 3 |
 | `--` line comments and `---` doc comments | Lua | Ch. 1 |
 | Implicit line continuation (no continuation character) | Swift, Kotlin, Go | Ch. 1 |
@@ -100,7 +100,7 @@ feature:
 Program Hello
     Sub Greet
         Variable name = 'world'                 -- inferred type: String
-        PrintLine 'Hello, &(name)!'       -- string interpolation
+        PrintLine 'Hello, ', name, '!'    -- comma list: pieces joined
     End Sub
 End Program
 ```
@@ -151,7 +151,7 @@ Events, exactly the way a VB 5/6 programmer remembers them:
 Private WithEvents okButton Type Button
 
 Private Sub okButton_Click(at Type Point)
-    PrintLine 'Clicked at &(at.X), &(at.Y)'
+    PrintLine 'Clicked at ', at.X, ', ', at.Y
 End Sub
 ```
 
@@ -182,12 +182,13 @@ Brave is not backward compatible with either parent. The notable removals:
   parameters, return types, generic constraints, tuple elements, and type-test
   patterns. The one non-annotation use of `As` — the inheritance adaptation
   clause — becomes `Rename Old To New`.
-- **Interpolation is the default; there is no `$` prefix.** Every ordinary
-  string embeds `&(…)` holes — VB's `&` concat operator doing what it always
-  did, splicing strings. A literal `&(` is written `&&(`; braces are ordinary
-  characters; raw `'''…'''` strings never interpolate.
+- **No string interpolation.** Strings are inert literal text. Values are
+  printed with the variadic `Print` family (`PrintLine 'Total: ', total` —
+  BASIC's `PRINT` list, joined with no separator) and built with the coercing
+  `&` operator (`'only ' & n & ' left'`, VB6 semantics); formatting goes
+  through `Format(value, 'F2')`.
 - **Strings are single-quoted.** Moving comments to `--` freed the apostrophe,
-  and `'…'` is now the string delimiter: `'Hello, &(name)!'`, with `''`
+  and `'…'` is now the string delimiter: `'Hello, world'`, with `''`
   doubling for a literal apostrophe (`'it''s here'`) and `'''…'''` for raw
   strings. The double quote `"` is unused and reserved.
 - **No reserved `Main`, no empty parentheses.** The entry point is the sole

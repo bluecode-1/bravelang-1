@@ -151,5 +151,6 @@ Check StillSorted: IsSorted(items)
 
 ## 5.8 Failure statements
 
-`Fail message` raises a failure (Chapter 12). `Check False` is equivalent but
-`Fail` carries a message expression and is never compiled out.
+`Fail` raises a failure (Chapter 12); its comma-separated arguments are
+joined like `PrintLine`'s (§4.5). `Check False` is equivalent but `Fail`
+carries a message and is never compiled out.

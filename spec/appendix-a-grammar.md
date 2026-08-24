@@ -146,7 +146,7 @@ LoopBody    ::= {("Invariant" AssertionClause | "Decreases" Expr NL)}
                 {Statement}
 WithStmt    ::= "With" Expr NL {Statement} "End" "With"
 CheckStmt   ::= "Check" AssertionClause
-FailStmt    ::= "Fail" Expr
+FailStmt    ::= "Fail" [Args]
 ReturnStmt  ::= "Return" [Expr]
 ExitStmt    ::= "Exit" ("Sub"|"Function"|"For"|"Do"|"Select")
 ContinueStmt::= "Continue" ("For"|"Do")
