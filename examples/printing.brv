@@ -1,0 +1,56 @@
+-- printing.brv — the Print family, comma lists, and the coercing & (Ch. 4, 5)
+Namespace Examples.Printing
+
+Program ShowPrinting
+    Sub Run
+        Variable name = 'Ada'
+        Variable attempts = 3
+        Variable maxRetries = 5
+        Variable balance = 1234.5@
+        Variable price = 12.9@
+        Variable isReady = True
+        Variable found Type String? = Nothing
+
+        -- Basics: comma lists join with NO inserted separator
+        PrintLine 'Hello, world'
+        PrintLine 'Hello, ', name, '!'          -- Hello, Ada!
+        Print 'Loading'                          -- Print: no trailing newline
+        Print '.', '.', '.'
+        PrintLine                                -- bare call: just a newline
+
+        -- Values of any type coerce via CStr
+        PrintLine 'attempt ', attempts, ' of ', maxRetries
+        PrintLine 'ready: ', isReady             -- ready: True
+        PrintLine 'today is ', Today             -- Date, ISO form
+
+        -- Spacing is yours: commas insert nothing
+        PrintLine 'total:', balance              -- total:1234.5
+        PrintLine 'total: ', balance             -- total: 1234.5
+
+        -- Formatting goes through Format
+        PrintLine 'Total: ', Format(balance, 'F2'), ' as of ', Format(Today, 'yyyy-MM-dd')
+
+        -- Any expression can be an argument; expression-position calls keep parens
+        PrintLine 'sum: ', attempts + maxRetries
+        PrintLine 'shouted: ', name.ToUpper
+
+        -- Optionals must be unwrapped first (void safety, §4.5)
+        PrintLine 'user: ', found ?? '<none>'
+        -- PrintLine 'user: ', found             -- compile-time error: String? has no string form
+
+        -- & builds string VALUES (coercing, VB6-style); commas exist only in call lists
+        Variable msg = 'only ' & attempts & ' left'
+        PrintLine msg
+        Let label = name & ': ' & Format(price, 'F2')
+        PrintLine label
+
+        -- Quoting and the lone ampersand
+        PrintLine 'it''s Ada''s ledger'          -- '' doubles an apostrophe
+        PrintLine 'Fish & chips: ', price        -- & inside a string is just text
+
+        -- Both call styles are legal; command style is idiomatic
+        PrintLine('parenthesized works too')
+    End Sub
+End Program
+
+End Namespace
