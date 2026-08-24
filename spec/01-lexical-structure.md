@@ -68,7 +68,7 @@ trailing underscore (`balance_`); contract tags in `PascalCase`.
 
 ## 1.6 Keywords
 
-The reserved words of Brave 0.1:
+The reserved words of Brave 0.2:
 
 ```
 Actor      AddressOf  Alias      And        AndAlso    Attach     Await

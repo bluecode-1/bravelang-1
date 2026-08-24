@@ -64,8 +64,7 @@ ends), or repairs the situation and **retries the whole body**:
 ```vb
 Function FetchQuote(symbol Type String) Type Quote
     Variable attempts Type Integer = 0
-    Do
-        Result = marketFeed.Request(symbol)      -- may fail
+    Result = marketFeed.Request(symbol)          -- may fail
     Ensure
         Fresh: Result.Age < Seconds(5)
     Rescue
@@ -82,8 +81,11 @@ Rules:
 
 - `Rescue` runs with the failure bound to the implicit read-only variable
   `Reason Type Failure` (its class, message, and origin are inspectable).
-- **`Retry`** restarts the body; locals keep their values (that is how
-  `attempts` counts). Without `Retry`, the routine fails and the same `Rescue`
+- **`Retry`** restarts the body from its first statement. Local declarations
+  are elaborated **once per call**: on `Retry`, existing bindings keep their
+  current values and declaration initializers are not re-executed — that is
+  how `attempts` counts across retries (Eiffel's rule, adapted to inline
+  declarations). Without `Retry`, the routine fails and the same `Rescue`
   discipline applies to its caller.
 - A routine that fails does **not** satisfy its postcondition, but its `Rescue`
   must leave the object's invariant true — the invariant is checked when a

@@ -1,6 +1,6 @@
 # Chapter 0 — Overview
 
-**Brave Language Specification, version 0.1 (draft)**
+**Brave Language Specification, version 0.2 (draft)**
 
 Brave is a statically typed, compiled, garbage-collected programming language for
 building reliable interactive applications quickly. It is *contract-first*: every

@@ -5,9 +5,9 @@ Its design draws deliberately, in equal measure, from three sources:
 
 | Third | Source | What it contributes |
 |-------|--------|---------------------|
-| 1/3 | **Visual Basic 5/6** | The surface: readable keyword syntax, `Sub`/`Function`/`End` blocks, case-insensitivity, events (`Event`, `RaiseEvent`, `WithEvents`), properties, `Select Case`, `With`, named arguments, `Copy`/`Alias` parameter modes (`ByVal`/`ByRef` renamed), rapid-application-development spirit |
+| 1/3 | **Visual Basic 5/6** | The surface: readable keyword syntax, `Sub`/`Function`/`End` blocks, case-insensitivity, events (`Event`, `RaiseEvent`, `WithEvents`), properties, `Select Case`, `With`, named arguments, `Copy`/`Alias` parameter modes (`ByVal`/`ByRef` renamed), command-style calls (`PrintLine 'hi'`), variadic `Print` lists with a coercing `&`, rapid-application-development spirit |
 | 1/3 | **Eiffel** | The backbone: Design by Contract (`Require`/`Ensure`/`Invariant`/`Check`/`Old`), Command–Query Separation, multiple inheritance with `Rename`/`Redefine`, `Deferred`/`Frozen` features, `Once` routines, `Rescue`/`Retry`, void safety, selective export |
-| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, type inference, contract-backed property testing, `--` comments (Lua), `=>` expression bodies and `Late` (Dart), `<Close>` scope-bound cleanup (Lua 5.4) |
+| 1/3 | **Modern languages** (Rust, F#, Erlang/Elixir, Kotlin, Swift, Ada, C#, Haskell — *deliberately excluding Python, C, and Java*) | The edge: `Choice` algebraic data types, `Select Match` pattern matching, non-nullable types with `?`/`?.`/`??`, the pipeline operator `\|>`, actor-based concurrency with supervision, `Outcome`/`Try` error propagation, units of measure, type inference, contract-backed property testing, `--` comments (Lua), `=>` expression bodies and `Late` (Dart), `<Close>` scope-bound cleanup (Lua 5.4), `Program` entry blocks (Pascal) |
 
 A taste:
 
@@ -66,5 +66,11 @@ Worked examples are in [`examples/`](examples/). Brave source files use the `.br
 
 ## Status
 
-This is specification **version 0.1 (draft)**. There is no implementation yet; the
+This is specification **version 0.2 (draft)**. There is no implementation yet; the
 specification is the deliverable.
+
+Revision 0.2 reworked the surface after review: `--` comments, `Variable`/`Type`
+declarations, `Copy`/`Alias` parameter modes, single-quoted strings, command-style
+calls, variadic `Print` lists with a coercing `&` (string interpolation removed),
+`=>` expression bodies, `Late`, `<Close>`, `Program`/`Toolbox` containers, and no
+reserved `Main` or empty parentheses. Version 0.1 was the initial draft.

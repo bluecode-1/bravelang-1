@@ -63,7 +63,7 @@ RoutineDecl ::= [Visibility] {Modifier} ("Sub" | "Function") Identifier
                 ( "=>" Expr NL
                 | NL RoutineInner "End" ("Sub" | "Function") NL )
 Modifier    ::= "Deferred" | "Frozen" | "Overrides" | "Impure" | "Receive"
-              | "Once" ["(" ("Thread" | "Object") ")"] | "Static"
+              | "Once" ["(" ("Thread" | "Object") ")"]
 RoutineInner::= [PurposeClause] [RequireBlock] {ExampleClause}
                 [ "Do" NL ] {Statement}
                 [EnsureBlock] [RescueBlock]
@@ -122,6 +122,7 @@ Statement   ::= ( DeclStmt | AssignStmt | CallStmt | IfStmt | SelectStmt
                 | RaiseEventStmt | AttachStmt | SendStmt | RetryStmt ) NL
 DeclStmt    ::= ["Late"] ("Variable" | "Let" | "Const") ( Declarators
                 | "(" Identifier {"," Identifier} ")" "=" Expr )
+              | "Static" Declarators                 -- Sub-local, §6.5
 AssignStmt  ::= Target ("=" | "+=" | "-=" | "*=" | "/=" | "&=") Expr
 CallStmt    ::= Target ["(" [Args] ")" | Args] -- command style: bare args, statement position only
 IfStmt      ::= "If" Expr "Then" ( Statement ["Else" Statement]
