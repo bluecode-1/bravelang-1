@@ -109,7 +109,10 @@ Variable msg = 'only ' & remaining_ & ' left'     -- & coerces, VB6-style
 ```
 
 Because `&` never means numeric addition (that is `+`), the coercion is
-unambiguous.
+unambiguous. It also stops at void safety: an optional (`T?`) operand is a
+compile-time error — `Nothing` has no honest string form — so unwrap first,
+e.g. `'user: ' & (name ?? '<none>')`. The same rule applies to the `Print`
+family's comma lists.
 
 **Formatting** goes through the library: `Format(value, spec)` with the
 standard specifiers (`F2`, `N0`, `yyyy-MM-dd`, …):
