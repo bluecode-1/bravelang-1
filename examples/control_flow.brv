@@ -1,0 +1,95 @@
+-- control_flow.brv — If, Select Case, For, and Do loops with loop contracts (Ch. 5)
+Namespace Examples.ControlFlow
+
+Program ControlFlow
+    Sub Run
+        -- If: block form, single-line form, expression form, flow typing
+        Variable score = 87
+        Variable grade = ''
+        If score >= 90 Then
+            grade = 'A'
+        ElseIf score >= 80 Then
+            grade = 'B'
+        Else
+            grade = 'C'
+        End If
+        PrintLine 'grade: ', grade
+        If grade = 'B' Then PrintLine 'close to an A'
+        PrintLine If(score Mod 2 = 0, 'even', 'odd'), ' score'
+
+        Variable nickname Type String? = Nothing
+        If nickname IsNot Nothing Then
+            PrintLine 'nick: ', nickname     -- nickname : String here (flow typing)
+        End If
+
+        -- Select Case: lists, ranges, comparisons
+        Select Case score
+            Case 0 To 49 : PrintLine 'failed'
+            Case 50 To 89 : PrintLine 'passed'
+            Case Is >= 90 : PrintLine 'with honors'
+            Case Else : PrintLine 'out of range'
+        End Select
+
+        -- For … Next: counter, Step, Exit/Continue
+        For i = 1 To 5
+            Print i, ' '
+        Next
+        PrintLine
+
+        For i = 10 To 0 Step -2
+            Print i, ' '
+        Next
+        PrintLine
+
+        Let lines = FrozenList('alpha', '', 'beta', 'END marker', 'gamma')
+        For Each line In lines
+            If line = '' Then Continue For          -- skip blanks
+            If line Like 'END*' Then Exit For       -- stop at the marker
+            PrintLine 'line: ', line
+        Next
+
+        -- Do … Loop, all four shapes (Brave has no While…Wend)
+        Variable countdown = 3
+        Do While countdown > 0
+            PrintLine 'T-minus ', countdown
+            countdown -= 1
+        Loop
+
+        Variable total = 0
+        Variable pending = List.Of(4, 8, 15)
+        Do Until pending.IsEmpty
+            total += pending.TakeFirst
+        Loop
+        PrintLine 'total: ', total
+
+        Variable tries = 0
+        Do
+            tries += 1                              -- body runs at least once
+        Loop While tries < 3
+        PrintLine 'tried ', tries, ' times'
+
+        -- Binary search with Eiffel-style loop contracts: Invariant is checked
+        -- every iteration; Decreases is a machine-checked termination argument.
+        Let items = FrozenList(2, 3, 5, 8, 13, 21, 34)
+        Variable target = 13
+        Variable lo = 0
+        Variable hi = items.Count - 1
+        Variable foundAt Type Integer? = Nothing
+        Do Until lo > hi
+            Invariant Bounded: lo >= 0 AndAlso hi < items.Count
+            Decreases hi - lo
+            Variable mid = (lo + hi) \ 2
+            If items(mid) = target Then
+                foundAt = mid
+                Exit Do
+            ElseIf items(mid) < target Then
+                lo = mid + 1
+            Else
+                hi = mid - 1
+            End If
+        Loop
+        PrintLine 'found ', target, ' at index ', foundAt ?? -1
+    End Sub
+End Program
+
+End Namespace
